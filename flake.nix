@@ -15,7 +15,6 @@
     };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
-      inputs.nixpkgs.follows = "nixpkgs"; # Рекомендуется для согласованности
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
