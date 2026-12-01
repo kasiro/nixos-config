@@ -13,6 +13,10 @@
       url = "github:nix-community/nixGL?rev=4306ae1d15adf3d386f1462b330d4f2648404711";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs"; # Рекомендуется для согласованности
+    };
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
     hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
