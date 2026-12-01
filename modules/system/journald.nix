@@ -2,8 +2,8 @@
 { ... }:
 {
   services.journald.extraConfig = ''
-    SystemMaxUse=500M
+    SystemMaxUse=300M
     Compress=yes
-    SyncIntervalSec=15min
+    SyncIntervalSec=30min
   '';
 }

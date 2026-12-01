@@ -58,46 +58,27 @@ let
         visible = true;
       };
       schema_version = 2;
-      widget = {
-        desktop-widget-0000000000000004 = {
-          box_height = 112.0;
-          box_width = 496.0;
-          cx = 520.0;
-          cy = 1004.0;
-          output = "DVI-I-1";
-          placement_height = 1080.0;
-          placement_width = 1920.0;
-          rotation = 0.0;
-          settings = {
-            background_color = "surface_variant";
-            background_opacity = 0.70000000000000007;
-            bands = 44;
-            centered = false;
-            mirrored = false;
-            reversed = false;
-            show_when_idle = false;
-          };
-          type = "audio_visualizer";
+      widget.desktop-widget-0000000000000005 = {
+        box_height = 288.0;
+        box_width = 528.0;
+        cx = 1640.0;
+        cy = 924.0;
+        output = "DVI-I-1";
+        placement_height = 1080.0;
+        placement_width = 1920.0;
+        rotation = 0.0;
+        settings = {
+          background = true;
+          background_color = "surface";
+          background_opacity = 0.29999999999999999;
+          background_radius = 10;
+          description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол. кому похуй - тот неуязвим.";
+          opacity = 0.70000000000000007;
+          title = "приколы";
         };
-        desktop-widget-0000000000000005 = {
-          box_height = 288.0;
-          box_width = 528.0;
-          cx = 1640.0;
-          cy = 924.0;
-          output = "DVI-I-1";
-          placement_height = 1080.0;
-          placement_width = 1920.0;
-          rotation = 0.0;
-          settings = {
-            background_opacity = 0.81000000000000005;
-            description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол.  если измерять всё в приколах - не будет так страшно) кому похуй - тот неуязвим.";
-            opacity = 1.0;
-            title = "приколы";
-          };
-          type = "label";
-        };
+        type = "label";
       };
-      widget_order = [ "desktop-widget-0000000000000004" "desktop-widget-0000000000000005" ];
+      widget_order = [ "desktop-widget-0000000000000005" ];
     };
     dock = {
       auto_hide = false;
@@ -160,6 +141,7 @@ let
       "dmopp/settings-to-nix".target_path = "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/noctalia-gui-settings.nix";
       "noctalia/mpvpaper".video_directory = "/home/kasiro/Downloads";
       "noctalia/notes".panel_position = "center";
+      "noctalia/screen_recorder".video_encoder = "cpu";
     };
     plugins = {
       auto_update = "all";
@@ -168,7 +150,6 @@ let
         "noctalia/wallhaven"
         "noctalia/mpvpaper"
         "dmopp/settings-to-nix"
-        "noctalia/screen_recorder"
       ];
       source = [
         {

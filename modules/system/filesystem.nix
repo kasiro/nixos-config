@@ -7,4 +7,8 @@
 { ... }:
 {
   fileSystems."/".options = [ "rw" "noatime" "commit=60" ];
+
+  # fstrim раз в месяц вместо weekly (модуль nixpkgs: services.fstrim.interval,
+  # он подставляет OnCalendar = [ "" interval ]). Само по себе включено по умолчанию.
+  services.fstrim.interval = "monthly";
 }
