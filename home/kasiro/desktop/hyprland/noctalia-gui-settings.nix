@@ -89,7 +89,6 @@ let
       enabled = true;
       layer = "overlay";
       margin_edge = 8;
-      pinned = [ "chromium-browser" "dev.zed.Zed" "kitty" "obsidian" ];
       shadow = false;
       show_dots = true;
       smart_auto_hide = true;
@@ -222,7 +221,7 @@ let
         "kcolorscheme"
         "qt"
       ];
-      wallpaper_scheme = "m3-content";
+      wallpaper_scheme = "m3-tonal-spot";
     };
     wallpaper.directory = "/home/kasiro/Загрузки/wallpapers";
     weather.enabled = false;

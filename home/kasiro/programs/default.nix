@@ -6,6 +6,7 @@ let
   ignored = [
     "default.nix"
     "dbeaver.nix"
+    "hermes.nix"
   ];
 
   entries = builtins.readDir dir;
