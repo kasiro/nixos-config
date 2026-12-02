@@ -7,8 +7,7 @@
     micro
     neovim
     obsidian
-    telegram-desktop
-    
+        
     gnome-randr
     usbutils
 
