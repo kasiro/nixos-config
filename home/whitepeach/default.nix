@@ -15,6 +15,6 @@
   home.packages = with pkgs; [
     home-manager
     appimage-run
-    telegram-desktop
+    ayugram-desktop
   ];
 }

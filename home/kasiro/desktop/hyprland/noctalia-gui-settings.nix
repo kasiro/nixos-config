@@ -191,6 +191,7 @@ let
           "chrome-callopjomjkljkgpgnflciibleibpnbp-Default"
           "Happ"
           "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default"
+          "com.ayugram.desktop"
         ];
       };
       panel = {
