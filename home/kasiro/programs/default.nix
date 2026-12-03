@@ -7,6 +7,7 @@ let
     "default.nix"
     "dbeaver.nix"
     "hermes.nix"
+    "tealdeer.nix"
   ];
 
   entries = builtins.readDir dir;
