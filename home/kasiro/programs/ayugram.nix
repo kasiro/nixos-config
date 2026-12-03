@@ -1,6 +1,6 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 {
-  home.packages = [ # или environment.systemPackages
-    inputs.ayugram-desktop.packages.${pkgs.stdenv.hostPlatform.system}.ayugram-desktop
+  home.packages = with pkgs; [ # или environment.systemPackages
+    ayugram-desktop
   ];
 }

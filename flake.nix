@@ -16,11 +16,6 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
-    ayugram-desktop = {
-      type = "git";
-      submodules = true;
-      url = "https://github.com/ndfined-crp/ayugram-desktop/";
-    };
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
     hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
@@ -37,7 +32,6 @@
       home-manager,
       chaotic,
       hermes-agent,
-      ayugram-desktop,
       hyprland,
       nixpkgs-steam,
       ...
