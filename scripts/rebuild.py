@@ -720,7 +720,6 @@ class RebuildProcess:
             return False
 
         try:
-            subprocess.run(["git", "add", "."], check=True)
             subprocess.run(["git", "commit", "-m", message], check=True)
             return True
         except subprocess.CalledProcessError:
@@ -800,11 +799,8 @@ class RebuildProcess:
             print("\n○ Изменений в git нет — rebuild не требуется")
             print("  Для принудительной пересборки: rebuild.py --force")
             sys.exit(0)
-
-        # Коммитим изменения если есть
-        committed = False
-        if not self.args.no_commit and self.has_changes():
-            committed = self.commit_changes(self.args.message)
+        
+        subprocess.run(["git", "add", "."], check=True)
 
         # Выполняем prehook (после коммита, до любых действий с системой, в т.ч. при dry-run)
         if PREHOOKS:
@@ -826,6 +822,12 @@ class RebuildProcess:
             print(f"\nRebuild: {rebuild_status}")
             print("Push: skipped (build failed)")
             sys.exit(1)
+
+        # Коммитим изменения если есть
+        committed = False
+        if not self.args.no_commit and self.has_changes():
+            committed = self.commit_changes(self.args.message)
+
 
         # Push если коммит был успешен (последнее действие перед итоговым статусом)
         if committed and not self.args.no_push:

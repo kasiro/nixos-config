@@ -20,7 +20,7 @@
   nix.settings = {
     # Параллелизм (HDD + 8GB RAM)
     max-jobs = 1;
-    cores = 2;
+    cores = 3;
     
     # Кэширование — все публичные кэши
     auto-optimise-store = true;
