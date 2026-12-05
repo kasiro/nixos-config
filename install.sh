@@ -55,6 +55,31 @@ echo "==> $HWD_PATH обновлён"
 # Флейки видят только отслеживаемые файлы.
 git add .
 
+# --- 2.5. Распаковка домашних каталогов из backups/ ----------------------
+# Архивы создаёт prehook backup_home_dirs в scripts/rebuild.py и коммитит
+# их в репозиторий. Распаковываем только если целевой каталог ещё не
+# существует или пуст — существующие данные не затираем.
+BACKUP_DIR="$TARGET_DIR/backups"
+if [ -d "$BACKUP_DIR" ]; then
+  echo "==> Распаковка домашних каталогов из $BACKUP_DIR"
+  for archive in "$BACKUP_DIR"/*.tar.zst "$BACKUP_DIR"/*.tar.gz; do
+    [ -e "$archive" ] || continue
+    name="$(basename "$archive")"
+    name="${name%.tar.zst}"
+    name="${name%.tar.gz}"
+    dest="$HOME/$name"
+    if [ -d "$dest" ] && [ -n "$(ls -A "$dest" 2>/dev/null)" ]; then
+      echo "  ○ $name: уже существует и не пуст, пропуск"
+      continue
+    fi
+    case "$archive" in
+      *.tar.zst) tar --zstd -xf "$archive" -C "$HOME" ;;
+      *.tar.gz)  tar -xzf  "$archive" -C "$HOME" ;;
+    esac
+    echo "  ✓ $name: распакован"
+  done
+fi
+
 # --- 3. Проверка ДО переключения -----------------------------------------
 # Полный eval: ловит несуществующие опции за минуты, а не на середине сборки.
 echo "==> eval конфигурации"

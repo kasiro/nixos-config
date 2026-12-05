@@ -6,10 +6,12 @@
 
 import argparse
 import fcntl
+import hashlib
 import os
 import pty
 import re
 import select
+import shutil
 import signal
 import struct
 import subprocess
@@ -22,19 +24,25 @@ from pathlib import Path
 # Используется в push_projects() и project_init().
 # Формат: {"path": "~...", "git": "https://..."}
 PROJECTS = [
-    {"path": "~/Документы/kasiro-proxy", "git": "https://github.com/kasiro/proxy"},
+    {"path": "~/Documents/kasiro-proxy", "git": "https://github.com/kasiro/proxy"},
     {"path": "~/.config/opencode", "git": "https://github.com/kasiro/opencode-config"},
     {
         "path": "~/.agents/skills",
         "git": "https://github.com/kasiro/agents_skills_backup",
     },
     {"path": "~/.config/nvim", "git": "https://github.com/kasiro/nvim_config"},
-    {"path": "~/Документы/dl", "git": "https://github.com/kasiro/dl"},
+    {"path": "~/Documents/dl", "git": "https://github.com/kasiro/dl"},
     # {
-    #     "path": "/home/whitepeach/Документы/Marsel",
+    #     "path": "/home/whitepeach/Documents/Marsel",
     #     "git": "https://github.com/korneevnaanastasia-beep/Mars",
     # },
 ]
+
+# Каталоги в $HOME, которые prehook backup_home_dirs упаковывает в backups/.
+# Только существующие и непустые; архив пересобирается лишь при изменении
+# содержимого (fingerprint по путям + размер + mtime).
+BACKUP_DIRS = ["Documents", "Downloads", "Pictures", "Videos"]
+BACKUP_ROOT_NAME = "backups"
 
 
 def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
@@ -265,6 +273,128 @@ def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
 #     except Exception as e:
 #         print(f"⚠ Ошибка prehook: {e}")
 #         return False
+
+
+def _dir_fingerprint(path):
+    """SHA-256 от (относительный путь, размер, mtime) всех файлов.
+
+    Содержимое файлов не читается — только stat. Реагирует на добавление,
+    удаление и изменение файлов (mtime меняется при записи).
+    """
+    h = hashlib.sha256()
+    try:
+        for root, dirs, files in os.walk(path):
+            dirs.sort()
+            for name in sorted(files):
+                p = os.path.join(root, name)
+                try:
+                    st = os.stat(p)
+                except OSError:
+                    continue
+                h.update(os.path.relpath(p, path).encode("utf-8", "surrogateescape"))
+                h.update(b"\0")
+                h.update(str(st.st_size).encode())
+                h.update(b"\0")
+                h.update(str(int(st.st_mtime)).encode())
+                h.update(b"\n")
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+def _pack_if_changed(src, archive, state_file, compressor):
+    """Упаковать каталог в архив, только если содержимое изменилось.
+
+    Возвращает: "packed" | "unchanged" | "missing" | "empty" | "error".
+    """
+    if not os.path.isdir(src):
+        return "missing"
+    try:
+        if not os.listdir(src):
+            return "empty"
+    except OSError:
+        return "error"
+
+    fp = _dir_fingerprint(src)
+    if fp is None:
+        return "error"
+
+    if os.path.exists(archive) and os.path.exists(state_file):
+        try:
+            with open(state_file, encoding="utf-8") as f:
+                if f.read().strip() == fp:
+                    return "unchanged"
+        except OSError:
+            pass
+
+    os.makedirs(os.path.dirname(archive), exist_ok=True)
+    parent = os.path.dirname(src)
+    base = os.path.basename(src)
+
+    # .git исключаем: история уже на GitHub (push_projects), бэкапить её
+    # в чужой репозиторий бессмысленно и раздувает размер.
+    try:
+        if compressor == "zstd":
+            cmd = ["tar", "--zstd", "--exclude=.git", "-cf", archive, "-C", parent, base]
+        else:
+            cmd = ["tar", "-czf", "--exclude=.git", archive, "-C", parent, base]
+        subprocess.run(cmd, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        print(f"⚠ упаковка {src} не удалась: {e}")
+        return "error"
+
+    with open(state_file, "w", encoding="utf-8") as f:
+        f.write(fp)
+    return "packed"
+
+
+def backup_home_dirs():
+    """Prehook: упаковать ~/Documents и т.д. в backups/ репозитория.
+
+    Архивы попадают в git-коммит (см. run(): второй commit после prehook)
+    и переживают переустановку: install.sh распаковывает их обратно в $HOME.
+
+    Пересборка архива — только при изменении содержимого (fingerprint
+    сравнивается с backups/.state/<name>.hash).
+    """
+    print("\n📦 Prehook: backup_home_dirs")
+    print("─" * 32)
+
+    repo_root = Path(__file__).resolve().parent.parent
+    backup_root = repo_root / BACKUP_ROOT_NAME
+    state_root = backup_root / ".state"
+    state_root.mkdir(parents=True, exist_ok=True)
+
+    compressor = "zstd" if shutil.which("zstd") else "gzip"
+    ext = "tar.zst" if compressor == "zstd" else "tar.gz"
+
+    home = Path.home()
+    stats = {"packed": 0, "unchanged": 0, "missing": 0, "empty": 0, "error": 0}
+
+    for name in BACKUP_DIRS:
+        src = str(home / name)
+        archive = str(backup_root / f"{name}.{ext}")
+        state_file = str(state_root / f"{name}.hash")
+        result = _pack_if_changed(src, archive, state_file, compressor)
+        stats[result] = stats.get(result, 0) + 1
+        rel = archive.replace(str(repo_root) + "/", "")
+        if result == "packed":
+            print(f"✓ {name}: упакован → {rel}")
+        elif result == "unchanged":
+            print(f"○ {name}: без изменений")
+        elif result == "missing":
+            print(f"○ {name}: каталога нет")
+        elif result == "empty":
+            print(f"○ {name}: пустой")
+        elif result == "error":
+            print(f"❌ {name}: ошибка")
+
+    print(
+        f"Итог: упаковано {stats['packed']}, без изменений {stats['unchanged']}, "
+        f"нет каталога {stats['missing']}, пусто {stats['empty']}, ошибок {stats['error']}"
+    )
+    print("─" * 32)
+    return None
 
 
 def project_init():
@@ -628,6 +758,7 @@ def push_projects():
 # Prehook функции - выполняются ДО rebuild
 PREHOOKS = [
     "project_init",  # клонирование отсутствующих проектов (из activation-scripts.nix)
+    "backup_home_dirs",  # архивы ~/Documents, Downloads, Pictures, Videos → backups/
     # "flake_check",  # отключено
     # "analyze_build",  # временно отключено
 ]
@@ -792,7 +923,7 @@ class RebuildProcess:
     def run(self):
         """Основная логика rebuild.
 
-        Порядок: коммит → prehook → rebuild → posthook → push.
+        Порядок: коммит → prehook → commit prehook → rebuild → posthook → push.
         """
         # Без изменений в git rebuild не выполняется: пересборка нужна
         # только когда конфиг поменялся. Обход — флаг --force.
@@ -811,6 +942,14 @@ class RebuildProcess:
             if not self.run_hooks(PREHOOKS, "Prehook"):
                 print("\n❌ Prehook упал, переключение отменено")
                 sys.exit(1)
+
+        # Prehook мог создать файлы в репозитории (backup_home_dirs пишет
+        # backups/*.tar.zst и .state/*.hash). Без отдельного коммита они
+        # останутся untracked и не попадут в push ниже.
+        if not self.args.no_commit and self.has_changes():
+            committed = (
+                self.commit_changes(f"{self.args.message} (prehook)") or committed
+            )
 
         # Запускаем rebuild
         rebuild_status = self.run_rebuild()

@@ -174,7 +174,7 @@ let
       ];
     };
     shell = {
-      avatar_path = "/home/kasiro/Загрузки/5289763524160726659.jpg";
+      avatar_path = "/home/kasiro/Downloads/_ (1).jpeg";
       font_family = "FiraCode Nerd Font";
       launcher = {
         app_grid = true;
@@ -224,7 +224,7 @@ let
       ];
       wallpaper_scheme = "m3-tonal-spot";
     };
-    wallpaper.directory = "/home/kasiro/Загрузки/wallpapers";
+    wallpaper.directory = "/home/kasiro/Downloads/wallpapers";
     weather.enabled = false;
     widget = {
       audio_visualizer = {
