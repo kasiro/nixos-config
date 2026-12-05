@@ -201,6 +201,7 @@ let
         shadow = false;
       };
       password_style = "random";
+      popup_shadows = false;
       screen_time_enabled = true;
       screenshot.show_cursor = true;
       settings_window_translucent = true;
@@ -222,7 +223,7 @@ let
         "kcolorscheme"
         "qt"
       ];
-      wallpaper_scheme = "m3-tonal-spot";
+      wallpaper_scheme = "m3-rainbow";
     };
     wallpaper.directory = "/home/kasiro/Downloads/wallpapers";
     weather.enabled = false;
