@@ -758,7 +758,7 @@ def push_projects():
 # Prehook функции - выполняются ДО rebuild
 PREHOOKS = [
     "project_init",  # клонирование отсутствующих проектов (из activation-scripts.nix)
-    "backup_home_dirs",  # архивы ~/Documents, Downloads, Pictures, Videos → backups/
+    # "backup_home_dirs",  # архивы ~/Documents, Downloads, Pictures, Videos → backups/
     # "flake_check",  # отключено
     # "analyze_build",  # временно отключено
 ]
