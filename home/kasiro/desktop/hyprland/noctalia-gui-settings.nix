@@ -174,7 +174,7 @@ let
       ];
     };
     shell = {
-      avatar_path = "/home/kasiro/Downloads/_ (1).jpeg";
+      avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg";
       font_family = "FiraCode Nerd Font";
       launcher = {
         app_grid = true;
