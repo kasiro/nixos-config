@@ -8,9 +8,6 @@
     priority = 100;
   };
 
-  # Для работы zram в initrd необходим systemd
-  boot.initrd.systemd.enable = true;
-
   # Оптимизация ядра под zram + медленный HDD
   boot.kernel.sysctl = {
     "vm.swappiness" = 150;
