@@ -17,6 +17,7 @@ end = [
 margin_edge = 0
 margin_ends = 0
 padding = 10
+radius = 0
 scale = 1.0500000081956387
 shadow = false
 start = [ "launcher", "workspaces", "audio_visualizer", "active_window" ]
@@ -86,7 +87,7 @@ concave_edge_corners = false
 enabled = false
 layer = "overlay"
 margin_edge = 8
-radius = 16
+radius = 0
 shadow = false
 show_dots = true
 smart_auto_hide = true
@@ -146,8 +147,17 @@ position = "top_center"
 [osd]
 position = "top_center"
 
+[plugin_settings."dmopp/settings-to-nix"]
+target_path = "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/noctalia-gui-settings.nix"
+
 [plugin_settings."noctalia/mpvpaper"]
 video_directory = "/home/kasiro/Downloads"
+
+[plugin_settings."noctalia/notes"]
+panel_position = "center"
+
+[plugin_settings."noctalia/screen_recorder"]
+video_encoder = "cpu"
 
 [plugins]
 auto_update = "none"
@@ -171,7 +181,7 @@ enabled = [ "noctalia/timer", "noctalia/wallhaven" ]
 [shell]
 avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg"
 clipboard_auto_paste = "off"
-corner_radius_scale = 2.0
+corner_radius_scale = 0.0
 font_family = "FiraCode Nerd Font"
 password_style = "random"
 popup_shadows = false
@@ -215,6 +225,7 @@ settings_window_translucent = true
 
     [shell.screen_corners]
     enabled = true
+    size = 1
 
     [shell.screenshot]
     save_to_file = false
@@ -274,6 +285,9 @@ enabled = false
 type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.wallhaven_2]
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.workspaces]
