@@ -1,13 +1,4 @@
-[accessibility]
-ui_scale = 1.05
-
-[audio]
-enable_sounds = true
-
 [bar.default]
-background_opacity = 0.62
-capsule = true
-capsule_fill = "surface"
 capsule_radius = 8
 center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot" ]
 concave_edge_corners = true
@@ -23,19 +14,10 @@ end = [
     "session",
     "control-center"
 ]
-font_family = "ComicShannsMono Nerd Font"
-font_scale = 1.0
 margin_edge = 0
 margin_ends = 0
 padding = 10
-position = "top"
-radius = 0
-reserve_space = true
 scale = 1.0500000081956387
-shadow = false
-start = [ "launcher", "workspaces", "audio_visualizer", "active_window" ]
-thickness = 34
-widget_spacing = 6
 
 [calendar]
 
@@ -89,16 +71,13 @@ concave_edge_corners = false
 enabled = false
 layer = "overlay"
 margin_edge = 8
-position = "bottom"
 radius = 16
-reserve_space = false
 shadow = false
 show_dots = true
 smart_auto_hide = true
 
 [location]
 address = "Novosibirsk"
-auto_locate = false
 
 [lockscreen]
 blurred_desktop = true
@@ -143,7 +122,6 @@ widget_order = [ "lockscreen-login-box@DVI-I-1" ]
         show_weather = true
 
 [nightlight]
-force = true
 temperature_day = 10000
 temperature_night = 9900
 
@@ -151,9 +129,6 @@ temperature_night = 9900
 position = "top_center"
 
 [osd]
-background_opacity = 0.57999999999999996
-offset_x = 8
-offset_y = 15
 position = "top_center"
 
 [plugin_settings."dmopp/settings-to-nix"]
@@ -192,13 +167,11 @@ avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg"
 clipboard_auto_paste = "off"
 corner_radius_scale = 2.0
 font_family = "FiraCode Nerd Font"
-password_style = "random"
 popup_shadows = false
 screen_time_enabled = true
 settings_expand_all_groups = true
 
     [shell.launcher]
-    app_grid = true
     fetch_exchange_rates = false
     pinned = [
         "obsidian",
@@ -218,28 +191,20 @@ settings_expand_all_groups = true
         "md.obsidian.Obsidian",
         "zed"
     ]
-    provider_prefix = ">"
     search_position = "top"
-    show_icons = true
-    sort_by_usage = true
     width = 860
 
         [shell.launcher.providers.calculator]
         global = true
-        prefix = ""
 
     [shell.panel]
     control_center_placement = "attached"
     control_center_position = "center"
     launcher_placement = "floating"
-    launcher_position = "center"
-    open_near_click_launcher = false
     shadow = false
-    transparency_mode = "glass"
 
     [shell.screen_corners]
     enabled = true
-    size = 28
 
     [shell.screenshot]
     save_to_file = false
@@ -270,13 +235,11 @@ directory = "/home/kasiro/Downloads/wallpapers"
 
 [weather]
 effects = false
-enabled = true
 
 [widget.audio_visualizer]
 bands = 17
 centered = false
 mirrored = false
-width = 128
 
 [widget.bar]
 type = "noctalia/timer:bar"
@@ -294,7 +257,6 @@ enabled = false
 enabled = false
 
 [widget.launcher]
-custom_image_colorize = true
 enabled = false
 
 [widget.mpvpaper]
@@ -307,6 +269,4 @@ type = "noctalia/wallhaven:wallhaven"
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.workspaces]
-font_weight = 400
-label_source = "name"
 style = "focus_hint"
