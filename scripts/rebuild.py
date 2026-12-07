@@ -18,6 +18,7 @@ import subprocess
 import sys
 import termios
 import time
+import tempfile
 from pathlib import Path
 
 # Проекты: полная информация (путь + git URL).
@@ -37,13 +38,6 @@ PROJECTS = [
     #     "git": "https://github.com/korneevnaanastasia-beep/Mars",
     # },
 ]
-
-# Каталоги в $HOME, которые prehook backup_home_dirs упаковывает в backups/.
-# Только существующие и непустые; архив пересобирается лишь при изменении
-# содержимого (fingerprint по путям + размер + mtime).
-BACKUP_DIRS = ["Documents", "Downloads", "Pictures", "Videos"]
-BACKUP_ROOT_NAME = "backups"
-
 
 def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
     """Запуск команды с выводом в реальном времени.
@@ -159,122 +153,6 @@ def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
     return proc.wait()
 
 
-# def analyze_build():
-#     """
-#     Анализ предстоящей сборки NixOS.
-#     Запускает nh os switch . --dry-run и парсит вывод.
-#     """
-#     print("\n📦 Предстоящая сборка:")
-#     print("─" * 32)
-#
-#     try:
-#         # Запускаем nh с --dry для получения информации
-#         result = subprocess.run(
-#             ["nh", "os", "switch", ".", "--dry"],
-#             capture_output=True,
-#             text=True,
-#             timeout=120,
-#         )
-#
-#         output = result.stdout + result.stderr
-#
-#         # Парсим количество дериваций
-#         derivations_count = 0
-#         build_count = 0
-#         download_count = 0
-#
-#         # Реальный формат вывода nh:
-#         # these 8 derivations will be built:
-#         #   /nix/store/xxx-foo.drv
-#         #   /nix/store/yyy-bar.drv
-#         deriv_match = re.search(
-#             r"these\s+(\d+)\s+derivations?\s+will be built", output, re.IGNORECASE
-#         )
-#         if deriv_match:
-#             derivations_count = int(deriv_match.group(1))
-#
-#         # Если не нашли стандартный паттерн — считаем строки с .drv
-#         if derivations_count == 0:
-#             deriv_lines = [
-#                 line
-#                 for line in output.split("\n")
-#                 if "/nix/store/" in line and ".drv" in line
-#             ]
-#             derivations_count = len(deriv_lines)
-#
-#         # nh не различает явно build/download в dry-run
-#         # Считаем всё как "будет построено" (консервативная оценка)
-#         build_count = derivations_count
-#         download_count = 0
-#
-#         # Вычисляем проценты
-#         if derivations_count > 0:
-#             build_pct = 100
-#             download_pct = 0
-#         else:
-#             build_pct = 0
-#             download_pct = 0
-#
-#         # Вывод результатов
-#         print(f"Дериваций: {derivations_count}")
-#         print(f"Сборка из исходников: {build_count} ({build_pct:.0f}%)")
-#         print(f"Скачивание бинарников: {download_count} ({download_pct:.0f}%)")
-#
-#         # Оценка: ~30 сек на деривацию
-#         if build_count > 0:
-#             estimated_sec = build_count * 30
-#             time_str = (
-#                 f"~{estimated_sec // 60} мин"
-#                 if estimated_sec >= 60
-#                 else f"~{estimated_sec} сек"
-#             )
-#         else:
-#             time_str = "<1 мин"
-#
-#         print(f"Примерное время: {time_str} (оценка)")
-#
-#         print("─" * 32)
-#
-#     except FileNotFoundError:
-#         print("❌ Команда 'nh' не найдена. Установите nh или используйте nix-build.")
-#     except subprocess.TimeoutExpired:
-#         print("⚠ Таймаут анализа сборки (>120 сек)")
-#     except Exception as e:
-#         print(f"⚠ Ошибка анализа: {e}")
-#
-#
-# def flake_check():
-#     """
-#     Prehook: проверка конфига (nix flake check --no-build).
-#     Ловит несуществующие NixOS-опции на этапе eval (без долгой сборки).
-#     Выполняется в текущей рабочей директории — той же, что у nh os switch .
-#     Возвращает False, если проверка упала.
-#     """
-#     print("\n🔍 Prehook: nix flake check --no-build")
-#     print("─" * 32)
-#
-#     try:
-#         returncode = stream_subprocess(
-#             ["nix", "flake", "check", "--no-build", "--offline"]
-#         )
-#
-#         if returncode != 0:
-#             print(f"⚠ nix flake check завершился с кодом {returncode}")
-#             print("─" * 32)
-#             return False
-#
-#         print("✓ Конфигурация прошла проверку")
-#         print("─" * 32)
-#         return True
-#
-#     except FileNotFoundError:
-#         print("❌ Команда 'nix' не найдена. Установите nix.")
-#         return False
-#     except Exception as e:
-#         print(f"⚠ Ошибка prehook: {e}")
-#         return False
-
-
 def _dir_fingerprint(path):
     """SHA-256 от (относительный путь, размер, mtime) всех файлов.
 
@@ -300,102 +178,6 @@ def _dir_fingerprint(path):
     except OSError:
         return None
     return h.hexdigest()
-
-
-def _pack_if_changed(src, archive, state_file, compressor):
-    """Упаковать каталог в архив, только если содержимое изменилось.
-
-    Возвращает: "packed" | "unchanged" | "missing" | "empty" | "error".
-    """
-    if not os.path.isdir(src):
-        return "missing"
-    try:
-        if not os.listdir(src):
-            return "empty"
-    except OSError:
-        return "error"
-
-    fp = _dir_fingerprint(src)
-    if fp is None:
-        return "error"
-
-    if os.path.exists(archive) and os.path.exists(state_file):
-        try:
-            with open(state_file, encoding="utf-8") as f:
-                if f.read().strip() == fp:
-                    return "unchanged"
-        except OSError:
-            pass
-
-    os.makedirs(os.path.dirname(archive), exist_ok=True)
-    parent = os.path.dirname(src)
-    base = os.path.basename(src)
-
-    # .git исключаем: история уже на GitHub (push_projects), бэкапить её
-    # в чужой репозиторий бессмысленно и раздувает размер.
-    try:
-        if compressor == "zstd":
-            cmd = ["tar", "--zstd", "--exclude=.git", "-cf", archive, "-C", parent, base]
-        else:
-            cmd = ["tar", "-czf", "--exclude=.git", archive, "-C", parent, base]
-        subprocess.run(cmd, check=True)
-    except (subprocess.CalledProcessError, FileNotFoundError) as e:
-        print(f"⚠ упаковка {src} не удалась: {e}")
-        return "error"
-
-    with open(state_file, "w", encoding="utf-8") as f:
-        f.write(fp)
-    return "packed"
-
-
-def backup_home_dirs():
-    """Prehook: упаковать ~/Documents и т.д. в backups/ репозитория.
-
-    Архивы попадают в git-коммит (см. run(): второй commit после prehook)
-    и переживают переустановку: install.sh распаковывает их обратно в $HOME.
-
-    Пересборка архива — только при изменении содержимого (fingerprint
-    сравнивается с backups/.state/<name>.hash).
-    """
-    print("\n📦 Prehook: backup_home_dirs")
-    print("─" * 32)
-
-    repo_root = Path(__file__).resolve().parent.parent
-    backup_root = repo_root / BACKUP_ROOT_NAME
-    state_root = backup_root / ".state"
-    state_root.mkdir(parents=True, exist_ok=True)
-
-    compressor = "zstd" if shutil.which("zstd") else "gzip"
-    ext = "tar.zst" if compressor == "zstd" else "tar.gz"
-
-    home = Path.home()
-    stats = {"packed": 0, "unchanged": 0, "missing": 0, "empty": 0, "error": 0}
-
-    for name in BACKUP_DIRS:
-        src = str(home / name)
-        archive = str(backup_root / f"{name}.{ext}")
-        state_file = str(state_root / f"{name}.hash")
-        result = _pack_if_changed(src, archive, state_file, compressor)
-        stats[result] = stats.get(result, 0) + 1
-        rel = archive.replace(str(repo_root) + "/", "")
-        if result == "packed":
-            print(f"✓ {name}: упакован → {rel}")
-        elif result == "unchanged":
-            print(f"○ {name}: без изменений")
-        elif result == "missing":
-            print(f"○ {name}: каталога нет")
-        elif result == "empty":
-            print(f"○ {name}: пустой")
-        elif result == "error":
-            print(f"❌ {name}: ошибка")
-
-    print(
-        f"Итог: упаковано {stats['packed']}, без изменений {stats['unchanged']}, "
-        f"нет каталога {stats['missing']}, пусто {stats['empty']}, ошибок {stats['error']}"
-    )
-    print("─" * 32)
-    return None
-
 
 def project_init():
     """
@@ -491,6 +273,63 @@ def project_init():
     print("─" * 32)
     return None
 
+def export_noctalia_config():
+    """
+    Prehook: экспорт текущих настроек Noctalia Shell в репозиторий.
+
+    `noctalia config export` читает конфиг с диска (не требует запущенного
+    демона), поэтому работает и до первого старта Noctalia. Ошибка экспорта
+    НЕ блокирует rebuild: на свежей системе CLI может отсутствовать, а
+    rebuild всё равно должен пройти. Файл пишется атомарно (tmp + rename),
+    чтобы при падении команды не оставить пустой/битый settings.toml.
+    """
+    print("\n🎨 Prehook: export_noctalia_config")
+    print("─" * 32)
+
+    target = Path(
+        "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/settings.toml"
+    )
+
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        # Пишем во временный файл в том же каталоге — os.replace на том же fs
+        # атомарен и не оставляет недописанный target при падении noctalia.
+        tmp_fd, tmp_name = tempfile.mkstemp(
+            dir=target.parent, prefix=".settings.", suffix=".toml.tmp"
+        )
+        try:
+            with os.fdopen(tmp_fd, "w") as f:
+                subprocess.run(
+                    ["noctalia", "config", "export"],
+                    check=True,
+                    stdout=f,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
+            os.replace(tmp_name, target)
+        except BaseException:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
+
+        print(f"✓ Экспортировано в {target}")
+
+    except FileNotFoundError:
+        print("⚠ noctalia не найдена — пропуск")
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or "").strip()
+        print(f"⚠ noctalia config export упал ({e.returncode}): {err}")
+    except OSError as e:
+        print(f"⚠ Не удалось записать {target}: {e}")
+    finally:
+        print("─" * 32)
+
+    # None (а не False) — даже при ошибке prehook считается успешным,
+    # rebuild продолжается.
+    return None
 
 def push_projects():
     """
@@ -757,10 +596,8 @@ def push_projects():
 
 # Prehook функции - выполняются ДО rebuild
 PREHOOKS = [
-    "project_init",  # клонирование отсутствующих проектов (из activation-scripts.nix)
-    # "backup_home_dirs",  # архивы ~/Documents, Downloads, Pictures, Videos → backups/
-    # "flake_check",  # отключено
-    # "analyze_build",  # временно отключено
+    "project_init",
+    "export_noctalia_config"
 ]
 
 # Posthook функции - выполняются ПОСЛЕ rebuild

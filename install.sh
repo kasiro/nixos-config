@@ -52,33 +52,36 @@ mv "$tmp" "$HWD_PATH"
 trap - EXIT
 echo "==> $HWD_PATH обновлён"
 
-# Флейки видят только отслеживаемые файлы.
-git add .
+# --- 2. Применение настроек Noctalia -----------------------------------
+# Экспортированный settings.toml лежит в репозитории (его обновляет prehook
+# в scripts/rebuild.py). Копируем в пользовательский слой Noctalia и, если
+# шелл уже запущен, явно перезагружаем конфигурацию. При первой установке
+# Noctalia ещё не установлена — файл просто останется для первого старта.
+NOCTALIA_SRC="$TARGET_DIR/home/kasiro/desktop/hyprland/settings.toml"
+NOCTALIA_DEST_DIR="$HOME/.config/noctalia"
+NOCTALIA_DEST="$NOCTALIA_DEST_DIR/settings.toml"
 
-# --- 2.5. Распаковка домашних каталогов из backups/ ----------------------
-# Архивы создаёт prehook backup_home_dirs в scripts/rebuild.py и коммитит
-# их в репозиторий. Распаковываем только если целевой каталог ещё не
-# существует или пуст — существующие данные не затираем.
-# BACKUP_DIR="$TARGET_DIR/backups"
-# if [ -d "$BACKUP_DIR" ]; then
-#   echo "==> Распаковка домашних каталогов из $BACKUP_DIR"
-#   for archive in "$BACKUP_DIR"/*.tar.zst "$BACKUP_DIR"/*.tar.gz; do
-#     [ -e "$archive" ] || continue
-#     name="$(basename "$archive")"
-#     name="${name%.tar.zst}"
-#     name="${name%.tar.gz}"
-#     dest="$HOME/$name"
-#     if [ -d "$dest" ] && [ -n "$(ls -A "$dest" 2>/dev/null)" ]; then
-#       echo "  ○ $name: уже существует и не пуст, пропуск"
-#       continue
-#     fi
-#     case "$archive" in
-#       *.tar.zst) tar --zstd -xf "$archive" -C "$HOME" ;;
-#       *.tar.gz)  tar -xzf  "$archive" -C "$HOME" ;;
-#     esac
-#     echo "  ✓ $name: распакован"
-#   done
-# fi
+if [ -f "$NOCTALIA_SRC" ]; then
+  echo "==> Применение настроек Noctalia"
+  mkdir -p "$NOCTALIA_DEST_DIR"
+  cp "$NOCTALIA_SRC" "$NOCTALIA_DEST"
+  echo "  ✓ Скопировано в $NOCTALIA_DEST"
+
+  if command -v noctalia >/dev/null 2>&1 && pgrep -x noctalia >/dev/null 2>&1; then
+    if noctalia msg config-reload; then
+      echo "  ✓ Конфигурация Noctalia перезагружена"
+    else
+      echo "  ⚠ Не удалось перезагрузить конфигурацию Noctalia (проверь вручную)"
+    fi
+  else
+    echo "  ○ Noctalia не запущена — настройки применятся при следующем старте"
+  fi
+else
+  echo "⚠ Файл настроек Noctalia не найден: $NOCTALIA_SRC, пропускаю"
+fi
+
+# Флейки видят только отслеживаемые файлы.
+git add . && git commit -m 'start'
 
 # --- 3. Проверка ДО переключения -----------------------------------------
 # Полный eval: ловит несуществующие опции за минуты, а не на середине сборки.
