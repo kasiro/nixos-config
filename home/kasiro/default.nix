@@ -32,5 +32,6 @@
     ripgrep
     fd
     jq
+    gtk4-icon-browser
   ];
 }
