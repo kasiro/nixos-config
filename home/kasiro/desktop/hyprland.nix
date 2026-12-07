@@ -46,7 +46,7 @@
             opacity = 1.0;
             padding = 6.0;
             radius = 16.0;
-            widget_spacing = 7;
+            widget_spacing = 12;
           }
         ];
         capsule_radius = 8;
@@ -243,7 +243,7 @@
         wallpaper_scheme = "m3-rainbow";
       };
       wallpaper.directory = "/home/kasiro/Downloads/wallpapers";
-      weather.enabled = false;
+      weather.enabled = true;
       widget = {
         audio_visualizer = {
           bands = 17;
@@ -255,7 +255,6 @@
         bluetooth.enabled = false;
         control-center.enabled = false;
         mpvpaper.type = "noctalia/mpvpaper:mpvpaper";
-        recorder.type = "noctalia/screen_recorder:recorder";
         wallhaven.type = "noctalia/wallhaven:wallhaven";
       };
     };
