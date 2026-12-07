@@ -98,7 +98,7 @@ end
 hl.config({
     general = {
         gaps_in                 = 5,
-        gaps_out                = 15,
+        gaps_out                = 11,
         border_size             = 2,
 
         col                     = {
@@ -113,7 +113,7 @@ hl.config({
     },
 
     decoration = {
-        rounding           = 18,
+        rounding           = 6,
         active_opacity     = 1.0,
         fullscreen_opacity = 1.0,
 
