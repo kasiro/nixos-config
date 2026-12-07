@@ -1,8 +1,13 @@
 # GTK/QT темы, иконки, курсоры — общие для всех DE (значения по умолчанию)
 { pkgs, lib, ... }:
-{
-  home.pointerCursor = lib.mkDefault {
-    name = "Bibata-Modern-Ice";
+let
+  theme = import ../../../../themes/kasiro/theme.nix;
+in {
+  # Явно включаем генерацию конфигурации курсора (требование Home Manager >= 25.05)
+  home.pointerCursor = {
+    enable = true;
+    name = theme.cursorTheme;
+    size = theme.cursorSize;
     package = pkgs.bibata-cursors;
   };
 
