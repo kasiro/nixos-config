@@ -23,6 +23,9 @@
   # Кеши приложений — в tmpfs рантайма пользователя, чтобы не писать на HDD
   # (XDG_RUNTIME_DIR управляется pam_systemd и здесь не трогается)
   xdg.cacheHome = "/run/user/1000/cache";
+  
+  # Явно включаем генерацию конфигурации курсора (требование Home Manager >= 25.05)
+  home.pointerCursor.enable = true;
 
   # Пакеты только для kasiro (DE-specific в desktop/*/packages.nix)
   home.packages = with pkgs; [
