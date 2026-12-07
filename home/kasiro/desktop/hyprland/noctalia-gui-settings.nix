@@ -11,28 +11,13 @@
 let
   settings = {
     bar.default = {
-      capsule_group = [
-        {
-          accordion = false;
-          accordion_direction = "end";
-          enabled = true;
-          fill = "surface";
-          id = "g1";
-          members = [ "clock" "date" ];
-          opacity = 1.0;
-          padding = 6.0;
-          radius = 16.0;
-          widget_spacing = 7;
-        }
-      ];
       capsule_radius = 8;
-      center = [ "group:g1" "bar" "wallpaper" "wallhaven" "mpvpaper" ];
-      concave_edge_corners = false;
+      concave_edge_corners = true;
       end = [
         "keyboard_layout"
+        "volume"
         "clipboard"
         "tray"
-        "volume"
         "sysmon"
         "bluetooth"
         "battery"
@@ -49,7 +34,9 @@ let
     config_version = 20;
     control_center = {
       calendar.show_events_card = false;
+      hidden_tabs = [ "weather" ];
       media.show_visualizer = false;
+      sidebar = "full";
       sidebar_section = "full";
       width = 800;
     };
@@ -139,6 +126,11 @@ let
       };
       widget_order = [ "lockscreen-login-box@DVI-I-1" ];
     };
+    nightlight = {
+      force = true;
+      temperature_day = 10000;
+      temperature_night = 9900;
+    };
     notification.position = "top_center";
     osd.position = "top_center";
     plugin_settings = {
@@ -149,12 +141,7 @@ let
     };
     plugins = {
       auto_update = "all";
-      enabled = [
-        "noctalia/timer"
-        "noctalia/wallhaven"
-        "noctalia/mpvpaper"
-        "dmopp/settings-to-nix"
-      ];
+      enabled = [ "noctalia/timer" "noctalia/wallhaven" "dmopp/settings-to-nix" ];
       source = [
         {
           kind = "git";
@@ -251,8 +238,10 @@ let
       battery.enabled = false;
       bluetooth.enabled = false;
       control-center.enabled = false;
+      launcher.enabled = false;
       mpvpaper.type = "noctalia/mpvpaper:mpvpaper";
       wallhaven.type = "noctalia/wallhaven:wallhaven";
+      workspaces.style = "focus_hint";
     };
   };
   settingsToml = (pkgs.formats.toml { }).generate "noctalia-settings.toml" settings;
