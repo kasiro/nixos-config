@@ -31,7 +31,7 @@ widget_spacing = 12
     opacity = 1.0
     padding = 6.0
     radius = 16.0
-    widget_spacing = 7
+    widget_spacing = 12
 
 [calendar]
 
@@ -188,6 +188,7 @@ settings_expand_all_groups = true
 settings_window_translucent = true
 
     [shell.launcher]
+    app_grid = true
     fetch_exchange_rates = false
     pinned = [
         "obsidian",
@@ -251,7 +252,7 @@ directory = "/home/kasiro/Downloads/wallpapers"
 
 [weather]
 effects = false
-enabled = false
+enabled = true
 
 [widget.audio_visualizer]
 bands = 17
@@ -278,9 +279,6 @@ enabled = false
 
 [widget.mpvpaper]
 type = "noctalia/mpvpaper:mpvpaper"
-
-[widget.recorder]
-type = "noctalia/screen_recorder:recorder"
 
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
