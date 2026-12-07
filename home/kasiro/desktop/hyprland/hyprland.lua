@@ -99,7 +99,7 @@ hl.config({
     general = {
         gaps_in                 = 5,
         gaps_out                = 11,
-        border_size             = 2,
+        border_size             = 2.5,
 
         col                     = {
             active_border   = "rgb(7366bd)",
@@ -113,7 +113,7 @@ hl.config({
     },
 
     decoration = {
-        rounding           = 0,
+        rounding           = 12,
         active_opacity     = 1.0,
         fullscreen_opacity = 1.0,
 
