@@ -36,7 +36,7 @@
       exec = "${pkgs.chromium}/bin/chromium --app=https://youtube.com/ --class=webapp-youtube";
       icon = "chromium"; # или путь к иконке
       terminal = false;
-      categories = [ "Network" "Video" ];
+      categories = [ "Network" "AudioVideo" ];
       settings.StartupWMClass = "webapp-youtube";
     };
 

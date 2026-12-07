@@ -26,12 +26,13 @@ let
         }
       ];
       capsule_radius = 8;
-      center = [ "group:g1" "bar" "wallpaper" "wallhaven" "mpvpaper" "recorder" ];
+      center = [ "group:g1" "bar" "wallpaper" "wallhaven" "mpvpaper" ];
       concave_edge_corners = false;
       end = [
         "keyboard_layout"
         "clipboard"
         "tray"
+        "volume"
         "sysmon"
         "bluetooth"
         "battery"
@@ -251,7 +252,6 @@ let
       bluetooth.enabled = false;
       control-center.enabled = false;
       mpvpaper.type = "noctalia/mpvpaper:mpvpaper";
-      recorder.type = "noctalia/screen_recorder:recorder";
       wallhaven.type = "noctalia/wallhaven:wallhaven";
     };
   };
