@@ -229,7 +229,31 @@ bind("V", hl.dsp.window.pseudo({ action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" })) -- SUPER+G: floating toggle
 -- bind("SPACE", hl.dsp.exec_cmd("hyprctl dispatch focusmode_toggle")) -- SUPER+Space: focus mode
 bind("X", hl.dsp.layout("togglesplit"))
-bind("S", hl.dsp.window.move({ workspace = "special:magic" }))
+-- SUPER+S: toggle — окно в фокусе уходит в magic или возвращается оттуда
+bind("S", function()
+    local win = hl.get_active_window()
+    if not win then return end
+
+    local ws = win.workspace
+    local in_magic = ws and ws.name == "special:magic"
+
+    if in_magic then
+        -- окно в magic → вернуть на текущий базовый воркспейс
+        -- (когда magic показан, get_active_workspace возвращает базовый,
+        --  а не сам special — поэтому id > 0)
+        local base = hl.get_active_workspace()
+        local target = "1"
+        if base and base.id and base.id > 0 then
+            target = tostring(base.id)
+        end
+        hl.dispatch(hl.dsp.window.move({ workspace = target }))
+    else
+        -- окно не в magic → отправить туда
+        hl.dispatch(hl.dsp.window.move({ workspace = "special:magic" }))
+    end
+end)
+
+-- SUPER+SHIFT+S: по-прежнему показывает/скрывает сам magic
 bind("SHIFT + S", hl.dsp.workspace.toggle_special("magic"))
 
 -- Resize mode
