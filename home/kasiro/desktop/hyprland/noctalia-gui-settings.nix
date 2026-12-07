@@ -45,7 +45,7 @@ let
       radius = 13;
       scale = 1.0500000081956387;
     };
-    config_version = 14;
+    config_version = 20;
     control_center = {
       calendar.show_events_card = false;
       sidebar_section = "full";
@@ -115,7 +115,7 @@ let
         placement_width = 1920.0;
         rotation = 0.0;
         settings = {
-          background_color = "surface_variant";
+          background_color = "surface_container";
           background_opacity = 0.88;
           background_radius = 12.0;
           center_password_text = false;

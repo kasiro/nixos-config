@@ -229,7 +229,8 @@ bind("V", hl.dsp.window.pseudo({ action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" })) -- SUPER+G: floating toggle
 -- bind("SPACE", hl.dsp.exec_cmd("hyprctl dispatch focusmode_toggle")) -- SUPER+Space: focus mode
 bind("X", hl.dsp.layout("togglesplit"))
-bind("SHIFT + M", hl.dsp.window.move({ workspace = "special:magic" }))
+bind("M", hl.dsp.window.move({ workspace = "special:magic" }))
+bind("SHIFT + M", hl.dsp.workspace.toggle_special("magic"))
 
 -- Resize mode
 -- bind("R", hl.dsp.exec_cmd("hyprctl dispatch togglespecialworkspace resize"))       -- SUPER+R: resize mode
