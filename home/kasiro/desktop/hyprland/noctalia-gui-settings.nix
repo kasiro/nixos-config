@@ -25,7 +25,7 @@ let
           widget_spacing = 7;
         }
       ];
-      capsule_radius = 10;
+      capsule_radius = 8;
       center = [ "group:g1" "bar" "wallpaper" "wallhaven" "mpvpaper" "recorder" ];
       concave_edge_corners = false;
       end = [
@@ -42,12 +42,12 @@ let
       margin_edge = 5;
       margin_ends = 7;
       padding = 10;
-      radius = 13;
       scale = 1.0500000081956387;
     };
     config_version = 20;
     control_center = {
       calendar.show_events_card = false;
+      media.show_visualizer = false;
       sidebar_section = "full";
       width = 800;
     };
@@ -176,24 +176,24 @@ let
     shell = {
       avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg";
       font_family = "FiraCode Nerd Font";
-      launcher = {
-        app_grid = true;
-        pinned = [
-          "zed"
-          "obsidian"
-          "chromium-browser"
-          "com.mitchellh.ghostty"
-          "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default"
-          "org.gnome.Nautilus"
-          "chrome-hmjcdonmhijmnefklekckjkeoknbiipb-Default"
-          "org.telegram.desktop"
-          "kitty"
-          "chrome-callopjomjkljkgpgnflciibleibpnbp-Default"
-          "Happ"
-          "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default"
-          "com.ayugram.desktop"
-        ];
-      };
+      launcher.pinned = [
+        "obsidian"
+        "chromium-browser"
+        "com.mitchellh.ghostty"
+        "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default"
+        "org.gnome.Nautilus"
+        "org.telegram.desktop"
+        "kitty"
+        "chrome-callopjomjkljkgpgnflciibleibpnbp-Default"
+        "Happ"
+        "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default"
+        "com.ayugram.desktop"
+        "Kimi"
+        "btop"
+        "net.lutris.Lutris"
+        "md.obsidian.Obsidian"
+        "zed"
+      ];
       panel = {
         control_center_placement = "attached";
         control_center_position = "center";
