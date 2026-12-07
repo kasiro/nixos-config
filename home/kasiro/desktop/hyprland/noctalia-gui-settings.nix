@@ -12,6 +12,7 @@ let
   settings = {
     bar.default = {
       capsule_radius = 8;
+      center = [ "clock" "date" "bar_2" "wallpaper" "wallhaven_2" ];
       concave_edge_corners = true;
       end = [
         "keyboard_layout"
@@ -60,7 +61,7 @@ let
           background = true;
           background_color = "surface";
           background_opacity = 0.29999999999999999;
-          background_radius = 10;
+          background_radius = 0;
           description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол. кому похуй - тот неуязвим.";
           opacity = 0.70000000000000007;
           title = "приколы";
@@ -136,8 +137,6 @@ let
     plugin_settings = {
       "dmopp/settings-to-nix".target_path = "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/noctalia-gui-settings.nix";
       "noctalia/mpvpaper".video_directory = "/home/kasiro/Downloads";
-      "noctalia/notes".panel_position = "center";
-      "noctalia/screen_recorder".video_encoder = "cpu";
     };
     plugins = {
       auto_update = "all";
@@ -235,12 +234,14 @@ let
         mirrored = false;
       };
       bar.type = "noctalia/timer:bar";
+      bar_2.type = "noctalia/timer:bar";
       battery.enabled = false;
       bluetooth.enabled = false;
       control-center.enabled = false;
       launcher.enabled = false;
       mpvpaper.type = "noctalia/mpvpaper:mpvpaper";
       wallhaven.type = "noctalia/wallhaven:wallhaven";
+      wallhaven_2.type = "noctalia/wallhaven:wallhaven";
       workspaces.style = "focus_hint";
     };
   };

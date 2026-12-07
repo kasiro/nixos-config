@@ -48,6 +48,15 @@
       categories = [ "Network" "InstantMessaging" ];
       settings.StartupWMClass = "webapp-max";
     };
+
+    onecompiler = {
+      name = "webapp-onecompiler";
+      exec = "${pkgs.chromium}/bin/chromium --app=https://onecompiler.com/chat/ --class=webapp-onecompiler";
+      icon = "chromium"; # или путь к иконке
+      terminal = false;
+      categories = [ "Network" "InstantMessaging" ];
+      settings.StartupWMClass = "webapp-onecompiler";
+    };
   };
 
   home.sessionVariables = {
