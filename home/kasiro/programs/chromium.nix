@@ -25,7 +25,7 @@
     deepseek = {
       name = "webapp-deepseek";
       exec = "${pkgs.chromium}/bin/chromium --app=https://chat.deepseek.com/ --class=webapp-deepseek";
-      icon = "deepseek"; # или путь к иконке
+      icon = "chromium"; # или путь к иконке
       terminal = false;
       categories = [ "Network" "InstantMessaging" ];
       settings.StartupWMClass = "webapp-deepseek";
@@ -34,7 +34,7 @@
     youtube = {
       name = "webapp-youtube";
       exec = "${pkgs.chromium}/bin/chromium --app=https://youtube.com/ --class=webapp-youtube";
-      icon = "youtube"; # или путь к иконке
+      icon = "chromium"; # или путь к иконке
       terminal = false;
       categories = [ "Network" "Video" ];
       settings.StartupWMClass = "webapp-youtube";
@@ -43,7 +43,7 @@
     max = {
       name = "webapp-max";
       exec = "${pkgs.chromium}/bin/chromium --app=https://web.max.ru/ --class=webapp-max";
-      icon = "max"; # или путь к иконке
+      icon = "chromium"; # или путь к иконке
       terminal = false;
       categories = [ "Network" "InstantMessaging" ];
       settings.StartupWMClass = "webapp-max";

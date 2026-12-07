@@ -39,9 +39,10 @@ let
         "session"
         "control-center"
       ];
-      margin_edge = 5;
-      margin_ends = 7;
+      margin_edge = 0;
+      margin_ends = 0;
       padding = 10;
+      radius = 0;
       scale = 1.0500000081956387;
     };
     config_version = 20;
@@ -89,13 +90,16 @@ let
       enabled = true;
       layer = "overlay";
       margin_edge = 8;
+      radius = 0;
       shadow = false;
       show_dots = true;
       smart_auto_hide = true;
     };
+    location.address = "Novosibirsk";
     lockscreen = {
       blurred_desktop = true;
       fingerprint = false;
+      grace_period_seconds = 5;
     };
     lockscreen_widgets = {
       enabled = false;
@@ -175,25 +179,33 @@ let
     };
     shell = {
       avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg";
+      clipboard_auto_paste = "off";
+      corner_radius_scale = 0.0;
       font_family = "FiraCode Nerd Font";
-      launcher.pinned = [
-        "obsidian"
-        "chromium-browser"
-        "com.mitchellh.ghostty"
-        "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default"
-        "org.gnome.Nautilus"
-        "org.telegram.desktop"
-        "kitty"
-        "chrome-callopjomjkljkgpgnflciibleibpnbp-Default"
-        "Happ"
-        "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default"
-        "com.ayugram.desktop"
-        "Kimi"
-        "btop"
-        "net.lutris.Lutris"
-        "md.obsidian.Obsidian"
-        "zed"
-      ];
+      launcher = {
+        fetch_exchange_rates = false;
+        pinned = [
+          "obsidian"
+          "chromium-browser"
+          "com.mitchellh.ghostty"
+          "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default"
+          "org.gnome.Nautilus"
+          "org.telegram.desktop"
+          "kitty"
+          "chrome-callopjomjkljkgpgnflciibleibpnbp-Default"
+          "Happ"
+          "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default"
+          "com.ayugram.desktop"
+          "Kimi"
+          "btop"
+          "net.lutris.Lutris"
+          "md.obsidian.Obsidian"
+          "zed"
+        ];
+        providers.calculator.global = true;
+        search_position = "top";
+        width = 860;
+      };
       panel = {
         control_center_placement = "attached";
         control_center_position = "center";
@@ -202,9 +214,10 @@ let
       };
       password_style = "random";
       popup_shadows = false;
+      screen_corners.enabled = false;
       screen_time_enabled = true;
       screenshot.show_cursor = true;
-      settings_window_translucent = true;
+      settings_expand_all_groups = true;
     };
     theme = {
       builtin = "Noctalia";
@@ -226,7 +239,7 @@ let
       wallpaper_scheme = "m3-rainbow";
     };
     wallpaper.directory = "/home/kasiro/Downloads/wallpapers";
-    weather.enabled = false;
+    weather.enabled = true;
     widget = {
       audio_visualizer = {
         bands = 17;
