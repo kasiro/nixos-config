@@ -162,14 +162,14 @@
       notification.position = "top_center";
       osd.position = "top_center";
       plugin_settings = {
-        # "noctalia/mpvpaper".video_directory = "/home/kasiro/Downloads";
+        "noctalia/mpvpaper".video_directory = "/home/kasiro/Downloads";
       };
       plugins = {
         auto_update = "all";
         enabled = [
           "noctalia/timer"
           "noctalia/wallhaven"
-          # "noctalia/mpvpaper"
+          "noctalia/mpvpaper"
         ];
         source = [
           {
