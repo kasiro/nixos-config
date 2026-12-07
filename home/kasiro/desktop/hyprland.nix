@@ -55,7 +55,7 @@
         end = [
           "keyboard_layout"
           "clipboard"
-          "voulme"
+          "volume"
           "tray"
           "sysmon"
           "bluetooth"
