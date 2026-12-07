@@ -4,6 +4,7 @@ let
 
   ignored = [
     "default.nix"
+    "cursor.nix"
   ];
 
   entries = builtins.readDir dir;
