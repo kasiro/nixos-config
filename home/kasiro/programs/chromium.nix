@@ -57,6 +57,15 @@
       categories = [ "Network" "InstantMessaging" ];
       settings.StartupWMClass = "webapp-onecompiler";
     };
+
+    minimax = {
+      name = "webapp-minimax";
+      exec = "${pkgs.chromium}/bin/chromium --app=https://agent.minimax.io/ --class=webapp-minimax";
+      icon = "chromium"; # или путь к иконке
+      terminal = false;
+      categories = [ "Network" "InstantMessaging" ];
+      settings.StartupWMClass = "webapp-minimax";
+    };
   };
 
   home.sessionVariables = {
