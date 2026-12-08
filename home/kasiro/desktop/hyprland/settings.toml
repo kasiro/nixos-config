@@ -1,6 +1,6 @@
 [bar.default]
 capsule_radius = 8
-center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot" ]
+center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "status" ]
 concave_edge_corners = false
 end = [
     "keyboard_layout",
@@ -158,7 +158,7 @@ video_encoder = "cpu"
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven" ]
+enabled = [ "noctalia/timer", "noctalia/wallhaven", "gabedunn/voxtype" ]
 
     [[plugins.source]]
     kind = "git"
@@ -281,6 +281,9 @@ enabled = false
 
 [widget.mpvpaper]
 type = "noctalia/mpvpaper:mpvpaper"
+
+[widget.status]
+type = "gabedunn/voxtype:status"
 
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
