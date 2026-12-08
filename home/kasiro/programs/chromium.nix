@@ -68,6 +68,12 @@ in
       url = "https://agent.minimax.io/";
       categories = [ "Network" "InstantMessaging" ];
     };
+
+    senkuro = mkWebapp {
+      name = "senkuro";
+      url = "https://senkuro.me/";
+      categories = [ "Network" ];
+    };
   };
 
   home.sessionVariables = {
