@@ -6,6 +6,7 @@ let
     "default.nix"
     "qbittorrent.nix"
     "ydotool.nix"
+    "zapret.nix"
   ];
 
   entries = builtins.readDir dir;
