@@ -49,6 +49,35 @@ width = 800
     [control_center.media]
     show_visualizer = false
 
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 288.0
+    box_width = 528.0
+    cx = 1640.0
+    cy = 924.0
+    output = "DVI-I-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
+        background = true
+        background_color = "surface"
+        background_opacity = 0.29999999999999999
+        background_radius = 10
+        description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол. кому похуй - тот неуязвим."
+        opacity = 0.70000000000000007
+        title = "приколы"
+
 [dock]
 auto_hide = false
 background_opacity = 0.079999998211860657
@@ -232,6 +261,9 @@ bands = 17
 centered = false
 mirrored = false
 
+[widget.bar]
+type = "noctalia/timer:bar"
+
 [widget.bar_2]
 type = "noctalia/timer:bar"
 
@@ -249,6 +281,9 @@ enabled = false
 
 [widget.mpvpaper]
 type = "noctalia/mpvpaper:mpvpaper"
+
+[widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
 
 [widget.wallhaven_2]
 type = "noctalia/wallhaven:wallhaven"
