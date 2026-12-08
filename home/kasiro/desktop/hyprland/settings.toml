@@ -51,7 +51,7 @@ width = 800
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000005" ]
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
