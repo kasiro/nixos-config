@@ -1,4 +1,15 @@
-{pkgs, ... }: {
+{pkgs, ... }:
+let
+  mkWebapp = { name, url, categories ? ["Network"], icon ? "chromium" }: {
+    name = "webapp-${name}";
+    exec = "${pkgs.chromium}/bin/chromium --app=${url} --class=webapp-${name}";
+    icon = icon;
+    terminal = false;
+    categories = categories;
+    settings.StartupWMClass = "webapp-${name}";
+  };
+in
+{
   programs.chromium = {
     enable = true;
     package = pkgs.chromium.override {
@@ -22,49 +33,40 @@
   };
 
   xdg.desktopEntries = {
-    deepseek = {
-      name = "webapp-deepseek";
-      exec = "${pkgs.chromium}/bin/chromium --app=https://chat.deepseek.com/ --class=webapp-deepseek";
-      icon = "chromium"; # или путь к иконке
-      terminal = false;
+    deepseek = mkWebapp {
+      name = "deepseek";
+      url = "https://chat.deepseek.com/";
       categories = [ "Network" "InstantMessaging" ];
-      settings.StartupWMClass = "webapp-deepseek";
     };
 
-    youtube = {
-      name = "webapp-youtube";
-      exec = "${pkgs.chromium}/bin/chromium --app=https://youtube.com/ --class=webapp-youtube";
-      icon = "chromium"; # или путь к иконке
-      terminal = false;
+    youtube = mkWebapp {
+      name = "youtube";
+      url = "https://youtube.com/";
       categories = [ "Network" "AudioVideo" ];
-      settings.StartupWMClass = "webapp-youtube";
     };
 
-    max = {
-      name = "webapp-max";
-      exec = "${pkgs.chromium}/bin/chromium --app=https://web.max.ru/ --class=webapp-max";
-      icon = "chromium"; # или путь к иконке
-      terminal = false;
+    max = mkWebapp {
+      name = "max";
+      url = "https://web.max.ru/";
       categories = [ "Network" "InstantMessaging" ];
-      settings.StartupWMClass = "webapp-max";
     };
 
-    onecompiler = {
-      name = "webapp-onecompiler";
-      exec = "${pkgs.chromium}/bin/chromium --app=https://onecompiler.com/chat/ --class=webapp-onecompiler";
-      icon = "chromium"; # или путь к иконке
-      terminal = false;
+    vk = mkWebapp {
+      name = "vk";
+      url = "https://vk.ru/";
       categories = [ "Network" "InstantMessaging" ];
-      settings.StartupWMClass = "webapp-onecompiler";
     };
 
-    minimax = {
-      name = "webapp-minimax";
-      exec = "${pkgs.chromium}/bin/chromium --app=https://agent.minimax.io/ --class=webapp-minimax";
-      icon = "chromium"; # или путь к иконке
-      terminal = false;
+    onecompiler = mkWebapp {
+      name = "onecompiler";
+      url = "https://onecompiler.com/chat/";
       categories = [ "Network" "InstantMessaging" ];
-      settings.StartupWMClass = "webapp-minimax";
+    };
+    
+    minimax = mkWebapp {
+      name = "minimax";
+      url = "https://agent.minimax.io/";
+      categories = [ "Network" "InstantMessaging" ];
     };
   };
 

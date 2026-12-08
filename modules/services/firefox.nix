@@ -1,7 +1,7 @@
 # Firefox
 { ... }:
 {
-  programs.firefox.enable = false;
+  programs.firefox.enable = true;
 
   # Фикс темы: Firefox не следует libadwaita-цветам GTK (сломанный контраст)
   programs.firefox.preferences = {

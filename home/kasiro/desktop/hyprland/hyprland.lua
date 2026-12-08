@@ -17,7 +17,7 @@
 
 local features = {
     nvidia = true,
-    extra_autostart = false,
+    extra_autostart = true,
 }
 
 -- ======== --
@@ -45,10 +45,6 @@ hl.monitor({
 
 hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia -d")
-    -- hl.exec_cmd("/run/wrappers/bin/xdg-desktop-portal-hyprland")
-    -- hl.exec_cmd("/run/wrappers/bin/xdg-desktop-portal-gtk")
-    -- hl.exec_cmd("xrdb ~/.Xresources")
-
 
     if features.extra_autostart then
         -- hl.exec_cmd("Telegram -startintray")
