@@ -158,7 +158,7 @@ video_encoder = "cpu"
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven", "gabedunn/voxtype" ]
+enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview" ]
 
     [[plugins.source]]
     kind = "git"
@@ -283,6 +283,7 @@ enabled = false
 type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.status]
+enabled = false
 type = "gabedunn/voxtype:status"
 
 [widget.wallhaven]
