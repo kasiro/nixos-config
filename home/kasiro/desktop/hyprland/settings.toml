@@ -177,6 +177,7 @@ enabled = [ "noctalia/timer", "noctalia/wallhaven" ]
 
 [shell]
 avatar_path = "/home/kasiro/Downloads/avatars/_ (1).jpeg"
+circular_avatar = false
 clipboard_auto_paste = "off"
 corner_radius_scale = 0.0
 font_family = "FiraCode Nerd Font"
