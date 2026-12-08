@@ -287,8 +287,5 @@ type = "noctalia/mpvpaper:mpvpaper"
 [widget.wallhaven]
 type = "noctalia/wallhaven:wallhaven"
 
-[widget.wallhaven_2]
-type = "noctalia/wallhaven:wallhaven"
-
 [widget.workspaces]
 style = "focus_hint"

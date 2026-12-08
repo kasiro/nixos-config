@@ -331,6 +331,15 @@ def export_noctalia_config():
     # rebuild продолжается.
     return None
 
+def clean_noctalia_config():
+    """
+    удаляет из home/kasiro/desktop/hyprland/settings.toml
+    - widget.wallhaven_2
+    - plugin_settings."dmopp/settings-to-nix"
+    - launcher из начала слева
+    """
+    ...
+
 def push_projects():
     """
     Posthook: коммит и push изменений в проектах из PROJECTS.

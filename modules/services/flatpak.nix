@@ -6,7 +6,7 @@
   ];
 
   services.flatpak = {
-    enable = false;
+    enable = true;
     remotes = [
       {
         name = "flathub";
@@ -15,7 +15,8 @@
     ];
     packages = [
       # "com.usebottles.bottles"
-      "io.keet.Keet"
+      # "io.keet.Keet"
+      "ru.yandex.Browser"
     ];
   };
 }
