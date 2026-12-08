@@ -20,7 +20,7 @@ padding = 10
 radius = 0
 scale = 1.0500000081956387
 shadow = false
-start = [ "launcher", "workspaces", "audio_visualizer", "active_window" ]
+start = [ "workspaces", "audio_visualizer", "active_window" ]
 widget_spacing = 12
 
     [[bar.default.capsule_group]]
@@ -146,9 +146,6 @@ position = "top_center"
 
 [osd]
 position = "top_center"
-
-[plugin_settings."dmopp/settings-to-nix"]
-target_path = "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/noctalia-gui-settings.nix"
 
 [plugin_settings."noctalia/mpvpaper"]
 video_directory = "/home/kasiro/Downloads"
@@ -285,6 +282,9 @@ enabled = false
 type = "noctalia/mpvpaper:mpvpaper"
 
 [widget.wallhaven]
+type = "noctalia/wallhaven:wallhaven"
+
+[widget.wallhaven_2]
 type = "noctalia/wallhaven:wallhaven"
 
 [widget.workspaces]
