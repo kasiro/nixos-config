@@ -4,6 +4,8 @@
     inputs.zapret2-nix.nixosModules.default
   ];
 
+  disabledModules = [ "services/networking/zapret2.nix" ];
+
   services.zapret2 = {
     enable = true;
 
