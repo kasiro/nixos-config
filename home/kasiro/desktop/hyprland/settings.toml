@@ -1,6 +1,6 @@
 [bar.default]
 capsule_radius = 8
-center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "status" ]
+center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "bar_3" ]
 concave_edge_corners = false
 end = [
     "keyboard_layout",
@@ -156,9 +156,13 @@ panel_position = "center"
 [plugin_settings."noctalia/screen_recorder"]
 video_encoder = "cpu"
 
+[plugin_settings."robpidev/ai-hub"]
+api_key = "oc_sk_07a8e710e476_dL2oHEEX2pABfmVNakOgh_W0QeSH7KPJ"
+provider = "zen"
+
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview" ]
+enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview", "felipeartur/ai-usagebar" ]
 
     [[plugins.source]]
     kind = "git"
@@ -266,6 +270,9 @@ type = "noctalia/timer:bar"
 
 [widget.bar_2]
 type = "noctalia/timer:bar"
+
+[widget.bar_3]
+type = "felipeartur/ai-usagebar:bar"
 
 [widget.battery]
 enabled = false
