@@ -7,6 +7,7 @@ let
     "default.nix"
     "hermes.nix"
     "voxtype.nix"
+    "cliamp.nix"
   ];
 
   entries = builtins.readDir dir;
