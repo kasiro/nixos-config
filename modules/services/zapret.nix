@@ -1,7 +1,7 @@
 { inputs, ... }:
 {
   imports = [
-    inputs.zapret2-nix.nixosModules.default # <-- Импортируем модуль здесь
+    inputs.zapret2-nix.nixosModules.default
   ];
 
   services.zapret2 = {

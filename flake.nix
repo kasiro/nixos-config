@@ -56,7 +56,6 @@
         specialArgs = { inherit inputs pkgs-steam; };
         modules = [
           ./configuration.nix
-          zapret2-nix.nixosModules.default
           home-manager.nixosModules.home-manager
           chaotic.nixosModules.default {
             _module.args.pkgs-unstable = pkgs-unstable;
