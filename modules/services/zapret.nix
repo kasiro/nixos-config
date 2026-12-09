@@ -1,7 +1,7 @@
-{ ... }:
+{ inputs, ... }:
 {
-  disabledModules = [
-    "services/networking/zapret2.nix"
+  imports = [
+    inputs.zapret2-nix.nixosModules.default # <-- Импортируем модуль здесь
   ];
 
   services.zapret2 = {
