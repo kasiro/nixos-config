@@ -5,9 +5,8 @@ let
   # Файлы, которые НЕ нужно импортировать
   ignored = [
     "default.nix"
-    "dbeaver.nix"
     "hermes.nix"
-    "tealdeer.nix"
+    "voxtype.nix"
   ];
 
   entries = builtins.readDir dir;
