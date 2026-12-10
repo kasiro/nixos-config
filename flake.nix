@@ -18,7 +18,6 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
-    zapret2-nix.url = "github:ZenonEl/zapret2-nix";
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
     hyprland.url = "github:hyprwm/Hyprland?rev=423da96907feb3eef7ca4e06dc5cb69e9eec63a8";
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
