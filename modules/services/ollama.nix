@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-cuda;
+    package = pkgs.ollama-vulkan;
     # Опционально: предзагрузка моделей при старте системы
     # loadModels = [
     #   "deepseek-r1:1.5b"
