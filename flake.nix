@@ -34,7 +34,6 @@
       # hermes-agent,
       hyprland,
       nixpkgs-steam,
-      zapret2-nix,
       ...
     }@inputs:
     let
