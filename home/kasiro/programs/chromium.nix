@@ -74,6 +74,12 @@ in
       url = "https://senkuro.me/";
       categories = [ "Network" ];
     };
+
+   wildberries = mkWebapp {
+      name = "wildberries";
+      url = "https://www.wildberries.ru/";
+      categories = [ "Network" ];
+    };
   };
 
   home.sessionVariables = {
