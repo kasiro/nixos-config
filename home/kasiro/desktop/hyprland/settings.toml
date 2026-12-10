@@ -162,7 +162,7 @@ provider = "zen"
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview", "felipeartur/ai-usagebar" ]
+enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview" ]
 
     [[plugins.source]]
     kind = "git"
