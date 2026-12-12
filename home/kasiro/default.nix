@@ -32,5 +32,8 @@
     ripgrep
     fd
     jq
+    lsd
+    mission-center
+    adwsteamgtk
   ];
 }

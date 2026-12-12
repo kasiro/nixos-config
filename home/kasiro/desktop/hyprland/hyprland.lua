@@ -47,7 +47,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("noctalia -d")
 
     if features.extra_autostart then
-        -- hl.exec_cmd("Telegram -startintray")
+        hl.exec_cmd("chromium --keep-alive-for-test --no-startup-window")
         -- hl.exec_cmd("udiskie -s -m flat --menu-update-workaround")
         -- hl.exec_cmd("steam -silent", { workspace = "10 silent" })
         -- hl.exec_cmd("discord --start-minimized", { workspace = "10 silent" })
