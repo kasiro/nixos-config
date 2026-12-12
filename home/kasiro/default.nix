@@ -34,6 +34,5 @@
     jq
     lsd
     mission-center
-    adwsteamgtk
   ];
 }
