@@ -18,6 +18,7 @@
       # "io.keet.Keet"
       "ru.yandex.Browser"
       "ru.linux_gaming.PortProton"
+      "io.github.Foldex.AdwSteamGtk"
     ];
   };
 }
