@@ -14,5 +14,6 @@
     libGL
     fontconfig
     freetype
+    qt6.qtbase
   ];
 }
