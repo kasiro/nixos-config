@@ -15,5 +15,6 @@
     fontconfig
     freetype
     qt6.qtbase
+    gtk2
   ];
 }
