@@ -409,18 +409,6 @@ for key, dir in pairs(arrowDirections) do
         { repeating = true })
 end
 
-bind("mouse_down", function()
-    if is_scrolling() then
-        scrolling_focus("left")           -- scrolling: фокус на левую колонку
-    end
-end)
-
-bind("mouse_up", function()
-    if is_scrolling() then
-        scrolling_focus("right")          -- scrolling: фокус на правую колонку
-    end
-end)
-
 -- Cycle floating / tiled
 -- bind("N", hl.dsp.window.cycle_next({ floating = true }))
 -- bind("SHIFT + N", hl.dsp.window.cycle_next({ tiled = true }))
