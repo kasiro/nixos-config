@@ -3,7 +3,33 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, inputs, ... }: {
+{ pkgs, lib, inputs, ... }:
+let
+  hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland rec {
+    pname = "hyprscroller-ng";
+    version = "unstable-2026-05-18"; # или актуальная дата
+
+    src = pkgs.fetchFromGitHub {
+      owner = "kuroiko0429";
+      repo = "hyprscroller-ng";
+      rev = "main"; # или конкретный коммит для стабильности
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # замените на реальный хеш
+    };
+
+    # Зависимости из документации плагина[reference:1]
+    buildInputs = with pkgs; [
+      libdrm
+      libinput
+      libudev
+      pangocairo
+      pixman
+      wayland
+      libxkbcommon
+    ];
+
+    nativeBuildInputs = with pkgs; [ cmake pkg-config ];
+  };
+in {
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -26,7 +52,7 @@
 
     # Плагины Hyprland
     plugins = [
-      inputs.hyprscroller-ng.packages.${pkgs.stdenv.hostPlatform.system}.default
+      hyprscroller-ng
     ];
   };
 
