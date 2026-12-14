@@ -102,7 +102,7 @@ hl.config({
             inactive_border = "rgb(4c4f69)",
         },
 
-        layout                  = "hyprscrolling",
+        layout                  = "scrolling",
         allow_tearing           = false,
         resize_on_border        = true,
         extend_border_grab_area = 15,
@@ -177,23 +177,13 @@ hl.config({
         enabled = true,
     },
 
-     plugin = {
-        hyprscrolling = {
-            column_width = 0.5,
-            fullscreen_on_one_column = false,   -- окно 0.5 не растягивается на весь экран
-            focus_fit_method = 0,               -- 0 = центрирование, 1 = вписать в экран
-            follow_focus = true,
-            follow_debounce_ms = 0,
-        },
+    scrolling = {
+        column_width = 0.5,
+        -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+        fullscreen_on_one_column = false, -- окно не растягивается на весь экран
+        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
+        follow_focus = true,
     },
-
-    -- scrolling = {
-    --     column_width = 0.5,
-    --     -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
-    --     fullscreen_on_one_column = false, -- окно не растягивается на весь экран
-    --     focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
-    --     follow_focus = true,
-    -- },
 })
 
 -- ========== --
