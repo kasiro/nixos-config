@@ -3,7 +3,20 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, inputs, ... }: {
+{ pkgs, lib, inputs, ... }:
+let
+  hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
+    pluginName = "hyprscroller";
+    version = "0-unstable-2026-05-18";
+    src = pkgs.fetchFromGitHub {
+      owner = "kuroiko0429"; # или актуальный репозиторий
+      repo = "hyprscroller-ng";
+      rev = "master";
+      hash = "sha256-8De7/fyjF9r2rIR9J7YilI3RmofyR/ttelpoFgA2FoU="; # получите через nix-prefetch-github
+    };
+    nativeBuildInputs = [ pkgs.cmake ];
+  });
+in {
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -26,6 +39,7 @@
 
     # Плагины Hyprland
     plugins = [
+      hyprscroller-ng
     ];
   };
 
