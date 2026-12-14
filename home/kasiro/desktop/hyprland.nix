@@ -15,6 +15,13 @@ let
       hash = "sha256-8De7/fyjF9r2rIR9J7YilI3RmofyR/ttelpoFgA2FoU="; # получите через nix-prefetch-github
     };
     nativeBuildInputs = [ pkgs.cmake ];
+
+    meta = {
+      description = "Hyprland scrolling layout plugin (ng fork)";
+      homepage = "https://github.com/kuroiko0429/hyprscroller-ng";
+      license = lib.licenses.mit;
+      platforms = lib.platforms.linux;
+    };
   });
 in {
   wayland.windowManager.hyprland = {
