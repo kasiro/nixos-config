@@ -1,0 +1,211 @@
+// ============================================================================
+// Niri configuration (ported from Hyprland Lua config)
+// ============================================================================
+
+include "/home/kasiro/.config/niri/noctalia.kdl"
+
+// --- Input ---
+input {
+    keyboard {
+        xkb {
+            layout "us, ru"
+            options "grp:alt_shift_toggle"
+        }
+    }
+    mouse {
+        accel-profile "flat"
+        accel-speed -0.6
+    }
+    // touchpad {
+    //     natural-scroll false
+    // }
+}
+
+// --- Outputs ---
+output "DVI-I-1" { // Укажите ваш реальный output, если он не eDP-1
+    // mode "preferred"
+    scale 1.0
+}
+
+// --- Layout ---
+layout {
+    // Аналог gaps_in/gaps_out (Niri использует единое значение)
+    gaps 8
+
+    // Центрирование активной колонки
+    center-focused-column "always"
+    always-center-single-column
+
+    // Ширина колонок по умолчанию — половина экрана
+    default-column-width { proportion 0.5; }
+
+    // Пресеты ширины для Mod+R
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+        proportion 1.0
+    }
+
+    // Оформление (аналог decoration в Hyprland)
+    focus-ring {
+        // off
+        width 2
+        active-color "#7366bd"
+        inactive-color "#4c4f69"
+    }
+    border {
+        width 2
+        active-color "#7366bd"
+        inactive-color "#4c4f69"
+    }
+    shadow {
+        // off (в Hyprland shadow.enabled = false)
+    }
+    // dim-inactive не поддерживается напрямую, можно эмулировать через window-rule
+}
+
+// --- Key Bindings ---
+binds {
+    // Program launch
+    Mod+Return { spawn "kitty"; }
+    Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Space { spawn "noctalia" "msg" "panel-toggle" "omerfuyar/overview:center"; }
+
+    // Window management
+    Mod+Q { close-window; }
+    Mod+F { toggle-windowed-fullscreen; } // или fullscreen-window
+    Mod+V { toggle-window-floating; }
+    Mod+G { toggle-window-floating; } // в Hyprland был float toggle
+
+    // Magic workspace (аналог special:magic)
+    Mod+S { toggle-special-workspace "magic"; }
+    Mod+Shift+S { toggle-special-workspace "magic"; }
+
+    // Reload
+    Mod+Shift+R { spawn "hyprctl" "reload"; spawn "noctalia" "msg" "config-reload"; }
+
+    // System
+    // Mod+L { spawn "hyprlock"; }
+
+    // Brightness
+    XF86MonBrightnessUp { spawn "brightnessctl" "set" "+2%"; }
+    XF86MonBrightnessDown { spawn "brightnessctl" "set" "2%-"; }
+
+    // Volume & media
+    XF86AudioRaiseVolume { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
+    XF86AudioLowerVolume { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+
+    // Screenshots
+    Print { spawn "grim" "-" "|" "wl-copy"; } // полный скриншот (упрощённо)
+    Mod+Print { spawn "sh" "-c" "grim -g \"$(slurp -d)\" - | wl-copy"; } // область
+
+    // Focus / move / resize with arrows
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+    Mod+Ctrl+Left { set-column-width "-10%"; }
+    Mod+Ctrl+Right { set-column-width "+10%"; }
+    Mod+Ctrl+Up { set-window-height "-10%"; }
+    Mod+Ctrl+Down { set-window-height "+10%"; }
+
+    // Workspaces (аналог SUPER+1..10)
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
+
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 6; }
+    // ... и так далее для 3-10
+
+    // Cycle floating / tiled (опционально)
+    // Mod+N { cycle-window-next; }
+    // Mod+Shift+N { cycle-window-prev; }
+
+    // Mouse bindings
+    // Mod+mouse:272 ... (в Niri синтаксис для мыши отличается)
+}
+
+// --- Window Rules ---
+// Аналог xwayland-float-no-initial-focus
+window-rule {
+    match xwayland=true floating=true
+    // no-initial-focus не поддерживается напрямую
+}
+
+// Аналог float-no-dim
+window-rule {
+    match floating=true
+    // no-dim не поддерживается напрямую
+}
+
+// Аналог dialogs-float-center
+window-rule {
+    match title="^(Open|Save|Choose|Select|Library|File Upload|Choose wallpaper)(.*)$"
+    open-floating true
+    default-floating-position x=0 y=0 relative-to="center"
+}
+
+// --- Layer Rules ---
+// Аналог noctalia-blur
+layer-rule {
+    match namespace="^noctalia-(bar|desktop-widget)-.*$"
+    // blur в Niri может быть недоступен или требовать плагинов
+}
+
+// --- Workspace Rules ---
+// Именованные воркспейсы
+workspace "1" { default-name "1"; }
+workspace "2" { default-name "2"; }
+workspace "3" { default-name "3"; }
+workspace "4" { default-name "4"; }
+workspace "5" { default-name "5"; }
+workspace "6" { default-name "6"; }
+// ... и так далее
+
+// --- Autostart ---
+spawn-at-startup "noctalia" "-d"
+
+// --- Environment Variables ---
+environment {
+    XDG_CURRENT_DESKTOP "niri" // или "niri"
+    QT_SCALE_FACTORS "1.3"
+    QT_ENABLE_HIGHDPI_SCALING "1"
+    QT_FONT_DPI "81"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "1"
+    QT_QPA_PLATFORMTHEME "qt5ct"
+    QT_STYLE_OVERRIDE "kvantum"
+    QT_QPA_PLATFORM "wayland;xcb"
+    QT_SCALE_FACTOR_ROUNDING_POLICY "RoundPreferFloor"
+    GTK_SCALE "1"
+    GDK_DPI_SCALE "1"
+    GTK_USE_PORTAL "1"
+    XCURSOR_SIZE "24"
+    // NVIDIA
+    LIBVA_DRIVER_NAME "nvidia"
+    XDG_SESSION_TYPE "wayland"
+    GBM_BACKEND "nvidia-drm"
+    __GLX_VENDOR_LIBRARY_NAME "nvidia"
+}
