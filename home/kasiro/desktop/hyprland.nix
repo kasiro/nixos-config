@@ -5,18 +5,17 @@
 
 { pkgs, lib, inputs, ... }:
 let
-  hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland rec {
+  hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland {
     pname = "hyprscroller-ng";
-    version = "unstable-2026-05-18"; # или актуальная дата
+    version = "unstable-2026-05-18";
 
     src = pkgs.fetchFromGitHub {
       owner = "kuroiko0429";
       repo = "hyprscroller-ng";
-      rev = "main"; # или конкретный коммит для стабильности
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # замените на реальный хеш
+      rev = "main";
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # заглушка
     };
 
-    # Зависимости из документации плагина[reference:1]
     buildInputs = with pkgs; [
       libdrm
       libinput
@@ -29,7 +28,7 @@ let
 
     nativeBuildInputs = with pkgs; [ cmake pkg-config ];
 
-    meta.mainProgram = null;
+    mainProgram = null;   # ✅ ключевое изменение
   };
 in {
   wayland.windowManager.hyprland = {
