@@ -77,8 +77,8 @@
               home.homeDirectory = "/home/nixarchy";
             };
             home-manager.useGlobalPkgs = true;
-            disabledModules = [ "${inputs.nixarchy}/modules/nixos.nix" ];
           }
+          disabledModules = [ "${inputs.nixarchy}/modules/nixos.nix" ];
         ];
       };
     };
