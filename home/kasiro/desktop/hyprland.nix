@@ -3,7 +3,7 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, ... }: {
+{ pkgs, lib, inputs, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -25,9 +25,9 @@
     extraConfig = lib.fileContents ./hyprland/hyprland.lua;
 
     # Плагины Hyprland
-    # plugins = [
-    #   pkgs.hyprlandPlugins.hyprscrolling
-    # ];
+    plugins = [
+      inputs.hyprscroller-ng.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
   };
 
   programs.noctalia = {
