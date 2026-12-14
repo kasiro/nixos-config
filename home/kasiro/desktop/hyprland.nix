@@ -12,7 +12,7 @@ let
       owner = "berz20";
       repo = "hyprscroller-vertical";
       rev = "master"; # или конкретный коммит
-      hash = "sha256-..."; # получите через nix-prefetch-github
+      hash = "sha256-rNEo9MyuMmV/y/mnUZethYHQSVddWuXEXRiXyC/6E9Y="; # получите через nix-prefetch-github
     };
     nativeBuildInputs = [ pkgs.cmake ];
     meta = {
