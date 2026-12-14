@@ -25,9 +25,9 @@
     extraConfig = lib.fileContents ./hyprland/hyprland.lua;
 
     # Плагины Hyprland
-    # plugins = [
-    #   # Плагины не требуются
-    # ];
+    plugins = [
+      pkgs.hyprlandPlugins.hyprscroller
+    ];
   };
 
   programs.noctalia = {
