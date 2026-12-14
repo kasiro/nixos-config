@@ -183,6 +183,7 @@ hl.config({
         fullscreen_on_one_column = false, -- окно не растягивается на весь экран
         focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
         follow_focus = true,
+        follow_debounce_ms = 0,
     },
 })
 
