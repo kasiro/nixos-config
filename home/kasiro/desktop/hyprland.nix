@@ -5,29 +5,16 @@
 
 { pkgs, lib, inputs, ... }:
 let
-  hyprscroller-ng = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland {
-    pluginName = "hyprscroller-ng";
+  hyprscroller-ng = pkgs.hyprlandPlugins.hyprscrolling.overrideAttrs (old: {
     version = "unstable-2026-05-18";
-
     src = pkgs.fetchFromGitHub {
       owner = "kuroiko0429";
       repo = "hyprscroller-ng";
       rev = "main";
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # заглушка
+      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # заглушка, заменится после первой сборки
     };
-
-    buildInputs = with pkgs; [
-      libdrm
-      libinput
-      libudev
-      pangocairo
-      pixman
-      wayland
-      libxkbcommon
-    ];
-
-    nativeBuildInputs = with pkgs; [ cmake pkg-config ];
-  };
+    # pluginName наследуется от hyprscrolling — его менять не нужно
+  });
 in {
   wayland.windowManager.hyprland = {
     enable = true;
