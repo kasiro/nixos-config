@@ -231,6 +231,19 @@ local function layout_bind(bind_table)
     end
 end
 
+-- Переключение фокуса в scrolling-лейауте (стрелки + колёсико)
+local function scrolling_focus(direction)
+    local msg = (direction == "left") and "focus l" or "focus r"
+    hl.dispatch(hl.dsp.layout(msg))
+end
+
+-- Универсальный хелпер: какой лейаут сейчас активен
+local function is_scrolling()
+    local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
+    return ws and ws.tiled_layout == "scrolling"
+end
+
+
 -- Program launch (Sway-style)
 bind("Return", hl.dsp.exec_cmd(terminal))              -- SUPER+Return: терминал
 bind("A", hl.dsp.exec_cmd(menu))
@@ -376,13 +389,18 @@ local function move_window_cosmic(direction)
     end
 end
 
+
+
 for key, dir in pairs(arrowDirections) do
-    bind(key, hl.dsp.focus({ direction = dir }))
-    if dir == "left" or dir == "right" then
-        bind("SHIFT + " .. key, function() move_window_cosmic(dir) end) -- COSMIC-перенос (см. выше)
-    else
-        bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
-    end
+    bind(key, function()
+        if is_scrolling() then
+            scrolling_focus(dir)          -- scrolling: переключение фокуса
+        elseif dir == "left" or dir == "right" then
+            move_window_cosmic(dir)       -- dwindle: COSMIC-перенос
+        else
+            hl.dispatch(hl.dsp.window.swap({ direction = dir }))
+        end
+    end)
     bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
 
     local step = arrowResize[key]
@@ -390,6 +408,22 @@ for key, dir in pairs(arrowDirections) do
         hl.dsp.window.resize({ x = step[1], y = step[2], relative = true }),
         { repeating = true })
 end
+
+bind("mouse_down", function()
+    if is_scrolling() then
+        scrolling_focus("left")           -- scrolling: фокус на левую колонку
+    else
+        hl.dispatch(hl.dsp.layout("move +col"))  -- dwindle: как было
+    end
+end)
+
+bind("mouse_up", function()
+    if is_scrolling() then
+        scrolling_focus("right")          -- scrolling: фокус на правую колонку
+    else
+        hl.dispatch(hl.dsp.layout("move -col"))
+    end
+end)
 
 -- Cycle floating / tiled
 -- bind("N", hl.dsp.window.cycle_next({ floating = true }))
