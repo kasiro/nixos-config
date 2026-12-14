@@ -184,8 +184,9 @@ hl.config({
         -- focus_fit_method = 1,
         -- follow_focus = true,
         column_width = 0.5,
+        -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
         fullscreen_on_one_column = false, -- окно не растягивается на весь экран
-        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
+        focus_fit_method = 2,             -- 0 = center, центрирует активную колонку
         follow_focus = true,
     },
 })
