@@ -220,6 +220,17 @@ local function bind(keys, dispatcher, opts)
     return hl.bind(mainMod .. " + " .. keys, dispatcher, opts)
 end
 
+local function layout_bind(bind_table)
+    return function ()
+        local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+        if not workspace then return end
+        local layout = workspace.tiled_layout
+        if bind_table[layout] then
+            hl.dispatch(bind_table[layout])
+        end
+    end
+end
+
 -- Program launch (Sway-style)
 bind("Return", hl.dsp.exec_cmd(terminal))              -- SUPER+Return: терминал
 bind("A", hl.dsp.exec_cmd(menu))
@@ -232,7 +243,11 @@ bind("F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 bind("V", hl.dsp.window.pseudo({ action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" })) -- SUPER+G: floating toggle
 -- bind("SPACE", hl.dsp.exec_cmd("hyprctl dispatch focusmode_toggle")) -- SUPER+Space: focus mode
-bind("X", hl.dsp.layout("togglesplit"))
+
+bind("X", layout_bind({
+    scrolling = hl.dsp.layout("swapcol l"),
+    dwindle   = hl.dsp.layout("togglesplit")
+}))
 -- SUPER+S: toggle — окно в фокусе уходит в magic или возвращается оттуда
 bind("S", function()
     local win = hl.get_active_window()
@@ -308,19 +323,12 @@ bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | wl-copy]])) -- обл�
 -- end
 
 -- Стрелки: навигация / перемещение / ресайз (дублируют HJKL)
+bind("mouse_down", layout_bind({ scrolling = hl.dsp.layout("move +col") }))
+bind("mouse_up",   layout_bind({ scrolling = hl.dsp.layout("move -col") }))
 local arrowDirections = { left = "left", right = "right", up = "up", down = "down" }
 local arrowResize = { left = { -20, 0 }, right = { 20, 0 }, up = { 0, -20 }, down = { 0, 20 } }
 
--- local function layout_bind(bind_table)
---     return function ()
---         local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
---         if not workspace then return end
---         local layout = workspace.tiled_layout
---         if bind_table[layout] then
---             hl.dispatch(bind_table[layout])
---         end
---     end
--- end
+
 
 -- Перенос окна в стиле COSMIC (SUPER+SHIFT+Left/Right):
 --   плавающее / fullscreen / maximized окно — сразу на соседний воркспейс;
