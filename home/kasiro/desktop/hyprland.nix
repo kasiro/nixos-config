@@ -5,8 +5,8 @@
 
 { pkgs, lib, inputs, ... }:
 let
-  hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland {
-    pname = "hyprscroller-ng";
+  hyprscroller-ng = (pkgs.hyprlandPlugins.mkHyprlandPlugin pkgs.hyprland {
+    pluginName = "hyprscroller-ng"; # используем штатный параметр pluginName
     version = "unstable-2026-05-18";
 
     src = pkgs.fetchFromGitHub {
@@ -27,9 +27,11 @@ let
     ];
 
     nativeBuildInputs = with pkgs; [ cmake pkg-config ];
-
-    mainProgram = null;   # ✅ ключевое изменение
-  };
+  }).overrideAttrs (old: {
+    # Принудительно удаляем NIX_MAIN_PROGRAM из окружения,
+    # чтобы избежать конфликта с аргументами derivation.
+    env = (old.env or {}) // { NIX_MAIN_PROGRAM = null; };
+  });
 in {
   wayland.windowManager.hyprland = {
     enable = true;
