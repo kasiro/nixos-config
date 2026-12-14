@@ -179,12 +179,13 @@ hl.config({
 
      plugin = {
         hyprscrolling = {
-            column_width = 0.5,
-            fullscreen_on_one_column = false,   -- окно 0.5 не растягивается на весь экран
-            focus_fit_method = 0,               -- 0 = центрирование
-            center_active_column = true,        -- активная колонка всегда по центру
-            follow_focus = true,
-            follow_debounce_ms = 0,
+            scrolling = {
+                column_width = 0.5,
+                fullscreen_on_one_column = false,   -- окно 0.5 не растягивается на весь экран
+                focus_fit_method = 0,               -- 0 = центрирование
+                follow_focus = true,
+                follow_debounce_ms = 0,
+            },
         },
     },
 
