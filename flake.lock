@@ -1408,16 +1408,16 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1797079330,
-        "narHash": "sha256-E8CAjy44FgnZDWbpY7mKKDehyecbleqqbNUHo7Q0IuI=",
+        "lastModified": 1797248374,
+        "narHash": "sha256-8fyzsnkkTOOy8m08lBJ3bdSBA831urC8HNRCxHeXwo0=",
         "owner": "olafkfreund",
         "repo": "nixarchy",
-        "rev": "3d17182e92007d599ceba12b0a1c4f1e29d41abd",
+        "rev": "8d7200657591778e0d36911d6fa1945a44e42c11",
         "type": "github"
       },
       "original": {
         "owner": "olafkfreund",
-        "ref": "release",
+        "ref": "main",
         "repo": "nixarchy",
         "type": "github"
       }
