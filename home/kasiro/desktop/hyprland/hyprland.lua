@@ -181,7 +181,7 @@ hl.config({
         column_width = 0.5,
         -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
         fullscreen_on_one_column = false, -- окно не растягивается на весь экран
-        focus_fit_method = 2,             -- 0 = center, центрирует активную колонку
+        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
         follow_focus = true,
     },
 })
@@ -230,19 +230,6 @@ local function layout_bind(bind_table)
         end
     end
 end
-
--- Переключение фокуса в scrolling-лейауте (стрелки + колёсико)
-local function scrolling_focus(direction)
-    local msg = (direction == "left") and "focus l" or "focus r"
-    hl.dispatch(hl.dsp.layout(msg))
-end
-
--- Универсальный хелпер: какой лейаут сейчас активен
-local function is_scrolling()
-    local ws = hl.get_active_special_workspace() or hl.get_active_workspace()
-    return ws and ws.tiled_layout == "scrolling"
-end
-
 
 -- Program launch (Sway-style)
 bind("Return", hl.dsp.exec_cmd(terminal))              -- SUPER+Return: терминал
@@ -338,7 +325,6 @@ bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | wl-copy]])) -- обл�
 -- Стрелки: навигация / перемещение / ресайз (дублируют HJKL)
 local arrowDirections = { left = "left", right = "right", up = "up", down = "down" }
 local arrowResize = { left = { -20, 0 }, right = { 20, 0 }, up = { 0, -20 }, down = { 0, 20 } }
-
 
 
 -- Перенос окна в стиле COSMIC (SUPER+SHIFT+Left/Right):
