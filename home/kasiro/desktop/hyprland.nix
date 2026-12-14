@@ -3,26 +3,7 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, inputs, ... }:
-let
-  hyprscroller-vertical = pkgs.hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
-    pluginName = "hyprscroller";
-    version = "0-unstable-2025-04-15";
-    src = pkgs.fetchFromGitHub {
-      owner = "berz20";
-      repo = "hyprscroller-vertical";
-      rev = "master"; # или конкретный коммит
-      hash = "sha256-rNEo9MyuMmV/y/mnUZethYHQSVddWuXEXRiXyC/6E9Y="; # получите через nix-prefetch-github
-    };
-    nativeBuildInputs = [ pkgs.cmake ];
-    meta = {
-      homepage = "https://github.com/berz20/hyprscroller-vertical";
-      description = "Hyprland scrolling layout plugin with vertical alignment";
-      license = pkgs.lib.licenses.mit;
-      platforms = pkgs.lib.platforms.linux;
-    };
-  });
-in {
+{ pkgs, lib, inputs, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -45,7 +26,6 @@ in {
 
     # Плагины Hyprland
     plugins = [
-      hyprscroller-vertical
     ];
   };
 
