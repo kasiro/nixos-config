@@ -180,7 +180,7 @@ hl.config({
     scrolling = {
         column_width = 0.5,
         explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
-        fullscreen_on_one_column = false,
+        fullscreen_on_one_column = true,
         focus_fit_method = 1,
         follow_focus = true,
     },
@@ -227,7 +227,7 @@ bind("Space", hl.dsp.exec_cmd('noctalia msg panel-toggle omerfuyar/overview:cent
 
 -- Window management (Sway-style)
 bind("Q", hl.dsp.window.close()) -- SUPER+Q: закрыть окно
--- bind("F", hl.dsp.window.fullscreen({ action = "toggle" })) -- SUPER+F: fullscreen
+-- bind("SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle" })) -- SUPER+F: fullscreen
 bind("F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 bind("V", hl.dsp.window.pseudo({ action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" })) -- SUPER+G: floating toggle
