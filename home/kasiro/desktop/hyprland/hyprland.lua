@@ -231,7 +231,7 @@ bind("A", hl.dsp.exec_cmd(menu))
 bind("Space", hl.dsp.exec_cmd('noctalia msg panel-toggle omerfuyar/overview:center'))
 
 -- Принудительно центрировать текущую колонку
-bind("C", hl.dsp.layout("center"))
+bind("C", hl.dsp.layout("fit active"))
 
 -- Window management (Sway-style)
 bind("Q", hl.dsp.window.close()) -- SUPER+Q: закрыть окно
