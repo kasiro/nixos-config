@@ -6,7 +6,7 @@
 { pkgs, lib, inputs, ... }:
 let
   hyprscroller-ng = pkgs.hyprlandPlugins.mkHyprlandPlugin (finalAttrs: {
-    pluginName = "hyprscroller";
+    pluginName = "hyprscrolling";
     version = "0-unstable-2026-05-18";
     src = pkgs.fetchFromGitHub {
       owner = "kuroiko0429"; # или актуальный репозиторий
