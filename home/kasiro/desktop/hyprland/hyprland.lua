@@ -396,7 +396,7 @@ for key, dir in pairs(arrowDirections) do
     else
         bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
     end
-    bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
+    hl.bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
 
     local step = arrowResize[key]
     hl.bind("CONTROL + " .. key,
