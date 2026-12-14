@@ -336,8 +336,6 @@ bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | wl-copy]])) -- обл�
 -- end
 
 -- Стрелки: навигация / перемещение / ресайз (дублируют HJKL)
-bind("mouse_down", layout_bind({ scrolling = hl.dsp.layout("move +col") }))
-bind("mouse_up",   layout_bind({ scrolling = hl.dsp.layout("move -col") }))
 local arrowDirections = { left = "left", right = "right", up = "up", down = "down" }
 local arrowResize = { left = { -20, 0 }, right = { 20, 0 }, up = { 0, -20 }, down = { 0, 20 } }
 
