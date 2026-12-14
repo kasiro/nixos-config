@@ -74,6 +74,7 @@
               programs.nixarchy.defaultTheme = "tokyo-night";
               home.username = "nixarchy";
               home.homeDirectory = "/home/nixarchy";
+              home.stateVersion = "26.05";
             };
             home-manager.useGlobalPkgs = true;
           }
