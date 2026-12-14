@@ -412,16 +412,12 @@ end
 bind("mouse_down", function()
     if is_scrolling() then
         scrolling_focus("left")           -- scrolling: фокус на левую колонку
-    else
-        hl.dispatch(hl.dsp.layout("move +col"))  -- dwindle: как было
     end
 end)
 
 bind("mouse_up", function()
     if is_scrolling() then
         scrolling_focus("right")          -- scrolling: фокус на правую колонку
-    else
-        hl.dispatch(hl.dsp.layout("move -col"))
     end
 end)
 
