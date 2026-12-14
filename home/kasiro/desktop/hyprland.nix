@@ -26,7 +26,7 @@
 
     # Плагины Hyprland
     plugins = [
-      pkgs.hyprlandPlugins.hyprscroller
+      pkgs.hyprlandPlugins.hyprscrolling
     ];
   };
 

@@ -102,7 +102,7 @@ hl.config({
             inactive_border = "rgb(4c4f69)",
         },
 
-        layout                  = "scroller",
+        layout                  = "scrolling",
         allow_tearing           = false,
         resize_on_border        = true,
         extend_border_grab_area = 15,
@@ -178,10 +178,12 @@ hl.config({
     },
 
     plugin = {
-        scroller = {
-            mode = "column", -- или "column" для вертикального скролла, как в Niri
-            center_active_column = true,
-            focus_wrap = true,
+        hyprscrolling = {
+             column_width = 0.5,
+            explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+            fullscreen_on_one_column = false,
+            focus_fit_method = 1,
+            follow_focus = true,
         },
     },
 })
