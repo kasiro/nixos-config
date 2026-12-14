@@ -78,7 +78,6 @@
             };
             home-manager.useGlobalPkgs = true;
           }
-          disabledModules = [ "${inputs.nixarchy}/modules/nixos.nix" ];
         ];
       };
     };
