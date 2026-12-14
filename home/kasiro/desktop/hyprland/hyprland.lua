@@ -181,7 +181,7 @@ hl.config({
         column_width = 0.5,
         -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
         fullscreen_on_one_column = false, -- окно не растягивается на весь экран
-        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
+        focus_fit_method = 1,             -- 0 = center, центрирует активную колонку
         follow_focus = true,
     },
 })
@@ -302,25 +302,6 @@ hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl previous"), { locked = true 
 -- Screenshots (Sway-style)
 hl.bind("Print", hl.dsp.exec_cmd([[grim - | wl-copy]]))               -- полный скриншот в буфер
 bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | wl-copy]])) -- область в буфер
--- hl.bind("CONTROL + Print", hl.dsp.exec_cmd(
---     [[mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp -d)" - ]] ..
---     [[| tee ~/Pictures/Screenshots/$(date +'%Y-%m-%d-%H%M%S').png | wl-copy]]
--- )) -- область с сохранением
-
--- Focus / move / resize with HJKL
--- local directions = { H = "left", L = "right", K = "up", J = "down" }
--- local resizeStep = { H = { -20, 0 }, L = { 20, 0 }, K = { 0, -20 }, J = { 0, 20 } }
-
--- for key, dir in pairs(directions) do
---     bind(key, hl.dsp.focus({ direction = dir }))
---     bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
---     bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
-
---     local step = resizeStep[key]
---     hl.bind("CONTROL + " .. key,
---         hl.dsp.window.resize({ x = step[1], y = step[2], relative = true }),
---         { repeating = true })
--- end
 
 -- Стрелки: навигация / перемещение / ресайз (дублируют HJKL)
 local arrowDirections = { left = "left", right = "right", up = "up", down = "down" }
@@ -380,7 +361,7 @@ for key, dir in pairs(arrowDirections) do
     else
         bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
     end
-    hl.bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
+    bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
 
     local step = arrowResize[key]
     hl.bind("CONTROL + " .. key,
