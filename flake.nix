@@ -56,7 +56,7 @@
           nixarchy.nixosModules.nixarchy {
             programs.nixarchy.enable = true;
             programs.nixarchy.flake = "/home/kasiro/nixos-config";
-            programs.nixarchy.flatsnap = false;
+            programs.nixarchy.defaultPlugins.flatsnap = false;
           }
           chaotic.nixosModules.default {
             _module.args.pkgs-unstable = pkgs-unstable;
