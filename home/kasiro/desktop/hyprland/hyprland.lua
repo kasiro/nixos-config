@@ -236,6 +236,8 @@ bind("Return", hl.dsp.exec_cmd(terminal))              -- SUPER+Return: терм
 bind("A", hl.dsp.exec_cmd(menu))
 bind("Space", hl.dsp.exec_cmd('noctalia msg panel-toggle omerfuyar/overview:center'))
 
+bind("C", hl.dsp.exec_cmd("hyprctl dispatch layoutmsg center"))
+
 -- Window management (Sway-style)
 bind("Q", hl.dsp.window.close()) -- SUPER+Q: закрыть окно
 -- bind("SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle" })) -- SUPER+F: fullscreen
