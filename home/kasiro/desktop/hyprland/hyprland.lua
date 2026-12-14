@@ -178,15 +178,10 @@ hl.config({
     },
 
     scrolling = {
-        -- column_width = 0.5,
-        -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
-        -- fullscreen_on_one_column = true,
-        -- focus_fit_method = 1,
-        -- follow_focus = true,
         column_width = 0.5,
         -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
         fullscreen_on_one_column = false, -- окно не растягивается на весь экран
-        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
+        focus_fit_method = 2,             -- 0 = center, центрирует активную колонку
         follow_focus = true,
     },
 })
@@ -315,6 +310,17 @@ bind("Print", hl.dsp.exec_cmd([[grim -g "$(slurp -d)" - | wl-copy]])) -- обл�
 -- Стрелки: навигация / перемещение / ресайз (дублируют HJKL)
 local arrowDirections = { left = "left", right = "right", up = "up", down = "down" }
 local arrowResize = { left = { -20, 0 }, right = { 20, 0 }, up = { 0, -20 }, down = { 0, 20 } }
+
+-- local function layout_bind(bind_table)
+--     return function ()
+--         local workspace = hl.get_active_special_workspace() or hl.get_active_workspace()
+--         if not workspace then return end
+--         local layout = workspace.tiled_layout
+--         if bind_table[layout] then
+--             hl.dispatch(bind_table[layout])
+--         end
+--     end
+-- end
 
 -- Перенос окна в стиле COSMIC (SUPER+SHIFT+Left/Right):
 --   плавающее / fullscreen / maximized окно — сразу на соседний воркспейс;
