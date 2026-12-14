@@ -28,6 +28,8 @@ let
     ];
 
     nativeBuildInputs = with pkgs; [ cmake pkg-config ];
+
+    meta.mainProgram = null;
   };
 in {
   wayland.windowManager.hyprland = {
