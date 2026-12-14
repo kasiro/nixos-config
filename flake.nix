@@ -16,7 +16,6 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
-    nixarchy.url = "github:olafkfreund/nixarchy/release";
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
@@ -32,7 +31,6 @@
       nixpkgs-unstable,
       home-manager,
       chaotic,
-      nixarchy,
       # hermes-agent,
       hyprland,
       nixpkgs-steam,
@@ -53,11 +51,6 @@
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
-          nixarchy.nixosModules.nixarchy {
-            programs.nixarchy.enable = true;
-            # Укажите путь к вашему flake, чтобы nixarchy-apply знал, куда вносить изменения
-            programs.nixarchy.flake = "/home/kasiro/nixos-config";
-          }
           chaotic.nixosModules.default {
             _module.args.pkgs-unstable = pkgs-unstable;
             nixpkgs.overlays = [
@@ -69,13 +62,6 @@
             home-manager.backupFileExtension = "hm-backup";
             home-manager.users.kasiro = import ./home/kasiro;
             home-manager.users.whitepeach = import ./home/whitepeach;
-            home-manager.users.nixarchy = { pkgs, ... }: {
-              imports = [ inputs.nixarchy.homeManagerModules.nixarchy ];
-              programs.nixarchy.enable = true;
-              programs.nixarchy.defaultTheme = "tokyo-night";
-              home.username = "nixarchy";
-              home.homeDirectory = "/home/nixarchy";
-            };
             home-manager.useGlobalPkgs = true;
           }
         ];

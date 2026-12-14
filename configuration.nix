@@ -4,7 +4,6 @@
     ./modules
     ./users
   ];
-  disabledModules = [ "${inputs.nixarchy}/modules/nixos.nix" ];
 
   system.stateVersion = "26.05";
 }
