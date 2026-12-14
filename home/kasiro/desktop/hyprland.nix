@@ -3,19 +3,7 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, inputs, ... }:
-let
-  hyprscroller-ng = pkgs.hyprlandPlugins.hyprscrolling.overrideAttrs (old: {
-    version = "unstable-2026-05-18";
-    src = pkgs.fetchFromGitHub {
-      owner = "kuroiko0429";
-      repo = "hyprscroller-ng";
-      rev = "main";
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # заглушка, заменится после первой сборки
-    };
-    # pluginName наследуется от hyprscrolling — его менять не нужно
-  });
-in {
+{ pkgs, lib, inputs, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
 
@@ -37,9 +25,8 @@ in {
     extraConfig = lib.fileContents ./hyprland/hyprland.lua;
 
     # Плагины Hyprland
-    plugins = [
-      hyprscroller-ng
-    ];
+    # plugins = [
+    # ];
   };
 
   programs.noctalia = {

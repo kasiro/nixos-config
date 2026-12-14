@@ -177,19 +177,17 @@ hl.config({
         enabled = true,
     },
 
-    plugin = {
-        hyprscrolling = {
-            -- Ваша желаемая ширина колонки
-            column_width = 0.5,
-            -- Отключаем полноэкранный режим для одной колонки,
-            -- чтобы окно оставалось шириной 0.5
-            fullscreen_on_one_column = false,
-            -- 0 = центрировать активную колонку.
-            -- В hyprscroller-ng это должно работать и для первой колонки.
-            focus_fit_method = 0,
-            -- Автоматически прокручивать к сфокусированной колонке
-            follow_focus = true,
-        },
+    scrolling = {
+        -- column_width = 0.5,
+        -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+        -- fullscreen_on_one_column = true,
+        -- focus_fit_method = 1,
+        -- follow_focus = true,
+        column_width = 0.5,
+        -- explicit_column_widths = "0.333, 0.5, 0.667, 1.0",
+        fullscreen_on_one_column = false, -- окно не растягивается на весь экран
+        focus_fit_method = 0,             -- 0 = center, центрирует активную колонку
+        follow_focus = true,
     },
 })
 
