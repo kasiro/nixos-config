@@ -6,8 +6,10 @@
 
   # Базовые программы, которые Niri ожидает увидеть (терминал и лаунчер).
   # Это важно, чтобы вы могли хоть что-то запустить при первом входе.
+  # xwayland-satellite — XWayland-сервер, который niri запускает сам, если находит в PATH.
   home.packages = with pkgs; [
-    kitty     # или alacritty, который Niri использует по умолчанию
+    kitty               # терминал (Mod+Return)
+    xwayland-satellite  # XWayland для X11-приложений
   ];
 
   programs.noctalia = {

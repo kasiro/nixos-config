@@ -4,8 +4,6 @@ let
 
   ignored = [
     "default.nix"
-    # "common"
-    # "gnome"
   ];
 
   entries = builtins.readDir dir;
