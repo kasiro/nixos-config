@@ -23,6 +23,7 @@
       hostlist = [
         "youtube.com"
         "youtu.be"
+        "i.ytimg.com"
         "googlevideo.com"
         "ytimg.com"
         "ggpht.com"
@@ -32,10 +33,10 @@
         "x.com"
         "twitter.com"
         "rutracker.org"
-        "linkedin.com"
         "routeway.ai"
         "selora.lol"
       ];
+      # hostlistExclude = [ "routeway.ai" "selora.lol" ];
       profiles = [
         {
           filter = {
