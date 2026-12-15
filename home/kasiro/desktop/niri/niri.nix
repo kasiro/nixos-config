@@ -12,9 +12,8 @@
     xwayland-satellite  # XWayland для X11-приложений
   ];
 
-  programs.noctalia = {
-    enable = true;
-    package = pkgs.noctalia;
-    settings = ../hyprland/settings.toml;
-  };
+  # Noctalia (бар, обои) уже включена в ../hyprland.nix для этого же
+  # пользователя; повторное объявление programs.noctalia.package здесь
+  # даёт ошибку «defined multiple times». Сам niri запускает её
+  # через spawn-at-startup в config.kdl.
 }
