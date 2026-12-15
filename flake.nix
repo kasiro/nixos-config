@@ -18,6 +18,10 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak?rev=02656785ab214fa1c9655f1beaaf0269eeeec2ca";
     chaotic.url = "github:chaotic-cx/nyx/main";
+    # Обход DPI (ТСПУ). Пин на проверенный rev: апстрим молодой, ветку не держим.
+    zapret2-nix = {
+      url = "github:ZenonEl/zapret2-nix?rev=fcf0d5c9f9debba423144c59940d0c6fea4da13f";
+    };
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
     hyprland.url = "github:hyprwm/Hyprland/main";
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
@@ -34,6 +38,7 @@
       # hermes-agent,
       hyprland,
       nixpkgs-steam,
+      zapret2-nix,
       ...
     }@inputs:
     let
