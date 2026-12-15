@@ -35,6 +35,7 @@
         "rutracker.org"
         "routeway.ai"
         "selora.lol"
+        "i.oneme.ru"
       ];
       # hostlistExclude = [ "routeway.ai" "selora.lol" ];
       profiles = [
