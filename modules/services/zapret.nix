@@ -50,16 +50,16 @@
             "multidisorder:pos=1,midsld"
           ];
         }
-        # {
-        #   filter = {
-        #     udp = "443";
-        #     l7 = [ "quic" ];
-        #   };
-        #   payload = [ "quic_initial" ];
-        #   desync = [
-        #     "fake:blob=fake_default_quic:repeats=6"
-        #   ];
-        # }
+        {
+          filter = {
+            udp = "443";
+            l7 = [ "quic" ];
+          };
+          payload = [ "quic_initial" ];
+          desync = [
+            "fake:blob=fake_default_quic:repeats=6"
+          ];
+        }
       ];
     };
 
