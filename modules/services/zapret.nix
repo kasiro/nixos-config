@@ -33,6 +33,8 @@
         "twitter.com"
         "rutracker.org"
         "linkedin.com"
+        "routeway.ai"
+        "selora.lol"
       ];
       profiles = [
         {
