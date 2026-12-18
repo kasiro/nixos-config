@@ -18,6 +18,16 @@
   xdg.portal = {
     enable = true;
     extraPortals = [ inputs.hyprstack.packages.${pkgs.stdenv.hostPlatform.system}.hyprstack ];
+    # Роутинг 1:1 с дефолтным hyprland-portals.conf из пакета hyprstack.
+    # HM генерирует файл сам, mkDefault-симлинк модуля hyprstack уступает.
+    config.hyprland = {
+      default = [ "hyprland" "gtk" ];
+      "org.freedesktop.impl.portal.Settings" = [ "hyprstack" "gtk" ];
+      "org.freedesktop.impl.portal.FileChooser" = [ "hyprstack" "gtk" ];
+      "org.freedesktop.impl.portal.Access" = [ "hyprstack" "gtk" ];
+      "org.freedesktop.impl.portal.AppChooser" = [ "hyprstack" "gtk" ];
+      "org.freedesktop.impl.portal.Wallpaper" = [ "hyprstack" "gtk" ];
+    };
   };
 
   home.packages = with pkgs; [
