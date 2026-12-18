@@ -24,8 +24,6 @@
     };
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
     hyprland.url = "github:hyprwm/Hyprland/main";
-    # Второй профиль: Hyprland + Hyprstack, отдельный пользователь
-    hyprstack.url = "github:hase9awa/hyprstack-shell";
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
     noctalia.url = "github:noctalia-dev/noctalia?rev=30daf36c1e7729ac29fa787b48bc2af136689635";
   };
@@ -69,7 +67,6 @@
             home-manager.backupFileExtension = "hm-backup";
             home-manager.users.kasiro = import ./home/kasiro;
             home-manager.users.whitepeach = import ./home/whitepeach;
-            home-manager.users.hyprstack = import ./home/hyprstack;
             home-manager.useGlobalPkgs = true;
           }
         ];
