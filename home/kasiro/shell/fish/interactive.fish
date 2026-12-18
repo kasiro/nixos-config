@@ -12,6 +12,7 @@ set -gx EDITOR nvim
 alias rebuild="python3 /home/kasiro/nixos-config/scripts/rebuild.py"
 alias cpx="python /home/kasiro/Документы/project_scope/main.py"
 alias bat="bat --theme 'Catppuccin Mocha'"
+alias ls="lsd"
 
 function devshell-init --description "Создать flake.nix + .envrc в текущей директории"
     if test -e flake.nix
