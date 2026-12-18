@@ -1,6 +1,6 @@
 [bar.default]
 capsule_radius = 8
-center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "bar_3" ]
+center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "gamermode" ]
 concave_edge_corners = false
 end = [
     "keyboard_layout",
@@ -143,6 +143,7 @@ temperature_day = 4400
 temperature_night = 9900
 
 [notification]
+border_width = 0.5
 position = "top_center"
 
 [osd]
@@ -163,7 +164,7 @@ provider = "zen"
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven", "omerfuyar/overview" ]
+enabled = [ "noctalia/timer", "noctalia/wallhaven", "nomadcxx/gamer-mode" ]
 
     [[plugins.source]]
     kind = "git"
@@ -283,6 +284,9 @@ enabled = false
 
 [widget.control-center]
 enabled = false
+
+[widget.gamermode]
+type = "nomadcxx/gamer-mode:gamermode"
 
 [widget.launcher]
 enabled = false
