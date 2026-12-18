@@ -57,6 +57,13 @@ layout {
     }
 }
 
+// --- Decoration ---
+// Просим приложения отказаться от клиентских декораций (CSD),
+// чтобы niri рисовал рамку вокруг окна, а не вокруг сплошного фона.
+// Прозрачность kitty работает только при выключенном CSD.
+// После включения/выключения приложения нужно перезапустить.
+prefer-no-csd
+
 // --- Key Bindings ---
 binds {
     // Program launch
@@ -66,7 +73,7 @@ binds {
 
     // Window management
     Mod+Q { close-window; }
-    Mod+F { toggle-windowed-fullscreen; }
+    Mod+F { maximize-column; }
     Mod+V { toggle-window-floating; }
     Mod+G { toggle-window-floating; }
 
@@ -138,6 +145,13 @@ binds {
 window-rule {
     match title="^(Open|Save|Choose|Select|Library|File Upload|Choose wallpaper)(.*)$"
     open-floating true
+}
+
+// Прозрачность kitty: рамка рисуется без сплошного фона,
+// иначе фон border/focus-ring перекрывает прозрачность терминала.
+window-rule {
+    match app-id="kitty"
+    draw-border-with-background false
 }
 
 // --- Autostart ---

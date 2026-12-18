@@ -17,6 +17,7 @@
       cursor_shape = "beam";
       cursor_trail = 10;
       wayland_titlebar_color = "system";
+      hide_window_decorations = true;
       linux_display_server = "wayland";
       remember_window_size = false;
       initial_window_state = "normal";
