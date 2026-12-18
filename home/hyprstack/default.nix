@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  lib,
   ...
 }:
 {
@@ -14,6 +15,11 @@
   # Оболочка Hyprstack: свой Hyprland-конфиг (симлинк в store) + hyprstack/hypr-user.lua
   programs.hyprstack.enable = true;
 
+
+  # HM-портал генерирует этот файл из config.hyprland через .text,
+  # source из text = mkDefault; модуль hyprstack кладёт .source тоже
+  # с mkDefault → ничья приоритетов. Форсим файл пакета (содержимое 1:1).
+  xdg.configFile."xdg-desktop-portal/hyprland-portals.conf".source = lib.mkForce "${inputs.hyprstack.packages.${pkgs.stdenv.hostPlatform.system}.hyprstack}/share/hyprstack/defaults/xdg-desktop-portal/hyprland-portals.conf";
   # Портал hyprstack — только в этом профиле
   xdg.portal = {
     enable = true;
