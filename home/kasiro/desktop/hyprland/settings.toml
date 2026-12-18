@@ -1,6 +1,6 @@
 [bar.default]
 capsule_radius = 8
-center = [ "clock", "date", "bar_2", "wallpaper", "wallhaven_2", "screenshot", "gamermode" ]
+center = [ "clock", "date", "bar_2", "wallpaper", "screenshot", "gamermode" ]
 concave_edge_corners = false
 end = [
     "keyboard_layout",
@@ -164,7 +164,7 @@ provider = "zen"
 
 [plugins]
 auto_update = "none"
-enabled = [ "noctalia/timer", "noctalia/wallhaven", "nomadcxx/gamer-mode" ]
+enabled = [ "noctalia/timer", "nomadcxx/gamer-mode" ]
 
     [[plugins.source]]
     kind = "git"
@@ -250,13 +250,145 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/kasiro/Downloads/wallpapers"
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-mpj1xm.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l3my9p.png"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-mpj1xm.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l3my9p.png"
 
     [wallpaper.monitors.DVI-I-1]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l3my9p.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyrwxp.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-kxpeg7.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/J1mFa.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/hK5s8.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/miCia.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-mlr189.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/2Hq5Syq6.webp"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/goku-perfected-1920x1080-25454.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/fAxxvFbe.webp"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-7jmwlo.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-8gp3lj.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-9532gw.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-j82p1y.jpg"
+
+    [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-mpj1xm.jpg"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/LahmSWul.webp"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/Ab5iDxTZ.webp"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/B1WsW.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/8e17dec8d4c889cc98422ea547f57f56.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/1234504255818170430.webp"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/d41773144d_snimok-jekrana-273.webp"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-7jm29o.jpg"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-1qlk19.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-3kmvw3.jpg"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-4y9mo7.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-ogw3z5.png"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-ogwyl7.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-mlr9zm.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-e8rxdw.png"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-e8r73l.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-yqwe6l.png"
+
+    [[wallpaper.favorite]]
+    custom_palette = "ab5idxtz-ts"
+    palette_source = "custom"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-zp28xj.jpg"
+    theme_mode = "dark"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-zp28zw.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/XTbiI.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-xew8zo.jpg"
+
+    [[wallpaper.favorite]]
+    path = "/home/kasiro/Downloads/wallpapers/anime-nun-in-graveyard-thumb.jpg"
 
 [weather]
 effects = false
