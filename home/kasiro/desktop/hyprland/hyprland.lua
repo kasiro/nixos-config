@@ -234,7 +234,6 @@ end
 -- Program launch (Sway-style)
 bind("Return", hl.dsp.exec_cmd(terminal))              -- SUPER+Return: терминал
 bind("A", hl.dsp.exec_cmd(menu))
-bind("Space", hl.dsp.exec_cmd('noctalia msg panel-toggle omerfuyar/overview:center'))
 
 -- Window management (Sway-style)
 bind("Q", hl.dsp.window.close()) -- SUPER+Q: закрыть окно
