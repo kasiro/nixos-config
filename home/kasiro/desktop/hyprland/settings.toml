@@ -251,13 +251,13 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/kasiro/Downloads/wallpapers"
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-4y9mo7.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-9532gw.jpg"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-4y9mo7.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-9532gw.jpg"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-4y9mo7.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-9532gw.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
