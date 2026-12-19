@@ -13,7 +13,7 @@ let
     pipewire libpulseaudio alsa-lib dbus
     wayland libxkbcommon libGL
     libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
-    zlib openssl libffi ncurses sqlite xz bzip2 expat readline
+    zlib openssl libffi ncurses sqlite xz bzip2 expat readline gtk3
   ];
 
   exdesktop = pkgs.stdenv.mkDerivation rec {
