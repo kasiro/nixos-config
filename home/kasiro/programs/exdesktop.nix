@@ -5,8 +5,6 @@
 # подсовываем через LD_LIBRARY_PATH — как вендорский лаунчер, но с nixpkgs-либами.
 { pkgs, lib, ... }:
 let
-  # Что нужно бинарнику и его implib-gen стабам (dlopen по soname).
-  # wayland/libxkbcommon/libGL/X11 обязательны: без них стаб делает abort.
   runtimeLibs = with pkgs; [
     stdenv.cc.cc.lib
     glib cairo pango fontconfig freetype
@@ -15,8 +13,9 @@ let
     gtk3
     vulkan-loader
     xkeyboard-config
-    # EGL/OpenGL — libglvnd предоставляет libEGL.so.1 и libGL.so.1
     libglvnd
+    # Hunspell для проверки орфографии
+    hunspell
     libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
     zlib openssl libffi ncurses sqlite xz bzip2 expat readline
   ];
@@ -36,7 +35,6 @@ let
 
     dontConfigure = true;
     dontBuild = true;
-    # Все patchelf-хуки выключены: любая перезапись ELF ломает бинарник
     dontStrip = true;
     dontShrinkRPath = true;
     dontAutoPatchelf = true;
@@ -46,14 +44,16 @@ let
       mkdir -p $out/lib/exdesktop
       cp -r . $out/lib/exdesktop/
 
-      # PT_INTERP вендора (/lib64/ld-linux-x86-64.so.2) на NixOS нет,
-      # патчить его нельзя — запускаем через загрузчик явно.
-      # Bundled lib первым (порядок вендора), затем nixpkgs-библиотеки.
       makeWrapper ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/exdesktop \
         --add-flags "$out/lib/exdesktop/exDesktop-bin" \
         --set PYTHONHOME $out/lib/exdesktop/python311 \
         --set PYTHONNOUSERSITE 1 \
         --set PYTHONPATH "$out/lib/exdesktop/python/site-packages:$out/lib/exdesktop/python/extera:$out/lib/exdesktop/python/tgws:$out/lib/exdesktop/python/tgws/lib" \
+        # XKB: где xkbcommon ищет rules/symbols/compose
+        --set XKB_CONFIG_ROOT "${pkgs.xkeyboard-config}/share/X11/xkb" \
+        # Compose файлы для локалей (ru_RU.UTF-8 и др.)
+        --set XCOMPOSEFILE "${pkgs.libX11}/share/X11/locale/compose.dir" \
+        --unset QT_STYLE_OVERRIDE \
         --prefix LD_LIBRARY_PATH : "$out/lib/exdesktop/lib:${lib.makeLibraryPath runtimeLibs}"
 
       install -Dm644 exDesktop.png \
