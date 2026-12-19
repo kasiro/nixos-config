@@ -98,15 +98,15 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
         [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
         background = true
         background_color = "surface"
-        background_opacity = 0.29999999999999999
+        background_opacity = 0.3
         background_radius = 10
         description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол. кому похуй - тот неуязвим."
-        opacity = 0.70000000000000007
+        opacity = 0.7000000000000001
         title = "приколы"
 
 [dock]
 auto_hide = false
-background_opacity = 0.079999998211860657
+background_opacity = 0.07999999821186066
 border = "primary"
 border_width = 3.0
 concave_edge_corners = false
