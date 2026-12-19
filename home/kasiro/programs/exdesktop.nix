@@ -27,7 +27,7 @@ let
 
     src = pkgs.fetchurl {
       url = "https://github.com/metawka/exDesktop/archive/refs/tags/v${version}.tar.gz";
-      hash = "sha256-rPks3+v9ff2KaWwL7JPvMDUU7kf3rK/hEesUdlaAvjw=";
+      hash = "sha256-jrEScbrTTUUOhp6h4o9PRwkux4u9Dt9OurTF5eqBHqY=";
     };
 
     sourceRoot = "exDesktop";
