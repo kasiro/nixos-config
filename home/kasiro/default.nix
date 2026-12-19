@@ -23,7 +23,7 @@
 
   # Кеши приложений — в tmpfs рантайма пользователя, чтобы не писать на HDD
   # (XDG_RUNTIME_DIR управляется pam_systemd и здесь не трогается)
-  xdg.cacheHome = "/run/user/1000/cache";
+  xdg.cacheHome = "/home/kasiro/.cache";
   
   # Пакеты только для kasiro (DE-specific в desktop/*/packages.nix)
   home.packages = with pkgs; [
