@@ -35,5 +35,7 @@
     jq
     lsd
     mission-center
+    rmtrash
+    killport
   ];
 }
