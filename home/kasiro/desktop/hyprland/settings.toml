@@ -212,7 +212,8 @@ settings_window_translucent = true
         "btop",
         "net.lutris.Lutris",
         "md.obsidian.Obsidian",
-        "zed"
+        "zed",
+        "exdesktop"
     ]
     search_position = "top"
     width = 860
