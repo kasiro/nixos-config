@@ -26,7 +26,7 @@ let
     version = "7.5.3.1";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/metawka/exDesktop/releases/download/v${version}/exDesktop-linux-x64.${version}.tar.gz";
+      url = "https://github.com/metawka/exDesktop/archive/refs/tags/v${version}.tar.gz";
       hash = "sha256-rPks3+v9ff2KaWwL7JPvMDUU7kf3rK/hEesUdlaAvjw=";
     };
 
