@@ -11,7 +11,12 @@ let
     stdenv.cc.cc.lib
     glib cairo pango fontconfig freetype
     pipewire libpulseaudio alsa-lib dbus
-    wayland gtk3 libxkbcommon libGL
+    wayland libxkbcommon
+    gtk3
+    vulkan-loader
+    xkeyboard-config
+    # EGL/OpenGL — libglvnd предоставляет libEGL.so.1 и libGL.so.1
+    libglvnd
     libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
     zlib openssl libffi ncurses sqlite xz bzip2 expat readline
   ];
