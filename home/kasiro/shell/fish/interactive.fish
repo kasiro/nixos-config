@@ -12,8 +12,6 @@ set -gx EDITOR nvim
 alias rebuild="python3 /home/kasiro/nixos-config/scripts/rebuild.py"
 alias bat="bat --theme 'Catppuccin Mocha'"
 alias ls="lsd"
-alias rm='rmtrash'
-alias rmdir='rmdirtrash'
 alias fastfetch='fastfetch --logo NixOS_small'
 
 function devshell-init --description "Создать flake.nix + .envrc в текущей директории"

@@ -8,6 +8,7 @@
 # Nix build outputs
 result/
 
+__pycache__/
 # Config files (не код)
 .gitignore
 flake.lock
