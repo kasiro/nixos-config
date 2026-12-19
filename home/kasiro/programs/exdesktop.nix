@@ -21,6 +21,8 @@ let
     buildInputs = with pkgs; [
       stdenv.cc.cc.lib
       glib cairo pango fontconfig freetype libX11 libxcb
+      # Звук и dbus — DT_NEEDED самого exDesktop-bin (варнинги autoPatchelf)
+      pipewire libpulseaudio alsa-lib dbus
       zlib openssl libffi ncurses sqlite xz bzip2 expat readline
     ];
 
@@ -29,7 +31,7 @@ let
     dontStrip = true;
 
     # Встроенный python тянет модули через dlopen — не валим сборку на них
-    autoPatchelfIgnoreMissingDeps = true;
+    # autoPatchelfIgnoreMissingDeps = true;
     # RPATH на bundled libpython из ./lib
     appendRunpaths = [ "${placeholder "out"}/lib/exdesktop/lib" ];
 
@@ -39,8 +41,7 @@ let
       cp -r . $out/lib/exdesktop/
 
       makeWrapper $out/lib/exdesktop/exDesktop-bin $out/bin/exdesktop \
-        --set PYTHONHOME $out/lib/exdesktop/python311 \
-        --prefix LD_LIBRARY_PATH : $out/lib/exdesktop/lib
+        --set PYTHONHOME $out/lib/exdesktop/python311
 
       install -Dm644 exDesktop.png \
         $out/share/icons/hicolor/256x256/apps/exdesktop.png
