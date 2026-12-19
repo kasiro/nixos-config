@@ -1,9 +1,21 @@
 # exDesktop — форк Telegram Desktop (exteraGram/AyuGram + Python-плагины).
-# Бандл (bin + lib + python311 + python/) кладём целиком: клиент ищет ./python
-# рядом с бинарником, разрывать нельзя. Обёртка повторяет вендорский лаунчер
-# (LD_LIBRARY_PATH=./lib, PYTHONHOME=./python311), но переживает симлинки.
+# Вендорский бинарник НЕЛЬЗЯ трогать patchelf: autoPatchelf/shrink-rpath ломают
+# его ELF-раскладку (SIGILL в заголовке ещё до main, подтверждено gdb).
+# Поэтому запускаем нетронутый бинарник через явный загрузчик glibc, а библиотеки
+# подсовываем через LD_LIBRARY_PATH — как вендорский лаунчер, но с nixpkgs-либами.
 { pkgs, lib, ... }:
 let
+  # Что нужно бинарнику и его implib-gen стабам (dlopen по soname).
+  # wayland/libxkbcommon/libGL/X11 обязательны: без них стаб делает abort.
+  runtimeLibs = with pkgs; [
+    stdenv.cc.cc.lib
+    glib cairo pango fontconfig freetype
+    pipewire libpulseaudio alsa-lib dbus
+    wayland libxkbcommon libGL
+    libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
+    zlib openssl libffi ncurses sqlite xz bzip2 expat readline
+  ];
+
   exdesktop = pkgs.stdenv.mkDerivation rec {
     pname = "exdesktop";
     version = "7.5.1.3";
@@ -15,33 +27,29 @@ let
 
     sourceRoot = "exDesktop";
 
-    nativeBuildInputs = with pkgs; [ autoPatchelfHook makeWrapper copyDesktopItems ];
-
-    # Зависимости бинарника (Qt слинкован статически) + lib-dynload python311
-    buildInputs = with pkgs; [
-      stdenv.cc.cc.lib
-      glib cairo pango fontconfig freetype libX11 libxcb
-      # Звук и dbus — DT_NEEDED самого exDesktop-bin (варнинги autoPatchelf)
-      pipewire libpulseaudio alsa-lib dbus
-      zlib openssl libffi ncurses sqlite xz bzip2 expat readline
-    ];
+    nativeBuildInputs = with pkgs; [ makeWrapper copyDesktopItems ];
 
     dontConfigure = true;
     dontBuild = true;
+    # Все patchelf-хуки выключены: любая перезапись ELF ломает бинарник
     dontStrip = true;
-
-    # Встроенный python тянет модули через dlopen — не валим сборку на них
-    # autoPatchelfIgnoreMissingDeps = true;
-    # RPATH на bundled libpython из ./lib
-    appendRunpaths = [ "${placeholder "out"}/lib/exdesktop/lib" ];
+    dontShrinkRPath = true;
+    dontAutoPatchelf = true;
 
     installPhase = ''
       runHook preInstall
       mkdir -p $out/lib/exdesktop
       cp -r . $out/lib/exdesktop/
 
-      makeWrapper $out/lib/exdesktop/exDesktop-bin $out/bin/exdesktop \
-        --set PYTHONHOME $out/lib/exdesktop/python311
+      # PT_INTERP вендора (/lib64/ld-linux-x86-64.so.2) на NixOS нет,
+      # патчить его нельзя — запускаем через загрузчик явно.
+      # Bundled lib первым (порядок вендора), затем nixpkgs-библиотеки.
+      makeWrapper ${pkgs.glibc}/lib/ld-linux-x86-64.so.2 $out/bin/exdesktop \
+        --add-flags "$out/lib/exdesktop/exDesktop-bin" \
+        --set PYTHONHOME $out/lib/exdesktop/python311 \
+        --set PYTHONNOUSERSITE 1 \
+        --set PYTHONPATH "$out/lib/exdesktop/python/site-packages:$out/lib/exdesktop/python/extera:$out/lib/exdesktop/python/tgws:$out/lib/exdesktop/python/tgws/lib" \
+        --prefix LD_LIBRARY_PATH : "$out/lib/exdesktop/lib:${lib.makeLibraryPath runtimeLibs}"
 
       install -Dm644 exDesktop.png \
         $out/share/icons/hicolor/256x256/apps/exdesktop.png
@@ -56,7 +64,6 @@ let
         icon = "exdesktop";
         categories = [ "Network" "InstantMessaging" "Chat" ];
         mimeTypes = [ "x-scheme-handler/tg" "x-scheme-handler/tonsite" "x-scheme-handler/ton" ];
-        # Если иконка в доке не сматчится — поменять на "TelegramDesktop"
         startupWMClass = "exDesktop";
       })
     ];
