@@ -6,14 +6,20 @@
 { pkgs, lib, ... }:
 let
   # Что нужно бинарнику и его implib-gen стабам (dlopen по soname).
-  # wayland/libxkbcommon/libGL/X11 обязательны: без них стаб делает abort.
+  # Добавляем по мере выявления: каждый недостающий soname = SIGABRT.
   runtimeLibs = with pkgs; [
     stdenv.cc.cc.lib
     glib cairo pango fontconfig freetype
     pipewire libpulseaudio alsa-lib dbus
-    wayland libxkbcommon libGL
+    wayland libxkbcommon
+    # GTK3 — следующий стаб после wayland
+    gtk3
+    # Vulkan для Qt 6 рендеринга (EGL/Vulkan backend)
+    vulkan-loader
+    # xkeyboard-config для xkbcommon rules/evdev
+    xkeyboard-config
     libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
-    zlib openssl libffi ncurses sqlite xz bzip2 expat readline gtk3
+    zlib openssl libffi ncurses sqlite xz bzip2 expat readline
   ];
 
   exdesktop = pkgs.stdenv.mkDerivation rec {
@@ -49,6 +55,8 @@ let
         --set PYTHONHOME $out/lib/exdesktop/python311 \
         --set PYTHONNOUSERSITE 1 \
         --set PYTHONPATH "$out/lib/exdesktop/python/site-packages:$out/lib/exdesktop/python/extera:$out/lib/exdesktop/python/tgws:$out/lib/exdesktop/python/tgws/lib" \
+        --set XKB_CONFIG_ROOT "${pkgs.xkeyboard-config}/share/X11/xkb" \
+        --unset QT_STYLE_OVERRIDE \
         --prefix LD_LIBRARY_PATH : "$out/lib/exdesktop/lib:${lib.makeLibraryPath runtimeLibs}"
 
       install -Dm644 exDesktop.png \
