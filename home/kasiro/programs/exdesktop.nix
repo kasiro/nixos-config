@@ -23,7 +23,7 @@ let
 
   exdesktop = pkgs.stdenv.mkDerivation rec {
     pname = "exdesktop";
-    version = "7.5.1.3";
+    version = "7.5.3.1";
 
     src = pkgs.fetchurl {
       url = "https://github.com/metawka/exDesktop/releases/download/v${version}/exDesktop-linux-x64.${version}.tar.gz";
