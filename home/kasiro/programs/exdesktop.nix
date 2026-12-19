@@ -23,11 +23,11 @@ let
 
   exdesktop = pkgs.stdenv.mkDerivation rec {
     pname = "exdesktop";
-    version = "7.5.3.1";
+    version = "7.5.1.3";
 
     src = pkgs.fetchurl {
-      url = "https://github.com/metawka/exDesktop/archive/refs/tags/v${version}.tar.gz";
-      hash = "sha256-jrEScbrTTUUOhp6h4o9PRwkux4u9Dt9OurTF5eqBHqY=";
+      url = "https://github.com/metawka/exDesktop/releases/download/v${version}/exDesktop-linux-x64.${version}.tar.gz";
+      hash = "sha256-rPks3+v9ff2KaWwL7JPvMDUU7kf3rK/hEesUdlaAvjw=";
     };
 
     sourceRoot = "exDesktop";
