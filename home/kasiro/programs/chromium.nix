@@ -39,6 +39,12 @@ in
       categories = [ "Network" "InstantMessaging" ];
     };
 
+    qwen = mkWebapp {
+      name = "qwen";
+      url = "https://chat.qwen.ai/";
+      categories = [ "Network" "InstantMessaging" ];
+    };
+
     youtube = mkWebapp {
       name = "youtube";
       url = "https://youtube.com/";
