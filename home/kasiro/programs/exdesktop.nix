@@ -6,14 +6,17 @@
 { pkgs, lib, ... }:
 let
   # Что нужно бинарнику и его implib-gen стабам (dlopen по soname).
-  # Добавляем по мере выявления: каждый недостающий soname = SIGABRT.
+  # wayland/libxkbcommon/libGL/X11 обязательны: без них стаб делает abort.
   runtimeLibs = with pkgs; [
     stdenv.cc.cc.lib
     glib cairo pango fontconfig freetype
     pipewire libpulseaudio alsa-lib dbus
     wayland libxkbcommon
-    # GTK3 — следующий стаб после wayland
     gtk3
+    vulkan-loader
+    xkeyboard-config
+    # EGL/OpenGL — libglvnd предоставляет libEGL.so.1 и libGL.so.1
+    libglvnd
     libX11 libxcb libXext libXrandr libXi libXcursor libXinerama libXfixes libXrender
     zlib openssl libffi ncurses sqlite xz bzip2 expat readline
   ];
