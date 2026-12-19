@@ -17,6 +17,7 @@
 
   programs.nh.clean = {
     enable = true;
-    extraArgs = "--keep-since 4d --keep 4";
+    extraArgs = "--keep 5";
+    dates = "daily";
   };
 }

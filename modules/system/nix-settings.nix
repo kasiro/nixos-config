@@ -20,10 +20,18 @@
   nix.settings = {
     # Параллелизм (HDD + 8GB RAM)
     max-jobs = 1;
-    cores = 4;
+    cores = 2;
+    
+    download-buffer-size = 268435456;
+    http-connections = 4;
+    max-substitution-jobs = 2;
+    stalled-download-timeout = 120;
+    download-attempts = 5;
+    http2 = false;
     
     # Кэширование — все публичные кэши
-    auto-optimise-store = true;
+    auto-optimise-store = false;
+    accept-flake-config = true;
     builders-use-substitutes = true;
     substituters = [
       "https://cache.nixos-cuda.org"
@@ -53,7 +61,7 @@
     max-free = 4 * 1024 * 1024 * 1024;   # 4GB целевой запас
     
     # Прочее
-    keep-outputs = true;
+    keep-outputs = false;
     keep-derivations = true;
     allowed-users = [ "kasiro" "whitepeach" "hyprstack" ];
     experimental-features = [ "nix-command" "flakes" ];
@@ -63,5 +71,5 @@
   nix.gc.automatic = false;
 
   # Дедупликация store
-  nix.optimise.automatic = true;
+  nix.optimise.automatic = false;
 }

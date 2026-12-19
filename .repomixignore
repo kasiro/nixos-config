@@ -17,10 +17,15 @@ repomix.config.json
 README.md
 .python-version
 pyproject.toml
+uv.lock
+AGENTS.md
+.luacheckrc
+.luarc.json
 
 # Happ-nixos документация (в modules/services/happ/)
 modules/services/happ/LICENSE
 modules/services/happ/README.md
+modules/services/happ/README.ru.md
 
 # Chromium extension JS/CSS (кэш/генерация)
 home/kasiro/programs/chromium/ext_js_css/

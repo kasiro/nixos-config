@@ -204,7 +204,7 @@ hl.animation({ leaf = "windowsMove", enabled = true, speed = 6, bezier = "wind",
 hl.animation({ leaf = "border", enabled = true, speed = 1, bezier = "liner" })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 30, bezier = "liner", style = "loop" })
 hl.animation({ leaf = "fade", enabled = true, speed = 10, bezier = "default" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceIn", enabled = true, speed = 5, bezier = "winIn", style = "slidevert" })
 hl.animation({ leaf = "specialWorkspaceOut", enabled = true, speed = 6, bezier = "winOut", style = "slidevert" })
 hl.animation({ leaf = "layersIn", enabled = true, speed = 5, bezier = "layIn", style = "slide" })
