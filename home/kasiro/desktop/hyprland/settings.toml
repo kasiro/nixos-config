@@ -61,8 +61,8 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
     [desktop_widgets.widget.desktop-widget-0000000000000001]
     box_height = 160.0
     box_width = 400.0
-    cx = 232.0
-    cy = 244.0
+    cx = 1680.0
+    cy = 252.0
     output = "DVI-I-1"
     placement_height = 1080.0
     placement_width = 1920.0
@@ -72,8 +72,8 @@ widget_order = [ "desktop-widget-0000000000000001", "desktop-widget-000000000000
     [desktop_widgets.widget.desktop-widget-0000000000000002]
     box_height = 176.0
     box_width = 384.0
-    cx = 232.0
-    cy = 436.0
+    cx = 1680.0
+    cy = 468.0
     output = "DVI-I-1"
     placement_height = 1080.0
     placement_width = 1920.0
