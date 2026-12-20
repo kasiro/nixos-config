@@ -382,6 +382,9 @@ end
 
 bind("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 bind("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind("SHIFT + mouse_down", hl.dsp.focus({ direction = "right" })) -- 
+hl.bind("SHIFT + mouse_up", hl.dsp.focus({ direction = "left" })) -- переключает на прошлое окно
+
 
 -- Move / resize with mouse
 bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
