@@ -9,10 +9,10 @@ let
       owner = "t1ktakdev";
       repo = "niri-pip";
       rev = "v${version}";
-      hash = "sha256-..."; # подставьте реальный хэш
+      hash = "sha256-AAAAA"; # подставьте реальный хэш
     };
 
-    cargoHash = "sha256-..."; # подставьте реальный хэш
+    cargoHash = "sha256-BBBBB"; # подставьте реальный хэш
 
     nativeBuildInputs = with pkgs; [ pkg-config ];
     buildInputs = with pkgs; [ openssl ];
