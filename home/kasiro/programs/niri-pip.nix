@@ -1,7 +1,7 @@
 # ~/nixos-config/pkgs/niri-pip.nix
 { pkgs, ... }:
 let
-  pniri-pip = pkgs.rustPlatform.buildRustPackage rec {
+  niri-pip = pkgs.rustPlatform.buildRustPackage rec {
     pname = "niri-pip";
     version = "0.3.2";
 
