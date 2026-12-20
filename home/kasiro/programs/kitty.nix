@@ -30,6 +30,7 @@
 
       # Disable noise sound
       enable_audio_bell = false;
+      background_blur = true;
 
       # MAIN
       foreground = "#F5F3F2";
