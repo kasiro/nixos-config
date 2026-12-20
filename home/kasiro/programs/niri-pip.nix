@@ -1,5 +1,5 @@
 # ~/nixos-config/pkgs/niri-pip.nix
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 let
   niri-pip = pkgs.rustPlatform.buildRustPackage rec {
     pname = "niri-pip";
@@ -9,10 +9,10 @@ let
       owner = "t1ktakdev";
       repo = "niri-pip";
       rev = "v${version}";
-      hash = "sha256-AAAAA"; # подставьте реальный хэш
+      hash = lib.fakeHash; # подставьте реальный хэш
     };
 
-    cargoHash = "sha256-BBBBB"; # подставьте реальный хэш
+    cargoHash = lib.fakeHash; # подставьте реальный хэш
 
     nativeBuildInputs = with pkgs; [ pkg-config ];
     buildInputs = with pkgs; [ openssl ];

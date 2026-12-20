@@ -78,6 +78,7 @@ binds {
     Mod+Q { close-window; }
     Mod+F { maximize-column; }
     Mod+G { toggle-window-floating; }
+    Ctrl+Space repeat=false { toggle-overview; }
 
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
