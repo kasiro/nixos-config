@@ -12,7 +12,7 @@ let
       hash = "sha256-ArpJiP/wLEaeXu5KRihonRQRQEl+maJH8Vbh40bBXqM="; # подставьте реальный хэш
     };
 
-    cargoHash = pkgs.lib.fakeHash; # подставьте реальный хэш
+    cargoHash = "sha256-wDaI8Wh+6rQqJrePn5LeV9MqwwQI4Ud38gCoR9daado="; # подставьте реальный хэш
 
     nativeBuildInputs = with pkgs; [ pkg-config ];
     buildInputs = with pkgs; [ openssl ];
