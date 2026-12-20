@@ -2,6 +2,8 @@
 // Niri configuration (портировано с Hyprland Lua config)
 // ============================================================================
 
+include "niri-pip-runtime.kdl"
+
 // --- Input ---
 input {
     keyboard {
@@ -208,6 +210,7 @@ window-rule {
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
 spawn-at-startup "noctalia" "-d"
 spawn-at-startup "xwayland-satellite"
+spawn-at-startup "niripipd"
 
 // --- Environment Variables ---
 environment {
