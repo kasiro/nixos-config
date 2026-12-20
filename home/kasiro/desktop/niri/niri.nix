@@ -1,5 +1,5 @@
 # home/kasiro/desktop/niri.nix
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   # Сам конфиг Niri
   xdg.configFile."niri/config.kdl".source = ./config.kdl;

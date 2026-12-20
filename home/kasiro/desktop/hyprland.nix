@@ -3,7 +3,7 @@
 #
 # Единственный источник конфига — ./hyprland/hyprland.lua (Lua API Hyprland 0.57).
 
-{ pkgs, lib, inputs, ... }: {
+{ pkgs, lib, ... }: {
   wayland.windowManager.hyprland = {
     enable = true;
 
