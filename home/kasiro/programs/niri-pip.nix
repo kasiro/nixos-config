@@ -20,6 +20,16 @@ let
     # при необходимости добавьте postInstall или meta
   };
 in {
+
+  systemd.user.services.niripip = {
+    Unit.Description = "niri-pip daemon";
+    Service = {
+      ExecStart = "${niri-pip}/bin/niripipd";
+      Restart = "on-failure";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   home.packages = with pkgs; [
     niri-pip
   ];
