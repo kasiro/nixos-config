@@ -36,7 +36,7 @@ layout {
     // Ширина колонок по умолчанию — половина экрана
     default-column-width { proportion 0.5; }
 
-    // Пресеты ширины для Mod+R
+    // Пресеты ширины для Ctrl+Left/Right
     preset-column-widths {
         proportion 0.33333
         proportion 0.5
@@ -73,7 +73,6 @@ binds {
     // Window management
     Mod+Q { close-window; }
     Mod+F { maximize-column; }
-    Mod+V { toggle-window-floating; }
     Mod+G { toggle-window-floating; }
 
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
@@ -107,8 +106,8 @@ binds {
 
     Mod+Shift+Left { move-column-left; }
     Mod+Shift+Right { move-column-right; }
-    Mod+Shift+Up { move-window-up; }
-    Mod+Shift+Down { move-window-down; }
+    // Mod+Shift+Up { move-window-up; }
+    // Mod+Shift+Down { move-window-down; }
 
     Ctrl+Left { set-column-width "-10%"; }
     Ctrl+Right { set-column-width "+10%"; }
@@ -160,6 +159,9 @@ window-rule {
     open-fullscreen false
     open-maximized false
     open-maximized-to-edges false
+    background-effect {
+        blur true
+    }
 }
 
 // Аналог dialogs-float-center
@@ -173,9 +175,9 @@ window-rule {
 window-rule {
     match app-id="kitty"
     draw-border-with-background false
-    background-effect {
-        blur true
-    }
+    // background-effect {
+    //    blur true
+    // }
 }
 
 // --- Autostart ---
