@@ -9,7 +9,7 @@ let
       owner = "t1ktakdev";
       repo = "niri-pip";
       rev = "v${version}";
-      hash = lib.fakeHash; # подставьте реальный хэш
+      hash = "sha256-ArpJiP/wLEaeXu5KRihonRQRQEl+maJH8Vbh40bBXqM="; # подставьте реальный хэш
     };
 
     cargoHash = lib.fakeHash; # подставьте реальный хэш

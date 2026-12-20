@@ -79,6 +79,7 @@ binds {
     Mod+F { maximize-column; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
+    focus-follows-mouse max-scroll-amount="0%"
 
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
@@ -189,6 +190,7 @@ window-rule {
 // --- Autostart ---
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
 spawn-at-startup "noctalia" "-d"
+spawn-at-startup "xwayland-satellite"
 
 // --- Environment Variables ---
 environment {
