@@ -26,14 +26,14 @@
     http-connections = 4;
     max-substitution-jobs = 2;
     stalled-download-timeout = 120;
-    download-attempts = 5;
+    download-attempts = 1;
     http2 = false;
     
     # Кэширование — все публичные кэши
     auto-optimise-store = true;
     builders-use-substitutes = true;
     substituters = [
-      "https://cache.nixos-cuda.org"
+      # "https://cache.nixos-cuda.org"
       "https://nyx-cache.chaotic.cx/?priority=5"
       "https://nix-community.cachix.org?priority=10"
       "https://cache.nixos.org?priority=40"
