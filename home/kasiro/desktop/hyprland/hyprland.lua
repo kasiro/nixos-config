@@ -354,11 +354,16 @@ local function move_window_cosmic(direction)
 end
 
 for key, dir in pairs(arrowDirections) do
-    bind(key, hl.dsp.focus({ direction = dir }))
     if dir == "left" or dir == "right" then
+        bind(key, hl.dsp.focus({ direction = dir }))
         bind("SHIFT + " .. key, function() move_window_cosmic(dir) end) -- COSMIC-перенос (см. выше)
     else
         bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
+        if dir == "up" then
+            bind(key, hl.dsp.focus({ workspace = "e+1" }))
+        else
+            bind(key, hl.dsp.focus({ workspace = "e-1" }))
+        end
     end
     bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
 
