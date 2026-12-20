@@ -159,6 +159,7 @@ window-rule {
     open-fullscreen false
     open-maximized false
     open-maximized-to-edges false
+    draw-border-with-background false
     background-effect {
         blur true
     }
