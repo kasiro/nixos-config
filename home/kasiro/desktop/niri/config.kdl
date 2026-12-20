@@ -88,7 +88,7 @@ binds {
     Alt+F { fullscreen-window; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
-    Mod+P { spawn "niripip-toggle-follow" }
+    Mod+P { spawn "niripip-toggle-follow"; }
     
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
