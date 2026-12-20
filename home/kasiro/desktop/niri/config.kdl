@@ -64,11 +64,15 @@ layout {
 // После включения/выключения приложения нужно перезапустить.
 prefer-no-csd
 
+
+workspace "magic"
 // --- Key Bindings ---
 binds {
     // Program launch
     Mod+Return { spawn "kitty"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+Shift+S { toggle-workspace-visibility "magic"; }
+    Mod+S { spawn "sh" "-c" "~/nixos-config/home/kasiro/desktop/niri/toggle-magic.sh"; }
 
     // Window management
     Mod+Q { close-window; }
