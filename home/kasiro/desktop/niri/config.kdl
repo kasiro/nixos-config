@@ -69,6 +69,7 @@ layout {
 // Прозрачность kitty работает только при выключенном CSD.
 // После включения/выключения приложения нужно перезапустить.
 prefer-no-csd
+focus-follows-mouse max-scroll-amount="0%"
 
 
 workspace "magic"
@@ -77,8 +78,6 @@ binds {
     // Program launch
     Mod+Return { spawn "kitty"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+Shift+S { spawn "sh" "-c" "$HOME/nixos-config/home/kasiro/desktop/niri/toggle-magic-visibility.sh"; }
-    Mod+S { spawn "sh" "-c" "$HOME/nixos-config/home/kasiro/desktop/niri/toggle-magic.sh"; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Window management
@@ -87,8 +86,7 @@ binds {
     Alt+F { fullscreen-window; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
-    focus-follows-mouse max-scroll-amount="0%"
-
+    
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
 
