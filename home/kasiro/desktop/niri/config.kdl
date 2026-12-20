@@ -116,8 +116,8 @@ binds {
     // Focus / move / resize with arrows
     Mod+Left { focus-column-left; }
     Mod+Right { focus-column-right; }
-    Mod+Up { focus-window-up; }
-    Mod+Down { focus-window-down; }
+    // Mod+Up { focus-window-up; }
+    // Mod+Down { focus-window-down; }
 
     Mod+Shift+Left { move-column-left; }
     Mod+Shift+Right { move-column-right; }
@@ -167,7 +167,6 @@ binds {
 
 // --- Window Rules ---
 // Правила применяются по порядку: общие идут первыми, специфичные ниже.
-
 // Глобально для всех окон (правило без match): не открываться в fullscreen/maximized.
 // open-maximized-to-edges глушит начальный Maximized-запрос самого приложения.
 window-rule {
@@ -175,7 +174,7 @@ window-rule {
     open-maximized false
     open-maximized-to-edges false
     draw-border-with-background false
-    opacity 0.85
+    opacity 0.60
     background-effect {
         blur true
     }
