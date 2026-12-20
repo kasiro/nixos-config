@@ -73,7 +73,6 @@ layout {
 prefer-no-csd
 
 
-workspace "magic"
 // --- Key Bindings ---
 binds {
     // Program launch
@@ -110,8 +109,8 @@ binds {
     // Screenshots
     // Print { spawn "sh" "-c" "grim - | wl-copy"; } // полный скриншот
     // Mod+Print { spawn "sh" "-c" "grim -g \"$(slurp -d)\" - | wl-copy"; } // область
-    Print { screenshot; }
-    Mod+Print { screenshot-screen; }
+    Print { screenshot-screen; }
+    Mod+Print { screenshot; }
     Alt+Print { screenshot-window; }
 
     // Focus / move / resize with arrows
