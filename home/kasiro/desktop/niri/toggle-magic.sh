@@ -1,17 +1,31 @@
 #!/usr/bin/env bash
 
-# Получаем ID активного окна и имя его рабочего пространства
+set -euo pipefail
+
+# Каталог для хранения состояния (очищается при перезагрузке)
+STATE_DIR="${XDG_RUNTIME_DIR:-/tmp}/niri-magic-state"
+mkdir -p "$STATE_DIR"
+
+# Получаем информацию об активном окне
 WIN_INFO=$(niri msg -j focused-window)
 WIN_ID=$(echo "$WIN_INFO" | jq -r '.id')
 WS_NAME=$(echo "$WIN_INFO" | jq -r '.workspace_name')
+WS_ID=$(echo "$WIN_INFO" | jq -r '.workspace_id')
+
+STATE_FILE="$STATE_DIR/$WIN_ID"
 
 if [ "$WS_NAME" = "magic" ]; then
-    # Окно в magic → возвращаем на предыдущее (или любое другое) рабочее пространство.
-    # В Niri нет прямого "предыдущего" воркспейса для окна, поэтому
-    # перемещаем на первое доступное видимое пространство (например, с индексом 1).
-    # При необходимости эту логику можно усложнить, сохраняя историю.
-    niri msg action move-window-to-workspace --window-id "$WIN_ID" 1
+    # Окно сейчас в magic → возвращаем на сохранённый воркспейс
+    if [ -f "$STATE_FILE" ]; then
+        TARGET_WS_ID=$(cat "$STATE_FILE")
+        niri msg action move-window-to-workspace --window-id "$WIN_ID" "$TARGET_WS_ID"
+        rm -f "$STATE_FILE"
+    else
+        # Запасной вариант: если состояние не сохранено, возвращаем на первый воркспейс
+        niri msg action move-window-to-workspace --window-id "$WIN_ID" 1
+    fi
 else
-    # Окно не в magic → отправляем туда (пространство станет видимым, если оно скрыто)
+    # Окно не в magic → сохраняем текущий воркспейс и отправляем в magic
+    echo "$WS_ID" > "$STATE_FILE"
     niri msg action move-window-to-workspace --window-id "$WIN_ID" "magic"
 fi

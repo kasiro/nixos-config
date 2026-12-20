@@ -71,8 +71,8 @@ binds {
     // Program launch
     Mod+Return { spawn "kitty"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
-    Mod+Shift+S { toggle-workspace-visibility "magic"; }
-    Mod+S { spawn "sh" "-c" "~/nixos-config/home/kasiro/desktop/niri/toggle-magic.sh"; }
+    Mod+Shift+S { spawn "sh" "-c" "$HOME/nixos-config/home/kasiro/desktop/niri/toggle-magic-visibility.sh"; }
+    Mod+S { spawn "sh" "-c" "$HOME/nixos-config/home/kasiro/desktop/niri/toggle-magic.sh"; }
 
     // Window management
     Mod+Q { close-window; }
