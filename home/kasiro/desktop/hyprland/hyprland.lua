@@ -237,7 +237,7 @@ bind("A", hl.dsp.exec_cmd(menu))
 
 -- Window management (Sway-style)
 bind("Q", hl.dsp.window.close()) -- SUPER+Q: закрыть окно
--- bind("SHIFT + F", hl.dsp.window.fullscreen({ action = "toggle" })) -- SUPER+F: fullscreen
+hl.bind("ALT + F", hl.dsp.window.fullscreen({ action = "toggle" })) -- SUPER+F: fullscreen
 bind("F", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 bind("V", hl.dsp.window.pseudo({ action = "toggle" }))
 bind("G", hl.dsp.window.float({ action = "toggle" })) -- SUPER+G: floating toggle
