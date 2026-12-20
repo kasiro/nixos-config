@@ -1,3 +1,6 @@
+[audio]
+spectrum_frame_rate = 165
+
 [bar.default]
 capsule_radius = 8
 center = [ "clock", "date", "bar_2", "wallpaper", "screenshot", "gamermode" ]
@@ -35,8 +38,12 @@ widget_spacing = 12
     radius = 16.0
     widget_spacing = 12
 
+[bluetooth]
+connection_notifications = true
+
 [brightness]
-sync_all_monitors = true
+enable_ddcutil = true
+sync_all_monitors = false
 
 [calendar]
 
@@ -128,6 +135,7 @@ address = "Novosibirsk"
 blurred_desktop = true
 fingerprint = false
 grace_period_seconds = 5
+monitors = [ "DVI-I-1" ]
 
 [lockscreen_widgets]
 enabled = false
@@ -198,7 +206,7 @@ widget_order = [ "lockscreen-login-box@DVI-I-1", "lockscreen-login-box@HDMI-A-1"
         show_weather = true
 
 [nightlight]
-enabled = false
+enabled = true
 temperature_day = 4400
 temperature_night = 9900
 
@@ -286,6 +294,7 @@ settings_window_translucent = true
     control_center_placement = "attached"
     control_center_position = "center"
     launcher_placement = "floating"
+    open_near_click_session = true
     shadow = false
 
     [shell.screen_corners]
