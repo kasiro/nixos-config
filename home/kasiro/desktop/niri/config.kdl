@@ -177,6 +177,7 @@ window-rule {
     open-maximized false
     open-maximized-to-edges false
     draw-border-with-background false
+    opacity 0.85
     background-effect {
         blur true
     }
