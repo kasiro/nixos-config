@@ -195,10 +195,19 @@ window-rule {
     draw-border-with-background false
 }
 
+// PiP от Chromium называется "Picture in picture"
+window-rule {
+    match title="Picture in picture"
+    open-floating true
+    default-column-width { fixed 480; }
+    default-window-height { fixed 270; }
+}
+
 // --- Autostart ---
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
 spawn-at-startup "noctalia" "-d"
 spawn-at-startup "xwayland-satellite"
+spawn-at-startup "niri-pip"
 
 // --- Environment Variables ---
 environment {
