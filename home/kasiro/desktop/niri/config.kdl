@@ -27,7 +27,13 @@ output "DVI-I-1" {
 // --- Layout ---
 layout {
     // Аналог gaps_in/gaps_out (Niri использует единое значение)
-    gaps 7
+    gaps 10
+    struts {
+        left 10
+        right 10
+        top 10
+        bottom 10
+    }
 
     // Центрирование активной колонки
     center-focused-column "always"
@@ -77,6 +83,7 @@ binds {
     // Window management
     Mod+Q { close-window; }
     Mod+F { maximize-column; }
+    Alt+F { fullscreen-window; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
     focus-follows-mouse max-scroll-amount="0%"
