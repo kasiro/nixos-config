@@ -1,5 +1,5 @@
 # ~/nixos-config/pkgs/niri-pip.nix
-{ pkgs ? import <nixpkgs> {} }:
+{ pkgs, ... }:
 let
   pniri-pip = pkgs.rustPlatform.buildRustPackage rec {
     pname = "niri-pip";
