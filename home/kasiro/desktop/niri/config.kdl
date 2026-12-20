@@ -88,6 +88,7 @@ binds {
     Alt+F { fullscreen-window; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
+    Mod+P { spawn "sh" "-c" "niripip unpin 2>/dev/null || niripip overlay"; }
     
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }

@@ -19,6 +19,15 @@ let
 
     # при необходимости добавьте postInstall или meta
   };
+
+  niripip-toggle = pkgs.writeShellScriptBin "niripip-toggle-overlay" ''
+    # Если окно уже в overlay/pin — снять, иначе — надеть
+    if niripip list --json 2>/dev/null | ${pkgs.jq}/bin/jq -e '.[] | select(.overlay == true)' >/dev/null; then
+      exec niripip unpin
+    else
+      exec niripip overlay
+    fi
+  '';
 in {
 
   systemd.user.services.niripip = {
@@ -32,5 +41,6 @@ in {
 
   home.packages = with pkgs; [
     niri-pip
+    niripip-toggle
   ];
 }
