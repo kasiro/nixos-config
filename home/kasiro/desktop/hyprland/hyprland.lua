@@ -33,7 +33,14 @@ local menu     = "noctalia msg panel-toggle launcher"
 -- ======== --
 
 hl.monitor({
-    output   = "",
+    output   = "DVI-I-1",
+    mode     = "preferred",
+    position = "auto",
+    scale    = "auto",
+})
+
+hl.monitor({
+    output   = "HDMI-A-1",
     mode     = "preferred",
     position = "auto",
     scale    = "auto",
