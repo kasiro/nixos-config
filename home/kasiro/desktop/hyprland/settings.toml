@@ -198,7 +198,7 @@ widget_order = [ "lockscreen-login-box@DVI-I-1", "lockscreen-login-box@HDMI-A-1"
         show_weather = true
 
 [nightlight]
-enabled = true
+enabled = false
 temperature_day = 4400
 temperature_night = 9900
 
