@@ -207,7 +207,6 @@ window-rule {
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
 spawn-at-startup "noctalia" "-d"
 spawn-at-startup "xwayland-satellite"
-spawn-at-startup "niri-pip"
 
 // --- Environment Variables ---
 environment {
