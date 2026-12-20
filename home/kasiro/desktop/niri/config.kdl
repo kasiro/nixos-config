@@ -12,7 +12,7 @@ input {
     }
     mouse {
         accel-profile "flat"
-        accel-speed -0.6
+        accel-speed -0.1
     }
     // touchpad {
     //     natural-scroll false
@@ -116,6 +116,10 @@ binds {
     Mod+Ctrl+Up { set-window-height "-10%"; }
     Mod+Ctrl+Down { set-window-height "+10%"; }
 
+    // Resize with Ctrl+Arrows (без Mod/Super) — ширина колонки
+    Ctrl+Left { set-column-width "-10%"; }
+    Ctrl+Right { set-column-width "+10%"; }
+
     // Workspaces (аналог SUPER+1..10)
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -141,6 +145,16 @@ binds {
 }
 
 // --- Window Rules ---
+// Правила применяются по порядку: общие идут первыми, специфичные ниже.
+
+// Глобально для всех окон (правило без match): не открываться в fullscreen/maximized.
+// open-maximized-to-edges глушит начальный Maximized-запрос самого приложения.
+window-rule {
+    open-fullscreen false
+    open-maximized false
+    open-maximized-to-edges false
+}
+
 // Аналог dialogs-float-center
 window-rule {
     match title="^(Open|Save|Choose|Select|Library|File Upload|Choose wallpaper)(.*)$"

@@ -1,0 +1,7 @@
+.bubble-content > .bubble-tail {
+  display: none !important;
+}
+
+.is-out .bubble-content, .is-in .bubble-content {
+  border-radius: 15px !important;
+}

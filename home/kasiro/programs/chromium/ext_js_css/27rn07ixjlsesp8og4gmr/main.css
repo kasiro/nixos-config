@@ -1,0 +1,25 @@
+:root {
+  --bg: url(https://w.wallhaven.cc/full/7p/wallhaven-7p2ple.png);
+  --chat-padding: 80rem;
+}
+
+div > main {
+  background: var(--bg) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+[data-slot=scroll-area-viewport] > div > div .items-end .bg-muted {
+  background: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+[data-slot=scroll-area-viewport] > div > div .items-start .oc-theme-dark {
+  padding: 10px !important;
+  background: rgba(0, 0, 0, 0.3) !important;
+  backdrop-filter: blur(15px) !important;
+  border-radius: 10px !important;
+}
+
+[data-slot=scroll-area-viewport] > div > div {
+  max-width: var(--chat-padding) !important;
+}

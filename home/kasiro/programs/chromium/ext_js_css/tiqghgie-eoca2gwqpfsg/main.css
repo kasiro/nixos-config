@@ -1,0 +1,161 @@
+@charset "UTF-8";
+:root:where([data-color-theme=space][data-color-scheme=dark]),
+:not(:root)[data-color-theme=space][data-color-scheme=dark],
+[data-color-theme=space] [data-color-scheme=dark] {
+  --color: #7766FF80 !important;
+  /* ═══ Базовый акцент — всё, что было #007aff ═══ */
+  --background-themed-fade: rgb(from var(--color) r g b / 0.16); /* было #007aff29 */
+  --icon-themed: var(--color);
+  --stroke-themed: var(--color);
+  --stroke-snap-guide: var(--color);
+  --button-primary: var(--color);
+  --controls-active: var(--color);
+  --avatar-themed: var(--color);
+  --bubbles-system-button-themed: var(--color);
+  --chat-search-highlight: var(--color);
+  --chips-active: var(--color);
+  --counter-themed: var(--color);
+  --swipe-actions-unread: var(--color);
+  --tabbar-active: var(--color);
+  --verification-themed: var(--color);
+  --text-themed: var(--color);
+  --avatar-tangerine-text: var(--color);
+  /* ═══ Затемнённые / сдвинутые варианты акцента ═══ */
+  --file-type-text-badge: oklch(from var(--color) calc(l - 0.14) calc(c - 0.06) calc(h + 8)); /* было #1b5ebe */
+  --stories-circle-step-2: oklch(from var(--color) calc(l - 0.025) c calc(h + 9)); /* было #1971ff */
+  /* ═══ Состояния иконок ═══ */
+  --states-icon-themed-hover: oklch(from var(--color) calc(l + 0.085) calc(c - 0.07) calc(h - 3)); /* #479fff */
+  --states-icon-themed-pressed: oklch(from var(--color) calc(l - 0.07) calc(c - 0.02) calc(h + 2)); /* #006be0 */
+  --states-icon-themed-disabled: rgb(from var(--color) r g b / 0.6); /* #007aff99 */
+  /* ═══ Состояния primary-кнопок ═══ */
+  --states-button-primary-hover: oklch(from var(--color) calc(l + 0.085) calc(c - 0.07) calc(h - 3)); /* #479fff */
+  --states-button-primary-pressed: oklch(from var(--color) calc(l - 0.06) calc(c - 0.02) calc(h + 2)); /* #006ee5 */
+  /* ═══ Состояния текста ═══ */
+  --states-text-themed-hover: oklch(from var(--color) calc(l + 0.085) calc(c - 0.07) calc(h - 3)); /* #479fff */
+  --states-text-themed-pressed: oklch(from var(--color) calc(l - 0.07) calc(c - 0.02) calc(h + 2)); /* #006be0 */
+  /* ═══ Состояния system-button в бабблах ═══ */
+  --states-bubbles-system-button-themed-hover: oklch(from var(--color) calc(l + 0.085) calc(c - 0.07) calc(h - 3)); /* #479fff */
+  --states-bubbles-system-button-themed-pressed: oklch(from var(--color) calc(l - 0.06) calc(c - 0.02) calc(h + 2)); /* #006ee5 */
+  --states-bubbles-system-button-themed-disabled: rgb(from var(--color) r g b / 0.48); /* #007aff7a */
+}
+
+/*
+narutoy: https://4kwallpapers.com/images/wallpapers/kakashi-hatake-ai-1920x1080-18785.jpg
+orange: https://pic.rutubelist.ru/video/2025-12-20/dc/e7/dce7e50d68e52b2248e019811dac948e.jpg
+https://i.pinimg.com/originals/c9/df/45/c9df45e5190c2cca383d25f48edcf52a.jpg
+https://w.wallhaven.cc/full/d8/wallhaven-d8vj2j.png
+https://sun9-50.vkuserphoto.ru/s/v1/ig2/9HlMwjlb33QtKOasAfW4s5LVSjdFTQqLH6RsDcEgD8CnbXRxKIBcQCovNfJvNu3NhSCvO_8fpsmT1XAF_OHCIjNp.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=OhAtyRJzk1daprKMwHSs4ynAk_FUVMvKDpkfD8Ncu50&cs=2560x0
+*/
+:root {
+  --bg: url(https://sun9-50.vkuserphoto.ru/s/v1/ig2/9HlMwjlb33QtKOasAfW4s5LVSjdFTQqLH6RsDcEgD8CnbXRxKIBcQCovNfJvNu3NhSCvO_8fpsmT1XAF_OHCIjNp.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&from=bu&u=OhAtyRJzk1daprKMwHSs4ynAk_FUVMvKDpkfD8Ncu50&cs=2560x0);
+  --incoming-messages-color: #3b3f5e80;
+  --outgoing-messages-color: #7766FF80;
+  --messages-blur: 10px;
+  --blur: 20px;
+}
+
+.menuContainer .reactionsSlot {
+  background: transparent !important;
+  backdrop-filter: blur(var(--blur)) !important;
+}
+
+.menuContainer .actionsMenu {
+  background: transparent !important;
+  backdrop-filter: blur(var(--blur)) !important;
+}
+
+.menuContainer {
+  background: transparent !important;
+  backdrop-filter: blur(var(--blur)) !important;
+  border-radius: 15px;
+}
+
+.composer {
+  background: transparent !important;
+}
+
+.composer > .input {
+  backdrop-filter: blur(var(--blur)) !important;
+}
+
+.openedChat {
+  background: var(--bg) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.topbar {
+  z-index: 1;
+  background: transparent !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+.content > .layout > .cropped {
+  background: var(--bg) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.header {
+  z-index: 1;
+}
+
+.content > .layout > .cropped > .scrollable::before {
+  content: "";
+  width: 80%;
+  margin-left: 20%;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.1) !important;
+  z-index: 0;
+  backdrop-filter: blur(3px) !important;
+}
+
+.sticky:before {
+  background: transparent !important;
+}
+
+.nonContactPlaceholderContainer .wrapper {
+  background: transparent !important;
+  backdrop-filter: blur(var(--blur)) !important;
+}
+
+.nonContactPlaceholderContainer .wrapper:after {
+  border: transparent !important;
+}
+
+.item[data-index="0"]:not(:has(.listitem)) .wrapper::after {
+  border: transparent !important;
+}
+
+.unreadSeparator {
+  background: transparent !important;
+}
+
+.message div[data-bubbles-variant=incoming] .bubble {
+  background: var(--incoming-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}
+
+.message div[data-bubbles-variant=incoming] .bubble .mark--outside {
+  background: var(--incoming-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}
+
+.message div[data-bubbles-variant=outgoing] .bubble {
+  background: var(--outgoing-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}
+
+.message div[data-bubbles-variant=outgoing] .bubble .mark--outside {
+  background: var(--outgoing-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}
+
+.item .wrapper .button {
+  background: var(--outgoing-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}
+
+.item .wrapper .button:hover {
+  background: var(--incoming-messages-color) !important;
+  backdrop-filter: blur(var(--messages-blur)) !important;
+}

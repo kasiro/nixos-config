@@ -1,0 +1,12 @@
+@charset "UTF-8";
+:root {
+  --bg: url(https://w.wallhaven.cc/full/g7/wallhaven-g7e3rl.jpg);
+  --bg-dim: rgba(0, 0, 0, .35); /* затемнение картинки, чтобы текст читался */
+  --bg-glass: rgba(18, 18, 20, .42); /* тонировка стекла под сообщением */
+  --bg-blur: 14px; /* сила размытия под сообщением */
+}
+
+.Standalone-Background::before {
+  content: var(--bg);
+  margin-left: 30px !important;
+}

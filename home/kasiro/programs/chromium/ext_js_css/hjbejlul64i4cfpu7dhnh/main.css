@@ -1,0 +1,75 @@
+@charset "UTF-8";
+/* ============================================================
+   MCode Web — фон-обои + матовое стекло под ответы ассистента
+   Вставлять целиком в «User JavaScript and CSS»
+   ============================================================ */
+:root {
+  --bg: url(https://avatars.mds.yandex.net/i?id=7482347d46d6e79a1ec4ccad22328768_l-8239440-images-thumbs&ref=rim&n=13&w=1600&h=900);
+  --bg-dim: rgba(0, 0, 0, .35); /* затемнение картинки, чтобы текст читался */
+  --bg-glass: rgba(18, 18, 20, .42); /* тонировка стекла под сообщением */
+  --bg-blur: 14px; /* сила размытия под сообщением */
+}
+
+/* --- 1. Обои в рабочей области чата --------------------------- */
+[data-testid=chat-main-column], [data-testid=mavis-home-content] {
+  background-image: linear-gradient(var(--bg-dim), var(--bg-dim)), var(--bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* --- 2. КЛЮЧЕВОЕ: тот же фон ВНУТРИ скролл-контейнера ------- */
+/* backdrop-filter у сообщения видит только то, что нарисовано в его
+   собственном слое. Скроллер сообщений — отдельный слой, поэтому
+   фон, нарисованный выше по дереву (на body или chat-main-column),
+   в размытие не попадает. Дублируем фон внутри .message-container-chat-content. */
+.message-container-chat-content {
+  background-image: linear-gradient(var(--bg-dim), var(--bg-dim)), var(--bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* --- 3. Матовое стекло под ответы ассистента ------------------ */
+[data-message-role=assistant] {
+  position: relative !important;
+  isolation: isolate;
+  background-color: transparent !important;
+  padding: 15px;
+}
+
+[data-message-role=assistant]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 12px;
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(var(--bg-blur)) saturate(1.15);
+  -webkit-backdrop-filter: blur(var(--bg-blur)) saturate(1.15);
+}
+
+:root.mavis-platform-electron:not([data-mavis-wallpaper=active]):not([data-mavis-chat-width]) .message-container-viewport .message-container-chat-content .message-content .mavis-chat-markdown-flow > .markdown-table-shell, :root.mavis-platform-electron:not([data-mavis-wallpaper=active]):not([data-mavis-chat-width]) .message-container-viewport .message-container-chat-content .stream-message-content .mavis-chat-markdown-flow > .markdown-table-shell, :root[data-mavis-surface=web]:not([data-mavis-wallpaper=active]):not([data-mavis-chat-width]) .message-container-viewport .message-container-chat-content .message-content .mavis-chat-markdown-flow > .markdown-table-shell, :root[data-mavis-surface=web]:not([data-mavis-wallpaper=active]):not([data-mavis-chat-width]) .message-container-viewport .message-container-chat-content .stream-message-content .mavis-chat-markdown-flow > .markdown-table-shell {
+  padding: 15px !important;
+}
+
+/* --- 4. Композер и сайдбар — прозрачные, иначе картинку не видно */
+:root[data-mavis-surface=web] .message-input-home-container,
+:root[data-mavis-surface=web] .mavis-message-input-card,
+.mavis-sidebar-card.bg-bg_default_scrim,
+.bg-bg_grouped_secondary_elevated {
+  background-color: transparent !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+/* --- опционально: то же стекло под сообщениями пользователя --- */
+[data-testid=user-message-bubble] {
+  background-color: var(--bg-glass) !important;
+  backdrop-filter: blur(var(--bg-blur)) !important;
+}
+
+[data-testid=user-message-bubble] > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) {
+  background: transparent !important;
+}

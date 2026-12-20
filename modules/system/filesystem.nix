@@ -10,5 +10,5 @@
 
   # fstrim раз в месяц вместо weekly (модуль nixpkgs: services.fstrim.interval,
   # он подставляет OnCalendar = [ "" interval ]). Само по себе включено по умолчанию.
-  services.fstrim.enable = false;
+  services.fstrim.interval = "monthly";
 }

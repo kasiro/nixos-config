@@ -7,6 +7,8 @@
     commandLineArgs = [
       "--ozone-platform=wayland"      # Нативный Wayland (не XWayland)
       "--password-store=basic"         # Хранилище паролей v10, независимо от keyring
+      "--gtk-version=4"
+      "--disable-features=EncryptionService"
     ];
     extensions = [
       { id = "majdfhpaihoncoakbjgbdhglocklcgno"; } # vpn

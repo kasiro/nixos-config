@@ -1,0 +1,123 @@
+@charset "UTF-8";
+/*
+best: https://w.wallhaven.cc/full/l3/wallhaven-l3yyv2.png
+
+https://cdn.crushon.ai/images/6650508b-54f4-11ef-a216-cacdcf394d7f/86e4b560-add0-472d-8771-107762509341
+https://beautpic.klev.club/uploads/posts/2025-05/2512/devushka_na_chernom_fone_130_83290065.jpg
+https://rare-gallery.com/mocahbig/415574-anime-girls-anime-monochrome-selective-coloring.jpg
+https://i.pinimg.com/originals/30/f5/7b/30f57b1f0438905a8a95817b903b4270.jpg?nii=t
+https://i.pinimg.com/1200x/1d/0d/41/1d0d41a3205c2fdf26253495c6212573.jpg
+https://i.pinimg.com/originals/a7/74/b2/a774b2081535c3cf730ed5154e2da85c.jpg
+https://w.wallhaven.cc/full/7j/wallhaven-7jmwlo.png
+https://w.wallhaven.cc/full/g7/wallhaven-g7d9ge.png
+https://w.wallhaven.cc/full/7p/wallhaven-7p2ple.png
+*/
+:root {
+  --bg: url(https://w.wallhaven.cc/full/x6/wallhaven-x61ew3.png);
+  --chat-padding: 200px;
+}
+
+body[data-ds-dark-theme] {
+  --ds-color: #7766FF;
+  --ds-ghost-fill-alpha: 0.3;
+  --dsw-alias-brand-primary: var(--ds-color);
+  /* было #679efe = база + ~3.3% lightness, без сдвига hue */
+  --dsw-alias-brand-text: color-mix(in oklab, var(--ds-color) 88%, white);
+  --dsw-alias-button-info-fill: color-mix(in oklab, var(--ds-color) 88%, white);
+  --dsw-alias-button-ghost-active-border: color-mix(in oklab, var(--ds-color) 55%, black);
+  --dsw-alias-button-ghost-active-fill: oklch(from color-mix(in oklab, var(--ds-color) 10%, #2c2c2e) l c h / var(--ds-ghost-fill-alpha));
+  --dsw-alias-button-ghost-active-hover: color-mix(in oklab, var(--ds-color) 12%, #353638);
+  --dsw-alias-button-info-hover: color-mix(in oklab, var(--ds-color) 88%, black);
+  --dsw-alias-button-primary-hover: color-mix(in oklab, var(--ds-color) 88%, black);
+  --dsw-alias-state-business-primary: color-mix(in oklab, var(--ds-color) 88%, black);
+  --dsw-alias-button-primary-fill: var(--dsw-alias-brand-primary);
+}
+
+.ds-banner.ds-banner--info {
+  --dsl-banner-color: transparent !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+.ds-textarea {
+  background-color: transparent !important;
+  --dsl-textarea-focus-bg-color: transparent !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+.ds-textarea .ds-textarea__textarea {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+#root > div > div:nth-of-type(2) > div:nth-of-type(3) {
+  background: var(--bg) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.ds-button > .ds-button__background {
+  background: transparent !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+[data-ds-dark-theme] .d72636e2,
+._871cbca {
+  background: none !important;
+}
+
+._0fcaa63 {
+  display: none !important;
+}
+
+._77cefa5._3d616d3 {
+  margin-bottom: 20px !important;
+}
+
+.f8d1e4c0, ._245c867:after, ._245c867:before, .c99b79f8 {
+  background-color: transparent !important;
+}
+
+.ds-virtual-list-visible-items div[data-virtual-list-item-key]:has(> div.ds-flex) {
+  padding: 10px !important;
+  border-radius: 15px !important;
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+.ds-virtual-list-visible-items div[data-virtual-list-item-key]:not(:has(> div.ds-flex)) > .ds-message > div {
+  margin-top: 30px;
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+  backdrop-filter: blur(15px) !important;
+}
+
+#root > div > div:nth-of-type(2) > div:nth-of-type(3) > div > .ds-virtual-list > .ds-virtual-list-items:has(.ds-virtual-list-visible-items) {
+  padding-left: var(--chat-padding) !important;
+  padding-right: var(--chat-padding) !important;
+}
+
+._77cefa5, .ds-modal-content {
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+.ds-modal-wrapper .ds-modal {
+  margin-bottom: 42px;
+  margin-top: auto;
+  margin-left: 1%;
+}
+
+.ds-modal-overlay {
+  display: none;
+}
+
+._6c7e7df > span {
+  font-size: 0;
+}
+
+._6c7e7df > span::after {
+  font-size: 24px;
+  content: "С возвращением! С чего хотите начать?" !important;
+}
+
+.f93f59e4 {
+  background: transparent !important;
+}

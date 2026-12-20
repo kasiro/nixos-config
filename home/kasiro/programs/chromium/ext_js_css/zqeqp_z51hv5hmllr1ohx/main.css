@@ -1,0 +1,311 @@
+[data-theme=default][data-mode=dark],
+[data-theme=default] [data-mode=dark],
+[data-theme=new-year][data-mode=dark],
+[data-theme=new-year] [data-mode=dark] {
+	--color-scheme: dark !important;
+
+	/* 🎯 Единственная переменная, которую вы меняете */
+	/* --color: #5177ff !important; */
+	--color: #6a5acd !important;
+	/* --color: #ff0033 !important; */
+	/* --color: #b0e313 !important; */
+
+	--text-primary-inverse:  oklch(from var(--color) 0.17 0.02 calc(h + 240)) !important;
+
+	/* ═══ Светлые нейтральные (тёплые, в тон акценту) ═══ */
+	--text-primary:        oklch(from var(--color) 0.95 0.01 calc(h + 240)) !important;
+	--text-secondary:      oklch(from var(--color) 0.95 0.01 calc(h + 240) / 0.8) !important;
+	--text-tertiary:       oklch(from var(--color) 0.95 0.01 calc(h + 240) / 0.6) !important;
+	--text-disabled:       oklch(from var(--color) 0.95 0.01 calc(h + 240) / 0.2) !important;
+
+	/* ═══ Акцентные поверхности (та же краска, разная альфа) ═══ */
+	--border-primary:    rgb(from var(--color) r g b / 0.18) !important;
+	--border-secondary:  oklch(from var(--color) 0.95 0.01 calc(h + 240) / 0.13) !important;
+	--border-tertiary:   rgb(from var(--color) r g b / 0.07) !important;
+	--exp-text:          var(--color) !important;
+
+	/* ═══ Варианты акцента ═══ */
+	--accent:             var(--color) !important;
+	--accent-hover:       oklch(from var(--color) calc(l + 0.06) c h) !important;
+	--accent-pressed:     oklch(from var(--color) calc(l - 0.06) calc(c + 0.02) h) !important;
+	--accent-disable:     rgb(from var(--color) r g b / 0.2) !important;
+	--accent-secondary:   rgb(from var(--color) r g b / 0.4) !important;
+	--accent-tertiary:    rgb(from var(--color) r g b / 0.1) !important;
+	--accent-quaternary:  rgb(from var(--color) r g b / 0.078) !important;
+}
+
+.wrapper:before {
+	content: '';
+  position: fixed;
+  inset: 0;
+  background: url(https://w.wallhaven.cc/full/x8/wallhaven-x8re7l.png);
+  z-index: -2;
+}
+
+/* .client-bg__cover[alt="Kasiro's banner"] {
+	object-position: center -60px !important;
+} */
+
+/* затемнение живых обоев */
+/* главная */
+/* на странице тайтла */
+/* .container.content:before, 
+.project > .container:before 
+{
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: -1;
+  backdrop-filter: blur(1px);
+} */
+
+.modal-content--search {
+  margin-top: 280px !important;
+}
+
+.modal-content {
+/* max-height: calc(100% - var(--gap)); */
+/* width: calc(100% - var(--gap)); */
+/* align-self: center; */
+/* position: relative; */
+/* border: 1px solid var(--border-tertiary); */
+	background: rgba(0, 0, 0, 0.5) !important;
+	backdrop-filter: blur(10px);
+}
+
+.nav-mobile {
+	background: transparent !important;
+}
+
+/* в уведах смена цвета */
+.card-notif-effect:after {
+	content: "";
+	background: var(--color, var(--accent, #4e74fd));
+	filter: blur(75px);
+	pointer-events: none;
+	border-radius: 100%;
+	width: 122px;
+	height: 68px;
+	position: absolute;
+	top: calc(50% - 34px);
+	left: -43px;
+}
+
+
+.footer .footer-top {
+	display: none;
+}
+
+/* говорим что бы border любой карточки всегда был серым. */
+.modal-coll-card--f,
+.modal-coll-card--d,
+.modal-coll-card--c,
+.modal-coll-card--b,
+.modal-coll-card--a,
+.modal-coll-card--s,
+.card-collect__back {
+  background: linear-gradient(#b4b4b4cc 0%,#b4b4b426 100%) !important;
+}
+
+/* увеличиваем размер карточки в открытом режиме */
+.collectible-card__limit {
+  max-width: 90%;
+}
+
+.client .container:has([data-fw-integrated-banner]) {
+	margin-top: calc(var(--layout-header-height) + 16px) !important;
+}
+
+/* ============================================================
+*  ОБОИ-СТАТИКА
+* ============================================================ */
+html[data-wallpaper-kind="image"] video.wallpaper-wrapper-media,
+html[data-wallpaper-kind="image"] .wallpaper-wrapper-media {
+  display: none !important;
+}
+
+
+
+/* ============================================================
+ *  ИНТЕГРИРОВАННЫЙ БАННЕР — корректируем отступ у обоев
+ *  (атрибут ставит Fw.applyIntegratedBanner при integrateBanner === true)
+ * ============================================================ */
+html[data-fw-integrated-banner-active] .client .container--wallpaper {
+  margin-top: calc(var(--layout-header-height) + 4px) !important;
+  --bg-card: var(--client-bg-wallpaper) !important;
+}
+
+/* Фон — на саму обёртку обоев */
+html[data-wallpaper-kind="image"] .wallpaper-wrapper {
+  background: var(--wallpaper) center/cover no-repeat !important;
+}
+
+/* Фолбэк, если класса .wallpaper-wrapper нет */
+html[data-wallpaper-kind="image"] [class*="wallpaper-wrapper"] {
+  background: var(--wallpaper) center/cover no-repeat !important;
+}
+
+/* подсмотреть осколки */
+.card-collect-preview__shard-border {
+	display: none !important;
+}
+
+.client-top,
+.client-body__item,
+.card.card--other,
+.client-feature {
+	backdrop-filter: blur(5px);
+}
+
+.avatar-wrapper.avatar-wrapper--fill {
+	font-size: 0px !important;
+}
+
+.nav-bar__inner .nav-bar__link .avatar-frame img {
+	content: var(--avatar-frame);
+}
+.nav-bar__inner .nav-bar__link .avatar-wrapper__img img {
+	content: var(--avatar);
+}
+
+/* ── Твоя мини-аватарка — работает везде, включая чужие профили ── */
+a[href="/users/@192400650171074054"] .avatar-frame img,
+a[href$="/users/@192400650171074054"] .avatar-frame img {
+	content: var(--avatar-frame);
+}
+.lvl-pumping__top .avatar-frame img {
+	content: var(--avatar-frame);
+}
+
+/* ── Твой большой аватар/баннер на СВОЁМ профиле (можно оставить, можно удалить — работает через [data-fw-*]) ── */
+[href="/users/@192400650171074054"] .avatar-wrapper__img img,
+[href$="/users/@192400650171074054"] .avatar-wrapper__img img {
+	content: var(--avatar);
+}
+
+/* ── Профиль ЛЮБОГО пользователя (включая тебя) ── */
+[data-fw-profile] img[data-fw-avatar]  {
+	content: var(--user-avatar) !important;
+}   /* ← ЭТОГО НЕ ХВАТАЛО */
+[data-fw-profile] div[data-fw-avatar-bg] {
+  background: var(--user-avatar) center/cover no-repeat !important;
+}
+[data-fw-profile] div[data-fw-avatar-bg] * {
+	color: transparent !important;
+	text-shadow: none !important;
+}
+[data-fw-profile] img[data-fw-frame]  {
+	content: var(--user-frame) !important;
+}
+
+.subscription-card,
+.nav-person__menu .divider:nth-of-type(3) {
+	display: none !important;
+}
+
+
+/* ── Обои-статика ── */
+html[data-wallpaper-kind="image"] video.wallpaper-wrapper-media,
+html[data-wallpaper-kind="image"] .wallpaper-wrapper-media {
+	display: none !important;
+}
+html[data-wallpaper-kind="image"] .wallpaper-wrapper,
+html[data-wallpaper-kind="image"] [class*="wallpaper-wrapper"] {
+	background: var(--wallpaper) center/cover no-repeat !important;
+}
+
+/* ── Fw: обои-видео своим слоем (ПК + мобильные) ── */
+#fw-wallpaper-video {
+	position: fixed;
+	inset: 0;                    
+	width: 100%;
+	height: 100%;
+	object-fit: cover;           
+	object-position: center;
+	z-index: 1;
+	pointer-events: none;
+}
+html[data-fw-wp-active] #fw-wallpaper-video {
+	display: block !important;
+}
+
+/* пока активен наш слой — прячем родные обои сайта */
+html[data-fw-wp-active] .wallpaper-wrapper,
+html[data-fw-wp-active] [class*="wallpaper-wrapper"] {
+	visibility: hidden !important;
+}
+
+
+
+
+/* .card-main .card-cover {
+  scale: 1.1 !important;
+	transition: 0.3s;
+}
+.card-main .card-cover:hover {
+	scale: 1.05 !important;
+	transition: 0.3s;
+} */
+
+/* прячем рекламу */
+.extra-module.main-section,
+.main-promo,
+.extra-module--ind {
+	display: none !important;
+}
+
+
+
+.chat--opened {
+	backdrop-filter: blur(20px) !important;
+	background-color: rgba(0, 0, 0, 0.5) !important;
+}
+.chat-cnt {
+	background-color: transparent !important;
+}
+.chat-cnt__board {
+	z-index: 1;
+	--message-bg: var(--bg-tertiary);
+	--message-bg-reverse: var(--bg-tertiary);
+	--convo-bg-choice: var(--bg-secondary);
+	--convo-bg-reverse-choice: var(--bg-secondary);
+}
+[data-mode=dark] .conversation-theme-2 {
+	--convo-bg: transparent;
+	--convo-bg-it: none !important;
+	--convo-bg-you: none !important;;
+	--convo-bg-event: var(--bg-secondary);
+	--convo-text: none !important;
+	--convo-bg-reply: none !important;
+	--convo-bg-choice-reply: none !important;
+	--convo-bg-choice: var(--bg-secondary);
+	--convo-bg-reverse-choice: var(--bg-secondary);
+}
+.conversation-theme {
+	--message-bg: var(--bg-tertiary) !important;
+	--message-bg-reverse: var(--bg-tertiary);
+	--convo-bg-reaction: none !important;
+	--convo-bg-reaction-active: none !important;
+	--convo-bg-reaction-reverse: none !important;
+	--convo-bg-reaction-reverse-active: none !important;
+}
+
+/* скрыть никнейм и уроверь у всех. */
+/* .client-header .caption { */
+/* font-size: 0px !important; */
+/* } */
+/* .client-header .caption::after { */
+/* font-size: 2.2rem !important; */
+/* content: 'Incognito' !important; */
+/* } */
+/* .lvl__tag-count { */
+/* font-size: 0px !important; */
+/* } */
+/* .lvl__tag-count::after { */
+/* font-size: 1.2rem !important; */
+/* content: '100' !important; */
+/* } */
+/* .dropdown-menu .card-name > span { */
+/* display: none !important; */
+/* } */

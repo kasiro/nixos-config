@@ -1,0 +1,66 @@
+/*
+best: https://w.wallhaven.cc/full/l3/wallhaven-l3yyv2.png
+
+https://cdn.crushon.ai/images/6650508b-54f4-11ef-a216-cacdcf394d7f/86e4b560-add0-472d-8771-107762509341
+https://i.pinimg.com/originals/e7/fc/49/e7fc49df8e6d893319e31435486590d4.jpg
+https://avatars.mds.yandex.net/i?id=e0a97668b44834706ce9e9d12f043f9a_l-4780598-images-thumbs&n=13
+https://images.wallpaperscraft.ru/image/single/devushka_zakolki_ukrasheniia_1022327_1920x1080.jpg
+https://i.pinimg.com/originals/89/ab/9b/89ab9b7eacccf6e8ae95328ff48b7f2c.jpg
+https://playerok.com/file-storage/images/1ee19c3e-dd06-6a00-0f78-3043c788f70c.jpg?timestamp=1688403979
+https://i.pinimg.com/originals/f1/c0/13/f1c013ffd2aa69debc7addd6d6c6981d.jpg
+https://w.wallhaven.cc/full/yq/wallhaven-yqwe6l.png
+https://sun9-87.vkuserphoto.ru/s/v1/ig2/XkKvjmd0Hp5wPEYU5Qo89TNcBWBmgXvVPiJXm0Iz2mdfSmt4vw0cCGXa2aEegLEsDzXel8qmNHp1p7DCsmeNnPcZXEJ9tA.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=6FBWU0jBIIUDGs6vUUvsLdQ27wL_Qxvc5-T86kQl7Ec&cs=640x0
+*/
+:root {
+  --bg: url(https://sun9-87.vkuserphoto.ru/s/v1/ig2/XkKvjmd0Hp5wPEYU5Qo89TNcBWBmgXvVPiJXm0Iz2mdfSmt4vw0cCGXa2aEegLEsDzXel8qmNHp1p7DCsmeNnPcZXEJ9tA.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,1920x1080&from=bu&u=6FBWU0jBIIUDGs6vUUvsLdQ27wL_Qxvc5-T86kQl7Ec&cs=1920x0);
+}
+
+.desktop-layout .home-page-layout-main,
+.desktop-layout .layout-main-chat-panel {
+  background: var(--bg) no-repeat center center fixed !important;
+  background-size: cover !important;
+}
+
+.qwen-markdown-code .qwen-markdown-code-header-wrapper-sticky {
+  padding-top: 0px !important;
+  border-radius: 9px 9px 0px 0px;
+}
+
+.qwen-markdown-code {
+  border-radius: 9px;
+}
+
+.message-input-wrapper .message-input-container,
+.qwen-chat-v2-dropdown-menu-select-button {
+  background: rgba(44, 44, 44, 0.5019607843) !important;
+  backdrop-filter: blur(5px) !important;
+}
+
+.header-desktop {
+  z-index: 0;
+}
+
+.index-module__file-message-document-previewable___4grKj:hover {
+  backdrop-filter: blur(5px) !important;
+}
+
+.qwen-chat-message {
+  max-width: 1200px !important;
+}
+
+.smrm-card[id] {
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+  backdrop-filter: blur(10px) !important;
+}
+
+.qwen-chat-message-assistant .chat-response-message {
+  border-radius: 15px !important;
+  backdrop-filter: blur(10px) !important;
+  padding: 15px !important;
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+}
+
+.qwen-chat-message-user .chat-user-message {
+  background: rgba(44, 44, 46, 0.5019607843) !important;
+  backdrop-filter: blur(10px) !important;
+}

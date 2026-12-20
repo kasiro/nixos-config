@@ -1,0 +1,15 @@
+@charset "UTF-8";
+:root {
+  --bg: url(https://sun9-45.vkuserphoto.ru/s/v1/ig2/YwpuljJQjxSlNrWl6IfZUVDdVOkPtAFnuzFxUcZA6kDsSzpcjqyPIBp-B-J3whYh3Yh2obpIsN8Zody5LtEpgNjB.jpg?as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,1080x607,1280x720,1440x810,2560x1440&cs=2560x0&from=bu&quality=95);
+  --bg-dim: rgba(0, 0, 0, .35); /* затемнение картинки, чтобы текст читался */
+  --bg-glass: rgba(18, 18, 20, .42); /* тонировка стекла под сообщением */
+  --bg-blur: 14px; /* сила размытия под сообщением */
+}
+
+#grok-content-area {
+  background-image: linear-gradient(var(--bg-dim), var(--bg-dim)), var(--bg) !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}

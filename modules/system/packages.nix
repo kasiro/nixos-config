@@ -12,7 +12,7 @@
     usbutils
 
     pavucontrol
-    pulseaudio
+    # pulseaudio
 
     nodejs
     bun

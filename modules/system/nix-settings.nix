@@ -30,8 +30,7 @@
     http2 = false;
     
     # Кэширование — все публичные кэши
-    auto-optimise-store = false;
-    accept-flake-config = true;
+    auto-optimise-store = true;
     builders-use-substitutes = true;
     substituters = [
       "https://cache.nixos-cuda.org"
@@ -61,7 +60,7 @@
     max-free = 4 * 1024 * 1024 * 1024;   # 4GB целевой запас
     
     # Прочее
-    keep-outputs = false;
+    keep-outputs = true;
     keep-derivations = true;
     allowed-users = [ "kasiro" "whitepeach" "hyprstack" ];
     experimental-features = [ "nix-command" "flakes" ];
@@ -71,5 +70,5 @@
   nix.gc.automatic = false;
 
   # Дедупликация store
-  nix.optimise.automatic = false;
+  nix.optimise.automatic = true;
 }
