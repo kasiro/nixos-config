@@ -1,21 +1,26 @@
-{ lib, rustPlatform, fetchFromGitHub, pkg-config, openssl, ... }:
+# ~/nixos-config/pkgs/niri-pip.nix
+{ pkgs ? import <nixpkgs> {} }:
+let
+  pniri-pip = pkgs.rustPlatform.buildRustPackage rec {
+    pname = "niri-pip";
+    version = "0.3.2";
 
-rustPlatform.buildRustPackage rec {
-  pname = "niri-pip";
-  version = "0.3.2"; # Проверьте актуальную версию на GitHub
+    src = pkgs.fetchFromGitHub {
+      owner = "t1ktakdev";
+      repo = "niri-pip";
+      rev = "v${version}";
+      hash = "sha256-..."; # подставьте реальный хэш
+    };
 
-  src = fetchFromGitHub {
-    owner = "t1ktakdev";
-    repo = "niri-pip";
-    rev = "v${version}"; # или конкретный коммит
-    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="; # Замените на реальный хэш
+    cargoHash = "sha256-..."; # подставьте реальный хэш
+
+    nativeBuildInputs = with pkgs; [ pkg-config ];
+    buildInputs = with pkgs; [ openssl ];
+
+    # при необходимости добавьте postInstall или meta
   };
-
-  cargoHash = "sha256-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB="; # Замените на реальный хэш
-
-  nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl ];
-
-  # niri-pip может ожидать, что некоторые файлы будут доступны в определённых местах
-  # Возможно, потребуется добавить postInstall или postPatch для корректировки путей
+in {
+  home.packages = with pkgs; [
+    niri-pip
+  ];
 }
