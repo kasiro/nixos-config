@@ -14,9 +14,7 @@ input {
         accel-profile "flat"
         accel-speed -0.1
     }
-    // touchpad {
-    //     natural-scroll false
-    // }
+    focus-follows-mouse max-scroll-amount="0%"
 }
 
 // --- Outputs ---
@@ -73,7 +71,6 @@ layout {
 // Прозрачность kitty работает только при выключенном CSD.
 // После включения/выключения приложения нужно перезапустить.
 prefer-no-csd
-focus-follows-mouse max-scroll-amount="0%"
 
 
 workspace "magic"
