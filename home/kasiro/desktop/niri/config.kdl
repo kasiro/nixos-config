@@ -93,7 +93,7 @@ binds {
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
 
     // System
-    // Mod+L { spawn "hyprlock"; }
+    Mod+L { spawn "hyprlock"; }
 
     // Brightness
     XF86MonBrightnessUp { spawn "brightnessctl" "set" "+2%"; }
@@ -109,8 +109,11 @@ binds {
     XF86AudioPrev { spawn "playerctl" "previous"; }
 
     // Screenshots
-    Print { spawn "sh" "-c" "grim - | wl-copy"; } // полный скриншот
-    Mod+Print { spawn "sh" "-c" "grim -g \"$(slurp -d)\" - | wl-copy"; } // область
+    // Print { spawn "sh" "-c" "grim - | wl-copy"; } // полный скриншот
+    // Mod+Print { spawn "sh" "-c" "grim -g \"$(slurp -d)\" - | wl-copy"; } // область
+    Print { screenshot; }
+    Mod+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
 
     // Focus / move / resize with arrows
     Mod+Left { focus-column-left; }
