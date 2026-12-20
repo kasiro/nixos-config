@@ -38,9 +38,6 @@ widget_spacing = 12
 [brightness]
 sync_all_monitors = true
 
-[brightness.monitor.HDMI-A-1]
-backend = "none"
-
 [calendar]
 
 [control_center]
