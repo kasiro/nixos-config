@@ -199,6 +199,7 @@ window-rule {
 window-rule {
     match title="Picture in picture"
     open-floating true
+    opacity 1.0
     default-column-width { fixed 480; }
     default-window-height { fixed 270; }
 }
