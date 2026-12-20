@@ -361,8 +361,10 @@ for key, dir in pairs(arrowDirections) do
         bind("SHIFT + " .. key, hl.dsp.window.swap({ direction = dir }))
         if dir == "up" then
             bind(key, hl.dsp.focus({ workspace = "e-1" }))
+            bind("SHIFT + " .. key, hl.dsp.window.move({ workspace = "e-1" }))
         else
             bind(key, hl.dsp.focus({ workspace = "e+1" }))
+            bind("SHIFT + " .. key, hl.dsp.window.move({ workspace = "e+1" }))
         end
     end
     bind("ALT + " .. key, hl.dsp.window.move({ direction = dir }))
