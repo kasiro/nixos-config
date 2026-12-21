@@ -87,10 +87,8 @@ binds {
     Alt+F { fullscreen-window; }
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
-    // Mod+P { spawn "sh" "-c" "niripip unpin 2>/dev/null || (niripip pin && niripip follow on && niripip follow-mode follow-workspace)"; }
-    Mod+P { spawn "niripip" "toggle"; }
-    Mod+S { spawn "niri-magic-toggle"; }
-    Mod+Shift+S { focus-workspace 10; }  // показать/скрыть magic
+    Mod+P { spawn "sh" "-c" "niripip unpin 2>/dev/null || (niripip pin && niripip follow on && niripip follow-mode follow-workspace)"; }
+    // Mod+P { spawn "niripip" "toggle"; }
     
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
