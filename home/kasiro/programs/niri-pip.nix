@@ -30,5 +30,10 @@ in {
 
   home.packages = with pkgs; [
     niri-pip
+    (pkgs.runCommand "niri-magic-toggle" {} ''
+        mkdir -p $out/bin
+        cp ${./niri-magic-toggle} $out/bin/niri-magic-toggle
+        chmod +x $out/bin/niri-magic-toggle
+    '')
   ];
 }
