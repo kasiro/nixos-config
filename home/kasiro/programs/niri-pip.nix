@@ -16,8 +16,6 @@ let
 
     nativeBuildInputs = with pkgs; [ pkg-config ];
     buildInputs = with pkgs; [ openssl ];
-
-    # при необходимости добавьте postInstall или meta
   };
 in {
 
@@ -32,10 +30,5 @@ in {
 
   home.packages = with pkgs; [
     niri-pip
-    (pkgs.runCommand "niripip-toggle-follow" {} ''
-        mkdir -p $out/bin
-        cp ${./niripip-toggle-follow} $out/bin/niripip-toggle-follow
-        chmod +x $out/bin/niripip-toggle-follow
-    '')
   ];
 }
