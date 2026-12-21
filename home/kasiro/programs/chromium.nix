@@ -17,9 +17,7 @@ in
     };
     commandLineArgs = [
       "--ozone-platform=wayland" # Нативный Wayland (не XWayland)
-      "--password-store=basic" # Хранилище паролей v10, независимо от keyring
       "--gtk-version=4" # Принудительно GTK4
-      "--disable-features=EncryptionService"
     ];
     extensions = [
       { id = "omghfjlpggmjjaagoclmmobgdodcjboh"; } # vpn
