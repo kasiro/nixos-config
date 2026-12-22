@@ -30,7 +30,6 @@
     http2 = false;
     
     # Кэширование — все публичные кэши
-    auto-optimise-store = true;
     builders-use-substitutes = true;
     substituters = [
       # "https://nyx-cache.chaotic.cx/?priority=5"
@@ -59,4 +58,11 @@
 
   # Дедупликация store
   nix.optimise.automatic = true;
+
+  # Не запускать пропущенный nix-optimise сразу после resume
+  nix.optimise.persistent = false;
+
+  # Пониженные приоритеты демона nix (не мешать десктопу на HDD)
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
 }

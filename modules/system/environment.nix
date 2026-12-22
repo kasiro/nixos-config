@@ -16,7 +16,7 @@
 
   # /tmp в tmpfs для уменьшения записей на HDD
   boot.tmp.useTmpfs = true;
-  # boot.tmp.tmpfsSize = "2G";
+  boot.tmp.tmpfsSize = "2G";
 
   systemd.tmpfiles.rules = [
     "d /tmp/.X11-unix 1777 root root -"

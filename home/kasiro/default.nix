@@ -21,8 +21,8 @@
 
   home.username = "kasiro";
 
-  # Кеши приложений — в tmpfs рантайма пользователя, чтобы не писать на HDD
-  # (XDG_RUNTIME_DIR управляется pam_systemd и здесь не трогается)
+  # Кеши приложений остаются на HDD (~/.cache); перенос в tmpfs не делаем
+  # (XDG_RUNTIME_DIR мал по размеру)
   xdg.cacheHome = "/home/kasiro/.cache";
   
   # Пакеты только для kasiro (DE-specific в desktop/*/packages.nix)

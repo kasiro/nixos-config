@@ -68,6 +68,8 @@
             home-manager.users.kasiro = import ./home/kasiro;
             home-manager.users.whitepeach = import ./home/whitepeach;
             home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.startAsUserService = true;
           }
         ];
       };

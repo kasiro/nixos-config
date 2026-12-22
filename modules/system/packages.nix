@@ -32,6 +32,8 @@
 
     btop
     pciutils
+    smartmontools
+    hdparm
 
     fastfetch
     microfetch

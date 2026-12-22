@@ -16,9 +16,10 @@
     "vm.page-cluster" = 0;
     "vm.vfs_cache_pressure" = 50;
 
-    # Абсолютные лимиты грязного кэша
-    "vm.dirty_background_ratio" = 5;
-    "vm.dirty_ratio" = 15;
+    # Абсолютные лимиты грязного кэша (байты приоритетнее *_ratio)
+    "vm.dirty_background_bytes" = 128 * 1024 * 1024;
+    "vm.dirty_bytes" = 384 * 1024 * 1024;
+    "vm.dirty_writeback_centisecs" = 1000;
     "vm.dirty_expire_centisecs" = 3000;
   };
 }
