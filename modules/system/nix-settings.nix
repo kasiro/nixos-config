@@ -33,15 +33,13 @@
     auto-optimise-store = true;
     builders-use-substitutes = true;
     substituters = [
-      "https://nyx-cache.chaotic.cx/?priority=5"
+      # "https://nyx-cache.chaotic.cx/?priority=5"
       "https://cache.nixos.org?priority=40"
-      "https://nix-gaming.cachix.org"
       "https://nixpkgs-python.cachix.org"
     ];
     trusted-public-keys = [
-      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+      # "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4="
       "nixpkgs-python.cachix.org-1:hxjI7pFxTyuTHn2NkvWCrAUcNZLNS3ZAvfYNuYifcEU="
     ];
     
