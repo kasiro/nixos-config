@@ -62,7 +62,7 @@
     # Прочее
     keep-outputs = true;
     keep-derivations = true;
-    allowed-users = [ "kasiro" "whitepeach" "hyprstack" ];
+    allowed-users = [ "kasiro" "whitepeach" ];
     experimental-features = [ "nix-command" "flakes" ];
   };
 
