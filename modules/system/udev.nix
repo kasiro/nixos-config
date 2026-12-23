@@ -5,7 +5,7 @@
 
   services.udev.extraRules = ''
     # BFQ для HDD (отзывчивость десктопа под смешанной нагрузкой)
-    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="bfq"
+    ACTION=="add|change", KERNEL=="sd[a-z]", ATTR{queue/rotational}=="1", ATTR{queue/scheduler}="mq-deadline"
 
     # AHCI LPM max_performance для настольного HDD
     ACTION=="add|change", SUBSYSTEM=="scsi_host", ATTR{link_power_management_policy}="max_performance"
