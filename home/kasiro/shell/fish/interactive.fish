@@ -14,7 +14,7 @@ alias bat="bat --theme 'Catppuccin Mocha'"
 alias ls="lsd"
 alias rmt='rmtrash'
 alias rmdirt='rmdirtrash'
-alias fastfetch='fastfetch --logo NixOS_small'\
+alias fastfetch='fastfetch --logo NixOS_small'
 alias time2='command time -v'
 
 function devshell-init --description "Создать flake.nix + .envrc в текущей директории"
