@@ -8,6 +8,13 @@
 {
   fileSystems."/".options = [ "rw" "noatime" "commit=60" ];
 
+  # Кэш Chromium в tmpfs (512M): меньше чтений/записей на HDD
+  fileSystems."/home/kasiro/.cache/chromium" = {
+    device = "tmpfs";
+    fsType = "tmpfs";
+    options = [ "size=512M" "mode=0700" "uid=1000" "gid=100" "noatime" ];
+  };
+
   # fstrim раз в месяц вместо weekly (модуль nixpkgs: services.fstrim.interval,
   # он подставляет OnCalendar = [ "" interval ]). Само по себе включено по умолчанию.
   services.fstrim.interval = "monthly";
