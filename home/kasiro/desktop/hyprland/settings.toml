@@ -270,16 +270,21 @@ settings_window_translucent = true
         "com.mitchellh.ghostty",
         "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default",
         "org.gnome.Nautilus",
-        "kitty",
         "chrome-callopjomjkljkgpgnflciibleibpnbp-Default",
         "Happ",
         "chrome-bknofkbphlmjdamhfgnibeebjmfjklfh-Default",
         "com.ayugram.desktop",
-        "btop",
         "net.lutris.Lutris",
         "md.obsidian.Obsidian",
         "zed",
-        "exdesktop"
+        "exdesktop",
+        "max",
+        "deepseek",
+        "qwen",
+        "senkuro",
+        "wildberries",
+        "youtube",
+        "ru.linux_gaming.PortProton"
     ]
     search_position = "top"
     width = 860
