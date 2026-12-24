@@ -343,12 +343,12 @@ settings_window_translucent = true
         variant = "destructive"
 
 [theme]
-builtin = "Noctalia"
-community_palette = "Ayu Red"
+builtin = "Ayu"
+community_palette = "ADW"
 custom_palette = "ab5idxtz-ts"
 mode = "dark"
 source = "custom"
-wallpaper_scheme = "m3-rainbow"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "alacritty", "btop", "cava", "gtk3", "gtk4", "ghostty", "hyprland", "kcolorscheme", "qt" ]
@@ -357,13 +357,13 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/kasiro/Downloads/wallpapers"
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
@@ -387,7 +387,10 @@ directory = "/home/kasiro/Downloads/wallpapers"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-mlr189.png"
 
     [[wallpaper.favorite]]
+    palette_source = "wallpaper"
     path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/2Hq5Syq6.webp"
@@ -411,7 +414,10 @@ directory = "/home/kasiro/Downloads/wallpapers"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-8gp3lj.png"
 
     [[wallpaper.favorite]]
+    palette_source = "wallpaper"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-9532gw.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-j82p1y.jpg"
@@ -441,7 +447,10 @@ directory = "/home/kasiro/Downloads/wallpapers"
     path = "/home/kasiro/Downloads/wallpapers/d41773144d_snimok-jekrana-273.webp"
 
     [[wallpaper.favorite]]
+    palette_source = "wallpaper"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-7jm29o.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     custom_palette = "ab5idxtz-ts"
@@ -453,10 +462,10 @@ directory = "/home/kasiro/Downloads/wallpapers"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-3kmvw3.jpg"
 
     [[wallpaper.favorite]]
-    custom_palette = "ab5idxtz-ts"
-    palette_source = "custom"
+    palette_source = "wallpaper"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-4y9mo7.jpg"
     theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     custom_palette = "ab5idxtz-ts"
@@ -474,7 +483,10 @@ directory = "/home/kasiro/Downloads/wallpapers"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-e8rxdw.png"
 
     [[wallpaper.favorite]]
+    palette_source = "wallpaper"
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-e8r73l.jpg"
+    theme_mode = "dark"
+    wallpaper_scheme = "m3-content"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-yqwe6l.png"
