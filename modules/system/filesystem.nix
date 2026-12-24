@@ -8,6 +8,16 @@
 {
   fileSystems."/".options = [ "rw" "noatime" "commit=60" ];
 
+  # swap-файл 10 GiB для гибернации; priority ниже zram (100), чтобы
+  # обычный своп шёл в zram, а swapfile был запасом/для гибернации
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 10240;
+      priority = 10;
+    }
+  ];
+
   # Кэш Chromium в tmpfs (512M): меньше чтений/записей на HDD
   fileSystems."/home/kasiro/.cache/chromium" = {
     device = "tmpfs";
