@@ -346,7 +346,7 @@ settings_window_translucent = true
 builtin = "Ayu"
 community_palette = "ADW"
 custom_palette = "ab5idxtz-ts"
-mode = "dark"
+mode = "auto"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -362,13 +362,13 @@ transition_on_startup = true
     interval_seconds = 60
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
     path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
