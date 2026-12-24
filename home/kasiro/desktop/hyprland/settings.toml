@@ -61,7 +61,7 @@ width = 800
 
 [desktop_widgets]
 schema_version = 2
-widget_order = [ "desktop-widget-0000000000000001" ]
+widget_order = []
 
     [desktop_widgets.grid]
     cell_size = 16
@@ -327,11 +327,11 @@ settings_window_translucent = true
 
         [[shell.session.actions]]
         action = "custom"
-        label = "Гибернация"
         command = "systemctl hibernate"
         glyph = "hibernate"
-        variant = "default"
+        label = "Гибернация"
         shortcut = "4"
+        variant = "default"
 
         [[shell.session.actions]]
         action = "reboot"
@@ -339,8 +339,8 @@ settings_window_translucent = true
 
         [[shell.session.actions]]
         action = "shutdown"
-        variant = "destructive"
         shortcut = "6"
+        variant = "destructive"
 
 [theme]
 builtin = "Noctalia"
@@ -357,13 +357,13 @@ wallpaper_scheme = "m3-rainbow"
 directory = "/home/kasiro/Downloads/wallpapers"
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-lqmx5y.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-lqmx5y.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-lqmx5y.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-l8yge2.png"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
