@@ -3,6 +3,6 @@
 
   programs.taskman = {
     enable = true;
-    autostart = true; # declarative ~/.config/autostart/io.github.cet_t.Taskman.desktop
+    autostart = false; # declarative ~/.config/autostart/io.github.cet_t.Taskman.desktop
   };
 }
