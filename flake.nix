@@ -24,6 +24,10 @@
     };
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
     hyprland.url = "github:hyprwm/Hyprland/main";
+    taskman = {
+      url = "github:cet-t/taskman";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
     noctalia.url = "github:noctalia-dev/noctalia?rev=30daf36c1e7729ac29fa787b48bc2af136689635";
   };
@@ -35,6 +39,7 @@
       nixpkgs-unstable,
       home-manager,
       chaotic,
+      taskman,
       # hermes-agent,
       hyprland,
       nixpkgs-steam,
@@ -70,6 +75,12 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.startAsUserService = true;
+          }
+          taskman.nixosModules.default {
+            programs.taskman = {
+              enable = true;
+              enablePrivilegedHelper = true;
+            };
           }
         ];
       };
