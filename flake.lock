@@ -795,6 +795,7 @@
         "nixpkgs-steam": "nixpkgs-steam",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
+        "taskman": "taskman",
         "zapret2-nix": "zapret2-nix"
       }
     },
@@ -840,6 +841,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "taskman": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795619777,
+        "narHash": "sha256-lj5nHbvhKzH215w0184s/M+0DwTB9iRnxpeRxFbx4Oo=",
+        "owner": "cet-t",
+        "repo": "taskman",
+        "rev": "4347653fc47999f1586c1807cbccb2c3aa95f8e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cet-t",
+        "repo": "taskman",
         "type": "github"
       }
     },

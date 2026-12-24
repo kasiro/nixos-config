@@ -76,12 +76,6 @@
             home-manager.useUserPackages = true;
             home-manager.startAsUserService = true;
           }
-          taskman.nixosModules.default {
-            programs.taskman = {
-              enable = true;
-              enablePrivilegedHelper = true;
-            };
-          }
         ];
       };
     };
