@@ -35,22 +35,23 @@ fi
 cd "$TARGET_DIR"
 
 # --- 2. hardware-configuration -------------------------------------------
-# Генерим во временный файл: прямой `> "$HWD_PATH"` обрезал бы старый конфиг
-# ещё до запуска генератора, и при ошибке остался бы пустышка без fileSystems.
-tmp="$(mktemp)"
-trap 'rm -f "$tmp"' EXIT
-
-"${ROOT[@]}" NIX_CONFIG="$FLAKES" \
-  nix --extra-experimental-features 'nix-command flakes' \
-  shell nixpkgs#nixos-install-tools \
-  -c nixos-generate-config --show-hardware-config > "$tmp"
-
-[ -s "$tmp" ] || { echo "❌ генератор вернул пустой hardware-config"; exit 1; }
-grep -q 'fileSystems' "$tmp" || { echo "❌ в hardware-config нет fileSystems"; exit 1; }
-
-mv "$tmp" "$HWD_PATH"
-trap - EXIT
-echo "==> $HWD_PATH обновлён"
+# Отключено: сохраняем версионированный modules/hardware/hardware-configuration.nix,
+# не перезаписываем его свежей генерацией.
+# tmp="$(mktemp)"
+# trap 'rm -f "$tmp"' EXIT
+#
+# "${ROOT[@]}" NIX_CONFIG="$FLAKES" \
+#   nix --extra-experimental-features 'nix-command flakes' \
+#   shell nixpkgs#nixos-install-tools \
+#   -c nixos-generate-config --show-hardware-config > "$tmp"
+#
+# [ -s "$tmp" ] || { echo "❌ генератор вернул пустой hardware-config"; exit 1; }
+# grep -q 'fileSystems' "$tmp" || { echo "❌ в hardware-config нет fileSystems"; exit 1; }
+#
+# mv "$tmp" "$HWD_PATH"
+# trap - EXIT
+# echo "==> $HWD_PATH обновлён"
+echo "==> hardware-configuration.nix оставлен как в репозитории (перезапись отключена)"
 
 # --- 2. Применение настроек Noctalia -----------------------------------
 # Экспортированный settings.toml лежит в репозитории (его обновляет prehook
