@@ -7,7 +7,6 @@
   imports =
     [
       ./desktop/common
-      ./desktop/gnome
       ./desktop/hyprland.nix
       ./desktop/niri
       ./programs

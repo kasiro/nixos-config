@@ -1,5 +1,5 @@
-# GNOME-specific systemd сервисы
-{ config, pkgs, ... }:
+# polkit-агент для сессий без GNOME (Sway/Hyprland/niri)
+{ pkgs, ... }:
 let
   # Агент нужен в Sway/Hyprland (там своего нет), но в GNOME уже работает
   # агент gnome-shell → «An authentication agent already exists». Условие по
