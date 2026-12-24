@@ -10,7 +10,7 @@ let
       owner = "EternalCoder454";
       repo = "atlas-monitor";
       rev = "v${version}";
-      hash = lib.fakeHash; # Nix подставит реальный хеш при первой сборке
+      hash = "sha256-fhvnUZC7Xo7Ry01GvTaoWG2Qu3Whvh6qgc77Fetjf5I="; # Nix подставит реальный хеш при первой сборке
     };
 
     vendorHash = lib.fakeHash; # Аналогично
