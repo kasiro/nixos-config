@@ -326,7 +326,7 @@ settings_window_translucent = true
         shortcut = "3"
 
         [[shell.session.actions]]
-        action = "custom"
+        action = "command"
         command = "systemctl hibernate"
         glyph = "hibernate"
         label = "Гибернация"
