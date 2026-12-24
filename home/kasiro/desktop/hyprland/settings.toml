@@ -357,13 +357,13 @@ wallpaper_scheme = "m3-content"
 directory = "/home/kasiro/Downloads/wallpapers"
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-2182gy.png"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-2182gy.png"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/wallhaven-gpeyoe.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/wallhaven-2182gy.png"
 
     [[wallpaper.favorite]]
     path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
