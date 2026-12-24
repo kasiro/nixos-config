@@ -205,12 +205,13 @@ window-rule {
     default-column-width { fixed 480; }
     default-window-height { fixed 270; }
 }
+// телеграм просмотр фоток
 window-rule {
     match title="Просмотр медиа"
-    open-floating true
+    open-fullscreen true
     opacity 1.0
-    default-column-width { fixed 1920; }
-    default-window-height { fixed 1080; }
+    // default-column-width { fixed 1920; }
+    // default-window-height { fixed 1080; }
 }
 
 // --- Autostart ---
