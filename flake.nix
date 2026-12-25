@@ -24,10 +24,6 @@
     };
     # hermes-agent.url = "github:NousResearch/hermes-agent?rev=31a161a6d2b9169dddf6633c096fe038e6925d0f";
     hyprland.url = "github:hyprwm/Hyprland/main";
-    taskman = {
-      url = "github:cet-t/taskman";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
     noctalia.url = "github:noctalia-dev/noctalia";
   };
@@ -39,7 +35,6 @@
       nixpkgs-unstable,
       home-manager,
       chaotic,
-      taskman,
       # hermes-agent,
       hyprland,
       nixpkgs-steam,
