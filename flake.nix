@@ -29,7 +29,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
-    noctalia.url = "github:noctalia-dev/noctalia?rev=30daf36c1e7729ac29fa787b48bc2af136689635";
+    noctalia.url = "github:noctalia-dev/noctalia";
   };
 
   outputs =
