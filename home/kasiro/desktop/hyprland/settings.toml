@@ -346,7 +346,7 @@ settings_window_translucent = true
 builtin = "Ayu"
 community_palette = "ADW"
 custom_palette = "ab5idxtz-ts"
-mode = "auto"
+mode = "dark"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
