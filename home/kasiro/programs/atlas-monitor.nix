@@ -13,7 +13,7 @@ let
       hash = "sha256-fhvnUZC7Xo7Ry01GvTaoWG2Qu3Whvh6qgc77Fetjf5I="; # Nix подставит реальный хеш при первой сборке
     };
 
-    vendorHash = lib.fakeHash; # Аналогично
+    vendorHash = "sha256-RvfI7JDUxQmI7k2nLCsmpHgV1Ed+M2cgwj/aoKM3w+E="; # Аналогично
 
     # Используем последнюю версию Go из nixpkgs
     go = pkgs.go_latest;
