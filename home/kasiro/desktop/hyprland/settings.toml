@@ -263,6 +263,7 @@ settings_window_translucent = true
 
     [shell.launcher]
     app_grid = true
+    default_view = "pinned"
     fetch_exchange_rates = false
     pinned = [
         "obsidian",
@@ -284,7 +285,9 @@ settings_window_translucent = true
         "senkuro",
         "wildberries",
         "youtube",
-        "ru.linux_gaming.PortProton"
+        "ru.linux_gaming.PortProton",
+        "org.gnome.Resources",
+        "dev.zed.Zed"
     ]
     search_position = "top"
     width = 860
