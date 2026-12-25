@@ -24,7 +24,7 @@
     
     download-buffer-size = 268435456;
     http-connections = 4;
-    max-substitution-jobs = 2;
+    max-substitution-jobs = 4;
     stalled-download-timeout = 120;
     download-attempts = 1;
     http2 = false;
