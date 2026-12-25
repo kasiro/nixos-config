@@ -34,6 +34,7 @@
     fd
     jq
     lsd
+    mission-center
     resources
     rmtrash
     killport
