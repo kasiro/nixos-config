@@ -74,7 +74,7 @@ in
         [ "nixd" "rust-analyzer" "pyright" "lua-language-server" "fish-lsp" "path-server-lsp" ]
         (_: { binary.path_lookup = true; });
 
-      extension_development_paths = [ "/home/kasiro/Документы/dl/zed-dl" ];
+      extension_development_paths = [ "/home/kasiro/Documents/dl/zed-dl" ];
     };
 
     # "pylsp" убран: в пакетах pyright, а расширение тянет другой сервер
