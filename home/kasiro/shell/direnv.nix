@@ -18,4 +18,7 @@
       };
     };
   };
+  
+  # 🎯 вот это глушит красноту, НЕ трогая loading/using flake
+  home.sessionVariables.DIRENV_WARN_TIMEOUT = "10m";
 }

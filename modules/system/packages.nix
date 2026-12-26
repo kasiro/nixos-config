@@ -26,7 +26,6 @@
 
     cargo
     rustc
-    rustup
     pkg-config
     openssl
 

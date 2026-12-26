@@ -161,7 +161,7 @@ show_unlock_hint = true
 show_weather = true
 
 [nightlight]
-enabled = true
+enabled = false
 temperature_day = 4400
 
 [notification]
