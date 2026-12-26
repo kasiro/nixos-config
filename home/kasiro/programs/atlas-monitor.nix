@@ -1,5 +1,5 @@
 # home/kasiro/programs/atlas-monitor.nix
-{ config, lib, pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   am-unwrapped = pkgs.buildGoModule rec {
     pname = "atlas-monitor";
@@ -32,9 +32,10 @@ let
 in
 {
   home.packages = [
-    # Оборачиваем бинарник, чтобы он увидел libnvidia-ml.so в рантайме
+    # Оборачиваем бинарник, чтобы он увидел libnvidia-ml.so в рантайме.
+    # Берём пакет напрямую из pkgs, а не из config.hardware.
     (pkgs.writeShellScriptBin "atlas-monitor" ''
-      export LD_LIBRARY_PATH="${config.hardware.nvidia.package}/lib:${pkgs.linuxPackages.nvidia_x11}/lib:$LD_LIBRARY_PATH"
+      export LD_LIBRARY_PATH="${pkgs.linuxPackages.nvidia_x11}/lib:$LD_LIBRARY_PATH"
       exec ${am-unwrapped}/bin/atlas-monitor "$@"
     '')
   ];
