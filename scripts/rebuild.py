@@ -333,41 +333,56 @@ def export_noctalia_config():
 
 def export_noctalia_config_whitepeach():
     """
-    Prehook: экспорт текущих настроек Noctalia Shell профиля whitepeach
+    Prehook: копирование live-настроек Noctalia Shell профиля whitepeach
     в репозиторий.
 
-    Домашний каталог /home/whitepeach закрыт 0700, поэтому читаем конфиг
-    от имени владельца через `doas -u whitepeach` (doas задаёт
-    HOME=/home/whitepeach и кладёт /run/current-system/sw/bin в PATH —
-    проверено неинтерактивно). Ошибка экспорта НЕ блокирует rebuild:
-    на свежей системе CLI может отсутствовать, а rebuild всё равно должен
-    пройти. Файл пишется атомарно (tmp + rename), чтобы при падении
-    команды не оставить пустой/битый settings.toml.
+    Копируем state-файл (`cp`-подобно), а не `noctalia config export`:
+    doas пробрасывает XDG_STATE_HOME от kasiro, и noctalia падает (134),
+    пытаясь читать /home/kasiro/.local/state/noctalia/settings.toml.
+    Домашний каталог /home/whitepeach закрыт 0700, поэтому существование и
+    чтение проверяем от имени владельца через `doas -n -u whitepeach`.
+    Если файла ещё нет — пропуск (это нормально). Ошибка НЕ блокирует
+    rebuild. Файл пишется атомарно (tmp + rename) от kasiro, владелец
+    target остаётся kasiro.
     """
     print("\n🎨 Prehook: export_noctalia_config_whitepeach")
     print("─" * 32)
 
+    source = Path("/home/whitepeach/.local/state/noctalia/settings.toml")
     target = Path(
         "/home/kasiro/nixos-config/home/whitepeach/desktop/noctalia/settings.toml"
     )
 
     try:
+        # /home/whitepeach закрыт 0700 — проверяем читаемость от имени whitepeach.
+        probe = subprocess.run(
+            ["doas", "-n", "-u", "whitepeach", "test", "-r", str(source)],
+            capture_output=True,
+            text=True,
+        )
+        if probe.returncode != 0:
+            err = (probe.stderr or "").strip()
+            detail = f": {err}" if err else ""
+            print(f"⚠ {source} не найден — пропуск{detail}")
+            return None
+
+        # Байтовое чтение — копия должна быть точной, без перекодировок.
+        content = subprocess.run(
+            ["doas", "-n", "-u", "whitepeach", "cat", str(source)],
+            check=True,
+            capture_output=True,
+        ).stdout
+
         target.parent.mkdir(parents=True, exist_ok=True)
 
         # Пишем во временный файл в том же каталоге — os.replace на том же fs
-        # атомарен и не оставляет недописанный target при падении noctalia.
+        # атомарен и не оставляет недописанный target при падении.
         tmp_fd, tmp_name = tempfile.mkstemp(
             dir=target.parent, prefix=".settings.", suffix=".toml.tmp"
         )
         try:
-            with os.fdopen(tmp_fd, "w") as f:
-                subprocess.run(
-                    ["doas", "-u", "whitepeach", "noctalia", "config", "export"],
-                    check=True,
-                    stdout=f,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                )
+            with os.fdopen(tmp_fd, "wb") as f:
+                f.write(content)
             os.replace(tmp_name, target)
         except BaseException:
             try:
@@ -376,13 +391,16 @@ def export_noctalia_config_whitepeach():
                 pass
             raise
 
-        print(f"✓ Экспортировано в {target}")
+        print(f"✓ Скопировано в {target}")
 
     except FileNotFoundError:
-        print("⚠ noctalia или doas не найдены — пропуск")
+        print("⚠ doas не найден — пропуск")
     except subprocess.CalledProcessError as e:
-        err = (e.stderr or "").strip()
-        print(f"⚠ noctalia config export (whitepeach) упал ({e.returncode}): {err}")
+        err = e.stderr
+        if isinstance(err, bytes):
+            err = err.decode(errors="replace")
+        err = (err or "").strip()
+        print(f"⚠ Копирование настроек whitepeach упало ({e.returncode}): {err}")
     except OSError as e:
         print(f"⚠ Не удалось записать {target}: {e}")
     finally:
