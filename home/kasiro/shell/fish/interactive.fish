@@ -9,7 +9,7 @@ set -g fish_color_autosuggestion 565f89
 set -gx EDITOR nvim
 
 # Алиас на Python-скрипт rebuild
-alias rebuild="python3 /home/kasiro/nixos-config/scripts/rebuild.py"
+alias rebuild="uv run scripts/rebuild.py"
 alias bat="bat --theme 'Catppuccin Mocha'"
 alias ls="lsd"
 alias rmt='rmtrash'
