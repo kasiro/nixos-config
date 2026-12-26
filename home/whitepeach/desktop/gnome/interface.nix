@@ -1,7 +1,7 @@
 # Внешний вид интерфейса: курсор, hot corners
 { lib, ... }:
 let
-  theme = import ../../../themes/whitepeach/theme.nix;
+  theme = import ../../../../themes/whitepeach/theme.nix;
 in
 {
   dconf.settings."org/gnome/desktop/interface" = {

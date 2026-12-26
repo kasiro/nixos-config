@@ -1,7 +1,7 @@
 # Переменные окружения курсора — специфичные для пользователя kasiro
 { ... }:
 let
-  theme = import ../../../themes/whitepeach/theme.nix;
+  theme = import ../../../../themes/whitepeach/theme.nix;
 in
 {
   home.sessionVariables = {
