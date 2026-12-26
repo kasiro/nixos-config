@@ -39,13 +39,25 @@ in
     deepseek = mkWebapp {
       name = "deepseek";
       url = "https://chat.deepseek.com/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
 
     qwen = mkWebapp {
       name = "qwen";
       url = "https://chat.qwen.ai/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
+    };
+
+    kimi = mkWebapp {
+      name = "kimi";
+      url = "https://www.kimi.ai/";
+      categories = [ "Network" ];
+    };
+
+    nixsearch = mkWebapp {
+      name = "nixsearch";
+      url = "https://search.nixos.org/packages";
+      categories = [ "Network" ];
     };
 
     youtube = mkWebapp {
@@ -57,31 +69,31 @@ in
     max = mkWebapp {
       name = "max";
       url = "https://web.max.ru/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
 
     vk = mkWebapp {
       name = "vk";
       url = "https://vk.ru/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
 
     vkmusic = mkWebapp {
       name = "vkmusic";
       url = "chrome-extension://hjilpkmlcpnlaimhaedgnljddlnneipg/popup.html";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
 
     onecompiler = mkWebapp {
       name = "onecompiler";
       url = "https://onecompiler.com/chat/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
     
     minimax = mkWebapp {
       name = "minimax";
       url = "https://agent.minimax.io/";
-      categories = [ "Network" "InstantMessaging" ];
+      categories = [ "Network" ];
     };
 
     senkuro = mkWebapp {
