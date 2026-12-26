@@ -331,6 +331,67 @@ def export_noctalia_config():
     # rebuild продолжается.
     return None
 
+def export_noctalia_config_whitepeach():
+    """
+    Prehook: экспорт текущих настроек Noctalia Shell профиля whitepeach
+    в репозиторий.
+
+    Домашний каталог /home/whitepeach закрыт 0700, поэтому читаем конфиг
+    от имени владельца через `doas -u whitepeach` (doas задаёт
+    HOME=/home/whitepeach и кладёт /run/current-system/sw/bin в PATH —
+    проверено неинтерактивно). Ошибка экспорта НЕ блокирует rebuild:
+    на свежей системе CLI может отсутствовать, а rebuild всё равно должен
+    пройти. Файл пишется атомарно (tmp + rename), чтобы при падении
+    команды не оставить пустой/битый settings.toml.
+    """
+    print("\n🎨 Prehook: export_noctalia_config_whitepeach")
+    print("─" * 32)
+
+    target = Path(
+        "/home/kasiro/nixos-config/home/whitepeach/desktop/noctalia/settings.toml"
+    )
+
+    try:
+        target.parent.mkdir(parents=True, exist_ok=True)
+
+        # Пишем во временный файл в том же каталоге — os.replace на том же fs
+        # атомарен и не оставляет недописанный target при падении noctalia.
+        tmp_fd, tmp_name = tempfile.mkstemp(
+            dir=target.parent, prefix=".settings.", suffix=".toml.tmp"
+        )
+        try:
+            with os.fdopen(tmp_fd, "w") as f:
+                subprocess.run(
+                    ["doas", "-u", "whitepeach", "noctalia", "config", "export"],
+                    check=True,
+                    stdout=f,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
+            os.replace(tmp_name, target)
+        except BaseException:
+            try:
+                os.unlink(tmp_name)
+            except OSError:
+                pass
+            raise
+
+        print(f"✓ Экспортировано в {target}")
+
+    except FileNotFoundError:
+        print("⚠ noctalia или doas не найдены — пропуск")
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or "").strip()
+        print(f"⚠ noctalia config export (whitepeach) упал ({e.returncode}): {err}")
+    except OSError as e:
+        print(f"⚠ Не удалось записать {target}: {e}")
+    finally:
+        print("─" * 32)
+
+    # None (а не False) — даже при ошибке prehook считается успешным,
+    # rebuild продолжается.
+    return None
+
 def clean_noctalia_config():
     """
     удаляет из home/kasiro/desktop/hyprland/settings.toml
@@ -606,7 +667,8 @@ def push_projects():
 # Prehook функции - выполняются ДО rebuild
 PREHOOKS = [
     "project_init",
-    "export_noctalia_config"
+    "export_noctalia_config",
+    "export_noctalia_config_whitepeach"
 ]
 
 # Posthook функции - выполняются ПОСЛЕ rebuild

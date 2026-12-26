@@ -55,13 +55,13 @@ layout {
     // Оформление (аналог decoration в Hyprland)
     focus-ring {
         width 2
-        active-color "#7366bd"
-        inactive-color "#4c4f69"
+        active-color "#d56199"
+        inactive-color "#7b5265"
     }
     border {
         width 2
-        active-color "#7366bd"
-        inactive-color "#4c4f69"
+        active-color "#d56199"
+        inactive-color "#7b5265"
     }
 }
 
@@ -231,7 +231,7 @@ environment {
     GDK_DPI_SCALE "1"
     GTK_USE_PORTAL "1"
     XCURSOR_SIZE "24"
-    XCURSOR_THEME "Bibata-Modern-Classic"
+    XCURSOR_THEME "Bibata-Modern-Ice"
     // NVIDIA
     LIBVA_DRIVER_NAME "nvidia"
     XDG_SESSION_TYPE "wayland"
