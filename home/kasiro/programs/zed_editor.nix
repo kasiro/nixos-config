@@ -33,7 +33,6 @@ in
     # LSP — в PATH обёртки Zed (тогда binary.path_lookup их находит).
     # nil убран: два Nix-сервера одновременно не нужны, оставлен nixd.
     extraPackages = with pkgs; [
-      nixd
       rust-analyzer
       pyright
       lua-language-server
@@ -71,7 +70,7 @@ in
 
       # Ключи lsp — имена СЕРВЕРОВ, не языков ("nix"/"lua" были мимо)
       lsp = lib.genAttrs
-        [ "nixd" "rust-analyzer" "pyright" "lua-language-server" "fish-lsp" "path-server-lsp" ]
+        [ "rust-analyzer" "pyright" "lua-language-server" "fish-lsp" "path-server-lsp" ]
         (_: { binary.path_lookup = true; });
 
       extension_development_paths = [ "/home/kasiro/Documents/dl/zed-dl" ];
