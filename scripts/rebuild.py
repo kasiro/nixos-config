@@ -275,38 +275,39 @@ def project_init():
 
 def export_noctalia_config():
     """
-    Prehook: экспорт текущих настроек Noctalia Shell в репозиторий.
+    Prehook: копирование live-настроек Noctalia Shell профиля kasiro
+    в репозиторий.
 
-    `noctalia config export` читает конфиг с диска (не требует запущенного
-    демона), поэтому работает и до первого старта Noctalia. Ошибка экспорта
-    НЕ блокирует rebuild: на свежей системе CLI может отсутствовать, а
-    rebuild всё равно должен пройти. Файл пишется атомарно (tmp + rename),
-    чтобы при падении команды не оставить пустой/битый settings.toml.
+    Копируем state-файл напрямую (`cp`-подобно), а не `noctalia config export`:
+    export мержит старый config.toml с state overrides, из-за чего в
+    settings.toml репозитория залипают удалённые ключи и плагины.
+    State-файл (/home/kasiro/.local/state/noctalia/settings.toml) принадлежит
+    kasiro (644), поэтому читаем байты напрямую, без doas. Если файла ещё
+    нет — пропуск (это нормально). Ошибка НЕ блокирует rebuild. Файл пишется
+    атомарно (tmp + rename), владелец target остаётся kasiro.
     """
     print("\n🎨 Prehook: export_noctalia_config")
     print("─" * 32)
 
+    source = Path("/home/kasiro/.local/state/noctalia/settings.toml")
     target = Path(
         "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/settings.toml"
     )
 
     try:
+        # Байтовое чтение — копия должна быть точной, без перекодировок.
+        content = source.read_bytes()
+
         target.parent.mkdir(parents=True, exist_ok=True)
 
         # Пишем во временный файл в том же каталоге — os.replace на том же fs
-        # атомарен и не оставляет недописанный target при падении noctalia.
+        # атомарен и не оставляет недописанный target при падении.
         tmp_fd, tmp_name = tempfile.mkstemp(
             dir=target.parent, prefix=".settings.", suffix=".toml.tmp"
         )
         try:
-            with os.fdopen(tmp_fd, "w") as f:
-                subprocess.run(
-                    ["noctalia", "config", "export"],
-                    check=True,
-                    stdout=f,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                )
+            with os.fdopen(tmp_fd, "wb") as f:
+                f.write(content)
             os.replace(tmp_name, target)
         except BaseException:
             try:
@@ -315,15 +316,12 @@ def export_noctalia_config():
                 pass
             raise
 
-        print(f"✓ Экспортировано в {target}")
+        print(f"✓ Скопировано в {target}")
 
     except FileNotFoundError:
-        print("⚠ noctalia не найдена — пропуск")
-    except subprocess.CalledProcessError as e:
-        err = (e.stderr or "").strip()
-        print(f"⚠ noctalia config export упал ({e.returncode}): {err}")
+        print(f"⚠ {source} не найден — пропуск")
     except OSError as e:
-        print(f"⚠ Не удалось записать {target}: {e}")
+        print(f"⚠ Не удалось скопировать {source} → {target}: {e}")
     finally:
         print("─" * 32)
 

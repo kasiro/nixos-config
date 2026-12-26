@@ -1,10 +1,11 @@
+config_version = 20
+
 [audio]
 spectrum_frame_rate = 165
 
 [bar.default]
 capsule_radius = 8
 center = [ "clock", "date", "bar_2", "wallpaper", "screenshot", "gamermode" ]
-concave_edge_corners = false
 end = [
     "keyboard_layout",
     "volume",
@@ -19,24 +20,11 @@ end = [
 ]
 margin_edge = 0
 margin_ends = 0
-padding = 10
 radius = 0
 scale = 1.0500000081956387
 shadow = false
 start = [ "workspaces", "audio_visualizer", "active_window" ]
 widget_spacing = 12
-
-    [[bar.default.capsule_group]]
-    accordion = false
-    accordion_direction = "end"
-    enabled = true
-    fill = "surface"
-    id = "g1"
-    members = [ "clock", "date" ]
-    opacity = 1.0
-    padding = 6.0
-    radius = 16.0
-    widget_spacing = 12
 
 [bluetooth]
 connection_notifications = true
@@ -44,8 +32,6 @@ connection_notifications = true
 [brightness]
 enable_ddcutil = true
 sync_all_monitors = false
-
-[calendar]
 
 [control_center]
 hidden_tabs = []
@@ -68,51 +54,7 @@ widget_order = []
     major_interval = 4
     visible = true
 
-    [desktop_widgets.widget.desktop-widget-0000000000000001]
-    box_height = 160.0
-    box_width = 400.0
-    cx = 1680.0
-    cy = 252.0
-    output = "DVI-I-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "clock"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000002]
-    box_height = 176.0
-    box_width = 384.0
-    cx = 1680.0
-    cy = 468.0
-    output = "DVI-I-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "sysmon"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
-        stat = "cpu_usage"
-        stat2 = "cpu_temp"
-
-    [desktop_widgets.widget.desktop-widget-0000000000000005]
-    box_height = 288.0
-    box_width = 528.0
-    cx = 1640.0
-    cy = 924.0
-    output = "DVI-I-1"
-    placement_height = 1080.0
-    placement_width = 1920.0
-    rotation = 0.0
-    type = "label"
-
-        [desktop_widgets.widget.desktop-widget-0000000000000005.settings]
-        background = true
-        background_color = "surface"
-        background_opacity = 0.3
-        background_radius = 10
-        description = "Боитесь что то сделать?         сделайте по приколу.                 не получится - будет прикол.    получится - будет ебааать прикол. кому похуй - тот неуязвим."
-        opacity = 0.7000000000000001
-        title = "приколы"
+    [desktop_widgets.widget]
 
 [dock]
 auto_hide = false
@@ -208,7 +150,6 @@ widget_order = [ "lockscreen-login-box@DVI-I-1", "lockscreen-login-box@HDMI-A-1"
 [nightlight]
 enabled = true
 temperature_day = 4400
-temperature_night = 9900
 
 [notification]
 border_width = 0.5
@@ -255,14 +196,11 @@ circular_avatar = false
 clipboard_auto_paste = "off"
 corner_radius_scale = 0.0
 font_family = "FiraCode Nerd Font"
-password_style = "random"
 popup_shadows = false
 screen_time_enabled = true
 settings_expand_all_groups = true
-settings_window_translucent = true
 
     [shell.launcher]
-    app_grid = true
     default_view = "pinned"
     fetch_exchange_rates = false
     pinned = [
@@ -301,7 +239,6 @@ settings_window_translucent = true
     control_center_position = "center"
     launcher_placement = "floating"
     open_near_click_session = true
-    shadow = false
 
     [shell.screen_corners]
     enabled = true
@@ -362,20 +299,20 @@ edge_smoothness = 0.24999999441206455
 transition_on_startup = true
 
     [wallpaper.automation]
-    enabled = true
+    enabled = false
     interval_seconds = 60
 
     [wallpaper.default]
-    path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.last]
-    path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.monitors.DVI-I-1]
-    path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [wallpaper.monitors.HDMI-A-1]
-    path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+    path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-9532gw.jpg"
 
     [[wallpaper.favorite]]
     custom_palette = "ab5idxtz-ts"
@@ -491,14 +428,8 @@ bands = 17
 centered = false
 mirrored = false
 
-[widget.bar]
-type = "noctalia/timer:bar"
-
 [widget.bar_2]
 type = "noctalia/timer:bar"
-
-[widget.bar_3]
-type = "felipeartur/ai-usagebar:bar"
 
 [widget.battery]
 enabled = false
@@ -517,16 +448,6 @@ enabled = false
 
 [widget.mpvpaper]
 type = "noctalia/mpvpaper:mpvpaper"
-
-[widget.status]
-enabled = false
-type = "gabedunn/voxtype:status"
-
-[widget.wallhaven]
-type = "noctalia/wallhaven:wallhaven"
-
-[widget.wallhaven_2]
-type = "noctalia/wallhaven:wallhaven"
 
 [widget.workspaces]
 style = "focus_hint"
