@@ -702,7 +702,7 @@ def push_projects():
 PREHOOKS = [
     "project_init",
     "export_noctalia_config",
-    "export_noctalia_config_whitepeach"
+    "export_noctalia_config_whitepeach",
     "clean_noctalia_config"
 ]
 
