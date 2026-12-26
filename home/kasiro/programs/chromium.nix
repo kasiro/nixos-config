@@ -2,7 +2,7 @@
 let
   mkWebapp = { name, url, categories ? ["Network"], icon ? "chromium" }: {
     name = "webapp-${name}";
-    exec = [ "${pkgs.chromium}/bin/chromium" "--app=${url}" "--class=webapp-${name}" ];
+    exec = "${pkgs.chromium}/bin/chromium --app=${url} --class=webapp-${name}";
     icon = icon;
     terminal = false;
     categories = categories;
@@ -27,8 +27,11 @@ in
       { id = "khaeoloooombmngooihcajknfhcadpko"; } # type back
       { id = "dpacanjfikmhoddligfbehkpomnbgblf"; } # AHA music
       { id = "hjilpkmlcpnlaimhaedgnljddlnneipg"; } # vk music (Next)
+      { id = "edibdbjcniadpccecjdfdjjppcpchdlm"; } # i still dont have about cookies
+      { id = "kdlcjggeebgpafggbljkibkjcdfkejnc"; } # easy qr
       # { id = "agddafeppiiohhalnjfhcfjemjjcgmcb"; } # save image as type
       { id = "mcdflhheeodfhpjfdoionknnnplbojoa"; } # bentotabs (мультиаккаунт/группы как в firefox)
+      { id = "mgpdnhlllbpncjpgokgfogidhoegebod"; } # photo show
     ];
   };
 

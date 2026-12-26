@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -8,6 +9,9 @@
     ./programs
     ./services
     ../common
+
+    # Типизированный HM-модуль noctalia (programs.noctalia) из flake проекта
+    inputs.noctalia.homeModules.default
   ];
 
   home.username = "whitepeach";
