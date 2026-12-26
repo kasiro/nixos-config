@@ -88,7 +88,7 @@ binds {
     Mod+G { toggle-window-floating; }
     Ctrl+Space repeat=false { toggle-overview; }
     Mod+P { spawn "niripip" "toggle"; }
-    
+
     // Reload конфига Noctalia (сам niri перечитывает config.kdl автоматически)
     Mod+Shift+R { spawn "noctalia" "msg" "config-reload"; }
 
@@ -187,7 +187,7 @@ window-rule {
     match title="^(Open|Save|Choose|Select|Library|File Upload|Choose wallpaper)(.*)$"
     open-floating true
     default-column-width { proportion 0.5; }
-    default-window-height { proportion 0.4; }
+    default-window-height { proportion 0.3; }
 }
 
 // Прозрачность kitty: рамка рисуется без сплошного фона,
@@ -212,6 +212,13 @@ window-rule {
     opacity 1.0
     // default-column-width { fixed 1920; }
     // default-window-height { fixed 1080; }
+}
+window-rule {
+    match title="^(.*)Настройки(.*)$"
+    open-floating true
+    opacity 1.0
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 600; }
 }
 
 // --- Autostart ---

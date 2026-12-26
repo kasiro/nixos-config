@@ -48,6 +48,9 @@
         inherit system;
         config.allowUnfree = true;
       };
+      noctalia-patched = inputs.noctalia.packages.${system}.default.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [ ./patches/noctalia-clipboard-size.patch ];
+      });
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -61,6 +64,7 @@
             nixpkgs.overlays = [
               (final: prev: {
                 opencode = pkgs-unstable.opencode;
+                noctalia = noctalia-patched;
               })
             ];
             home-manager.extraSpecialArgs = { inherit inputs; };
@@ -73,5 +77,33 @@
           }
         ];
       };
+
+      devShells.x86_64-linux.default = let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        in pkgs.mkShell {
+          packages = with pkgs; [
+            # Python с нужными библиотеками (дубль home-manager — но devshell изолирован)
+            (python3.withPackages (ps: with ps; [
+              tomli
+              tomli-w
+              plyvel
+              rich
+              i3ipc
+            ]))
+            # Линтеры для nix (опционально, но полезно)
+            deadnix    # мёртвый код
+            statix     # антипаттерны
+            nixfmt-rfc-style  # форматтер
+            # Утилиты, которые уже есть системно, но в devshell явно
+            # git
+            # nh
+          ];
+          shellHook = ''
+            echo "🔧 nixos-config devshell"
+            echo "   python3: $(python3 --version)"
+            echo "   nixfmt:  $(nixfmt --version 2>/dev/null || echo 'not found')"
+          '';
+        };
+      
     };
 }
