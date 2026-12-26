@@ -2,7 +2,7 @@
 let
   mkWebapp = { name, url, categories ? ["Network"], icon ? "chromium" }: {
     name = "webapp-${name}";
-    exec = "${pkgs.chromium}/bin/chromium --app=${url} --class=webapp-${name}";
+    exec = "\"${pkgs.chromium}/bin/chromium\" \"--app=${url}\" \"--class=webapp-${name}\"";
     icon = icon;
     terminal = false;
     categories = categories;
@@ -68,7 +68,7 @@ in
 
     vkmusic = mkWebapp {
       name = "vkmusic";
-      url = "chrome-extension://hjilpkmlcpnlaimhaedgnljddlnneipg/popup.html#/";
+      url = "chrome-extension://hjilpkmlcpnlaimhaedgnljddlnneipg/popup.html";
       categories = [ "Network" "InstantMessaging" ];
     };
 
