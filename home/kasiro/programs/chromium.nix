@@ -20,13 +20,12 @@ in
       "--gtk-version=4" # Принудительно GTK4
     ];
     extensions = [
-      { id = "omghfjlpggmjjaagoclmmobgdodcjboh"; } # vpn
       { id = "nbhcbdghjpllgmfilhnhkllmkecfmpld"; } # js and css inject
       { id = "hkgfoiooedgoejojocmhlaklaeopbecg"; } # picture in picture
       { id = "jephanpkonkmnkekmlkcijdjgniikppl"; } # vknext
       { id = "gighmmpiobklfepjocnamgkkbiglidom"; } # adblock
       { id = "khaeoloooombmngooihcajknfhcadpko"; } # type back
-      { id = "agddafeppiiohhalnjfhcfjemjjcgmcb"; } # save image as type
+      # { id = "agddafeppiiohhalnjfhcfjemjjcgmcb"; } # save image as type
       { id = "mcdflhheeodfhpjfdoionknnnplbojoa"; } # bentotabs (мультиаккаунт/группы как в firefox)
     ];
   };
@@ -59,6 +58,12 @@ in
     vk = mkWebapp {
       name = "vk";
       url = "https://vk.ru/";
+      categories = [ "Network" "InstantMessaging" ];
+    };
+
+    vkmusic = mkWebapp {
+      name = "vkmusic";
+      url = "chrome-extension://hjilpkmlcpnlaimhaedgnljddlnneipg/popup.html#/";
       categories = [ "Network" "InstantMessaging" ];
     };
 
