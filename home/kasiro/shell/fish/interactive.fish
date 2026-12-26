@@ -12,8 +12,8 @@ set -gx EDITOR nvim
 alias rebuild="python3 scripts/rebuild.py"
 alias bat="bat --theme 'Catppuccin Mocha'"
 alias ls="lsd"
-alias rmt='rmtrash'
-alias rmdirt='rmdirtrash'
+alias rmt='rmtrash -f'
+alias rmdirt='rmdirtrash -f'
 alias fastfetch='fastfetch --logo NixOS_small'
 alias time2='command time -v'
 
