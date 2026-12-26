@@ -703,6 +703,7 @@ PREHOOKS = [
     "project_init",
     "export_noctalia_config",
     "export_noctalia_config_whitepeach"
+    "clean_noctalia_config"
 ]
 
 # Posthook функции - выполняются ПОСЛЕ rebuild
