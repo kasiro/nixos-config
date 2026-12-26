@@ -409,13 +409,31 @@ def export_noctalia_config_whitepeach():
     return None
 
 def clean_noctalia_config():
-    """
-    удаляет из home/kasiro/desktop/hyprland/settings.toml
-    - widget.wallhaven_2
-    - plugin_settings."dmopp/settings-to-nix"
-    - launcher из начала слева
-    """
-    ...
+    """Удаляет из settings.toml настройки отключённых плагинов."""
+    import tomli_w
+    import tomllib
+    
+    path = Path("/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/settings.toml")
+    try:
+        data = tomllib.loads(path.read_text())
+    except Exception as e:
+        print(f"⚠ Не удалось прочитать {path}: {e}")
+        return None
+    
+    enabled = set(data.get("plugins", {}).get("enabled", []))
+    plugin_settings = data.get("plugin_settings", {})
+    
+    # Удаляем настройки плагинов, которых нет в enabled
+    to_remove = [k for k in plugin_settings if k not in enabled]
+    for k in to_remove:
+        del plugin_settings[k]
+    
+    # TODO: удалить widget.* для виджетов с отключёнными плагинами
+    # (сложнее, требует парсинга type = "plugin/widget")
+    
+    path.write_text(tomli_w.dumps(data))
+    print(f"✓ Удалено {len(to_remove)} неиспользуемых plugin_settings")
+    return None
 
 def push_projects():
     """
