@@ -93,10 +93,9 @@
             # Линтеры для nix (опционально, но полезно)
             deadnix    # мёртвый код
             statix     # антипаттерны
-            nixfmt-rfc-style  # форматтер
-            # Утилиты, которые уже есть системно, но в devshell явно
-            # git
-            # nh
+            nixfmt  # форматтер
+            git
+            nh
           ];
           shellHook = ''
             echo "🔧 nixos-config devshell"
