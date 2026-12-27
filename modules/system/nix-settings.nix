@@ -32,12 +32,12 @@
     # Кэширование — все публичные кэши
     builders-use-substitutes = true;
     substituters = [
-      # "https://nyx-cache.chaotic.cx/?priority=5"
+      "https://nyx-cache.chaotic.cx/?priority=5"
       "https://cache.nixos.org?priority=40"
       # "https://nixpkgs-python.cachix.org"
     ];
     trusted-public-keys = [
-      # "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       # "nixpkgs-python.cachix.org-1:hxjI7pFxTyuTHn2NkvWCrAUcNZLNS3ZAvfYNuYifcEU="
     ];

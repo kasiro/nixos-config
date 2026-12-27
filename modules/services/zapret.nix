@@ -36,6 +36,8 @@
         "routeway.ai"
         "selora.lol"
         "i.oneme.ru"
+        "nyx-cache.chaotic.cx"
+        "cache.nixos.org"
       ];
       # hostlistExclude = [ "routeway.ai" "selora.lol" ];
       profiles = [
