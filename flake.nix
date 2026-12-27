@@ -94,7 +94,7 @@
             deadnix    # мёртвый код
             statix     # антипаттерны
             nixfmt  # форматтер
-            nil
+            nixd
             git
             nh
           ];

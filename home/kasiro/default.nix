@@ -38,6 +38,5 @@
     resources
     rmtrash
     killport
-    nil
   ];
 }
