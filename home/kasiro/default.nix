@@ -38,5 +38,6 @@
     resources
     rmtrash
     killport
+    appimage-run
   ];
 }
