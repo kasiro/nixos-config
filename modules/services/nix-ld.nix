@@ -15,6 +15,6 @@
     fontconfig
     freetype
     qt6.qtbase
-    libwayland
+    wayland
   ];
 }

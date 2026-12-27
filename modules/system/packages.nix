@@ -51,6 +51,7 @@
     nix-output-monitor
     nh
 
+
     ydotool
     wtype
     gcc
