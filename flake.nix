@@ -48,9 +48,6 @@
         inherit system;
         config.allowUnfree = true;
       };
-      noctalia-patched = inputs.noctalia.packages.${system}.default.overrideAttrs (old: {
-        patches = (old.patches or [ ]) ++ [ ./patches/noctalia-clipboard-size.patch ];
-      });
     in
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
@@ -64,7 +61,6 @@
             nixpkgs.overlays = [
               (final: prev: {
                 opencode = pkgs-unstable.opencode;
-                noctalia = noctalia-patched;
               })
             ];
             home-manager.extraSpecialArgs = { inherit inputs; };
@@ -94,7 +90,7 @@
             deadnix    # мёртвый код
             statix     # антипаттерны
             nixfmt  # форматтер
-            nixd
+            nil
             git
             nh
           ];
