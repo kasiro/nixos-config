@@ -275,78 +275,43 @@ def project_init():
 
 def export_noctalia_config():
     """
-    Prehook: экспорт полного конфига Noctalia Shell профиля kasiro
-    в репозиторий.
+    Prehook: экспорт полного конфига Noctalia Shell в репозиторий.
 
-    Запускаем `noctalia config export` с пустым временным XDG_CONFIG_HOME
-    (чтобы не подхватить старый base с удалёнными виджетами) и явным
-    XDG_STATE_HOME=/home/kasiro/.local/state (живые настройки).
+    State-файл (/home/kasiro/.local/state/noctalia/settings.toml) — разреженный
+    слой только с оверрайдами, поэтому копировать его напрямую нельзя: в
+    репозиторий попадёт неполный конфиг. Нужен полный merged-экспорт через
+    `noctalia config export` (база + живые оверрайды state).
 
-    Режим full даёт полный effective-конфиг со встроенными дефолтами, но
-    отбрасывает динамические секции state (пути обоев) и часть оверрайдов
-    перекрывает дефолтами. Поверх full накладываем merged (живые оверрайды
-    state) и добавляем config_version = 20, который CLI не выводит.
-
-    Ошибка НЕ блокирует rebuild. Файл пишется атомарно (tmp + os.replace),
-    владелец target остаётся kasiro.
+    `noctalia config export` читает конфиг с диска (не требует запущенного
+    демона), поэтому работает и до первого старта Noctalia. Ошибка экспорта
+    НЕ блокирует rebuild: на свежей системе CLI может отсутствовать, а
+    rebuild всё равно должен пройти. Файл пишется атомарно (tmp + rename),
+    чтобы при падении команды не оставить пустой/битый settings.toml.
     """
     print("\n🎨 Prehook: export_noctalia_config")
     print("─" * 32)
 
-    import tomli_w
-    import tomllib
-
-    state_home = "/home/kasiro/.local/state"
     target = Path(
         "/home/kasiro/nixos-config/home/kasiro/desktop/hyprland/settings.toml"
     )
 
-    def deep_merge(base, overlay):
-        """Рекурсивно наложить overlay на base (списки и скаляры заменяются)."""
-        for key, value in overlay.items():
-            if isinstance(value, dict) and isinstance(base.get(key), dict):
-                deep_merge(base[key], value)
-            else:
-                base[key] = value
-        return base
-
     try:
-        with tempfile.TemporaryDirectory(prefix="noctalia-config-") as empty_cfg:
-            env = os.environ.copy()
-            env["XDG_CONFIG_HOME"] = empty_cfg
-            env["XDG_STATE_HOME"] = state_home
-
-            full = subprocess.run(
-                ["noctalia", "config", "export", "full"],
-                capture_output=True,
-                text=True,
-                check=True,
-                env=env,
-            ).stdout
-            merged = subprocess.run(
-                ["noctalia", "config", "export", "merged"],
-                capture_output=True,
-                text=True,
-                check=True,
-                env=env,
-            ).stdout
-
-        data = deep_merge(tomllib.loads(full), tomllib.loads(merged))
-        # config_version не выводится CLI, но нужен для миграций Noctalia.
-        result = {"config_version": 20}
-        result.update(data)
-        content = tomli_w.dumps(result).encode("utf-8")
-
         target.parent.mkdir(parents=True, exist_ok=True)
 
         # Пишем во временный файл в том же каталоге — os.replace на том же fs
-        # атомарен и не оставляет недописанный target при падении.
+        # атомарен и не оставляет недописанный target при падении noctalia.
         tmp_fd, tmp_name = tempfile.mkstemp(
             dir=target.parent, prefix=".settings.", suffix=".toml.tmp"
         )
         try:
-            with os.fdopen(tmp_fd, "wb") as f:
-                f.write(content)
+            with os.fdopen(tmp_fd, "w") as f:
+                subprocess.run(
+                    ["noctalia", "config", "export"],
+                    check=True,
+                    stdout=f,
+                    stderr=subprocess.PIPE,
+                    text=True,
+                )
             os.replace(tmp_name, target)
         except BaseException:
             try:
@@ -355,17 +320,15 @@ def export_noctalia_config():
                 pass
             raise
 
-        print(f"✓ Полный конфиг экспортирован в {target}")
+        print(f"✓ Экспортировано в {target}")
 
-    except FileNotFoundError as e:
-        print(f"⚠ noctalia не найден — пропуск ({e})")
-    except (
-        subprocess.CalledProcessError,
-        OSError,
-        ValueError,
-        tomllib.TOMLDecodeError,
-    ) as e:
-        print(f"⚠ Не удалось экспортировать конфиг Noctalia: {e}")
+    except FileNotFoundError:
+        print("⚠ noctalia не найдена — пропуск")
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or "").strip()
+        print(f"⚠ noctalia config export упал ({e.returncode}): {err}")
+    except OSError as e:
+        print(f"⚠ Не удалось записать {target}: {e}")
     finally:
         print("─" * 32)
 
