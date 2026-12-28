@@ -26,7 +26,7 @@
     http-connections = 4;
     max-substitution-jobs = 2;
     stalled-download-timeout = 120;
-    download-attempts = 1;
+    filetransfer-retry-attempts = 3;   # повторы при временных ошибках загрузки
     http2 = false;
     
     # Кэширование — все публичные кэши

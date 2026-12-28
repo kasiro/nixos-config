@@ -10,7 +10,10 @@
   '';
 
   networking.hostName = "nixos";
-  networking.nameservers = [ "185.236.104.104" "45.90.28.0" "1.1.1.1" "8.8.8.8" ];
+  networking.nameservers = [ "45.90.28.0" "1.1.1.1" ];
+
+  # Не даём NetworkManager подставлять DHCP-DNS (192.168.0.1) первым в resolv.conf
+  networking.networkmanager.dns = "none";
 
   # Не ждём сеть при загрузке
   systemd.services.NetworkManager-wait-online.enable = false;
