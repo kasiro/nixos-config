@@ -74,4 +74,7 @@
   # Пониженные приоритеты демона nix (не мешать десктопу на HDD)
   nix.daemonCPUSchedPolicy = "idle";
   nix.daemonIOSchedClass = "idle";
+
+  # Модуль chaotic добавляет nyx-cache поверх нашего списка — отключаем
+  chaotic.nyx.cache.enable = false;
 }
