@@ -1,6 +1,10 @@
 [audio]
 spectrum_frame_rate = 165
 
+[backdrop]
+blur_intensity = 0.19999999552965164
+tint_intensity = 0.09999999776482582
+
 [bar.default]
 capsule_radius = 8
 center = [
@@ -266,6 +270,8 @@ circular_avatar = false
 clipboard_auto_paste = "off"
 corner_radius_scale = 0.0
 font_family = "FiraCode Nerd Font"
+niri_overview_close_on_launch_enabled = true
+niri_overview_type_to_launch_enabled = true
 password_style = "random"
 popup_shadows = false
 screen_time_enabled = true
@@ -360,7 +366,8 @@ variant = "destructive"
 builtin = "Ayu"
 community_palette = "ADW"
 custom_palette = "ab5idxtz-ts"
-mode = "dark"
+mode = "auto"
+shell_mode = "dark"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
@@ -387,16 +394,16 @@ enabled = true
 interval_seconds = 60
 
 [wallpaper.default]
-path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
 
 [wallpaper.last]
-path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
 
 [wallpaper.monitors.DVI-I-1]
-path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
+path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
@@ -405,7 +412,10 @@ path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyr332.jpg"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-lyrwxp.png"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
@@ -414,46 +424,70 @@ path = "/home/kasiro/Downloads/wallpapers/wallhaven-kxpeg7.jpg"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/J1mFa.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/hK5s8.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/miCia.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-mlr189.png"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
-palette_source = "wallpaper"
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/2fcbc137d06130e70c764224d2a0276e.jpg"
-theme_mode = "dark"
-wallpaper_scheme = "m3-content"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
 palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/goku-perfected-1920x1080-25454.jpg"
-theme_mode = "dark"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/jinx-arcane-neon-1920x1080-19860.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-7jmwlo.png"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-j82p1y.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-mpj1xm.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
 palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/LahmSWul.webp"
-theme_mode = "dark"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
@@ -462,16 +496,28 @@ path = "/home/kasiro/Downloads/wallpapers/Ab5iDxTZ.webp"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/B1WsW.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/8e17dec8d4c889cc98422ea547f57f56.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/1234504255818170430.webp"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/d41773144d_snimok-jekrana-273.webp"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
@@ -486,10 +532,16 @@ path = "/home/kasiro/Downloads/wallpapers/wallhaven-ogw3z5.png"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-e8rxdw.png"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-yqwe6l.png"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
@@ -498,10 +550,16 @@ path = "/home/kasiro/Downloads/wallpapers/wallhaven-zp28xj.jpg"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/XTbiI.jpg"
+theme_mode = "auto"
 
 [[wallpaper.favorite]]
+custom_palette = "ab5idxtz-ts"
+palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/anime-nun-in-graveyard-thumb.jpg"
+theme_mode = "auto"
 
 [weather]
 effects = false
