@@ -14,6 +14,7 @@ center = [
     "wallpaper",
     "screenshot",
     "gamermode",
+    "bar_4",
 ]
 concave_edge_corners = false
 end = [
@@ -247,7 +248,6 @@ auto_update = "none"
 enabled = [
     "noctalia/timer",
     "nomadcxx/gamer-mode",
-    "ashur-d/wallpaper-widget",
     "0lucasmatheus/awwwall",
     "ishan0121/wallpaper-deck",
 ]
@@ -571,6 +571,9 @@ type = "noctalia/timer:bar"
 
 [widget.bar_3]
 type = "felipeartur/ai-usagebar:bar"
+
+[widget.bar_4]
+type = "ishan0121/wallpaper-deck:bar"
 
 [widget.battery]
 enabled = false
