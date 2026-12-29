@@ -373,7 +373,7 @@ custom_palette = "ab5idxtz-ts"
 mode = "auto"
 shell_mode = "dark"
 source = "custom"
-wallpaper_scheme = "m3-content"
+wallpaper_scheme = "m3-rainbow"
 
 [theme.templates]
 builtin_ids = [
