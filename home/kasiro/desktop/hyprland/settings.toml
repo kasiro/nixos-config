@@ -247,6 +247,7 @@ auto_update = "none"
 enabled = [
     "noctalia/timer",
     "nomadcxx/gamer-mode",
+    "ashur-d/wallpaper-widget",
 ]
 
 [[plugins.source]]
@@ -305,6 +306,7 @@ pinned = [
     "ru.linux_gaming.PortProton",
     "org.gnome.Resources",
     "dev.zed.Zed",
+    "nixsearch",
 ]
 search_position = "top"
 width = 860
@@ -390,20 +392,21 @@ edge_smoothness = 0.24999999441206455
 transition_on_startup = true
 
 [wallpaper.automation]
-enabled = true
+enabled = false
 interval_seconds = 60
+recursive = true
 
 [wallpaper.default]
-path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
 
 [wallpaper.last]
-path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
 
 [wallpaper.monitors.DVI-I-1]
-path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/kasiro/Downloads/wallpapers/hot/wallhaven-3kkz73.png"
+path = "/home/kasiro/Downloads/wallpapers/hot/grey/wallhaven-3kkz73.png"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
