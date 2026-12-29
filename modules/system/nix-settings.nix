@@ -33,15 +33,15 @@
     builders-use-substitutes = true;
     substituters = [
       "https://nixos.snix.store?priority=5"
-      # "https://nyx-cache.chaotic.cx?priority=10"
+      "https://nyx-cache.chaotic.cx?priority=10"
+      "https://hyprland.cachix.org"
       "https://cache.nixos.org?priority=40"
-      # "https://hyprland.cachix.org"
       "https://cache.nixos-cuda.org"
     ];
     trusted-public-keys = [
-      # "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
+      "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      # "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
+      "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
     ];
     
