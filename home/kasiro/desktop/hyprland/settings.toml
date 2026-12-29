@@ -248,6 +248,8 @@ enabled = [
     "noctalia/timer",
     "nomadcxx/gamer-mode",
     "ashur-d/wallpaper-widget",
+    "0lucasmatheus/awwwall",
+    "ishan0121/wallpaper-deck",
 ]
 
 [[plugins.source]]
@@ -397,13 +399,13 @@ interval_seconds = 60
 recursive = true
 
 [wallpaper.default]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
 
 [wallpaper.last]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
 
 [wallpaper.monitors.DVI-I-1]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7yydd.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
 
 [wallpaper.monitors.HDMI-A-1]
 path = "/home/kasiro/Downloads/wallpapers/hot/grey/wallhaven-3kkz73.png"
@@ -478,18 +480,6 @@ theme_mode = "auto"
 custom_palette = "ab5idxtz-ts"
 palette_source = "custom"
 path = "/home/kasiro/Downloads/wallpapers/wallhaven-j82p1y.jpg"
-theme_mode = "auto"
-
-[[wallpaper.favorite]]
-custom_palette = "ab5idxtz-ts"
-palette_source = "custom"
-path = "/home/kasiro/Downloads/wallpapers/wallhaven-mpj1xm.jpg"
-theme_mode = "auto"
-
-[[wallpaper.favorite]]
-custom_palette = "ab5idxtz-ts"
-palette_source = "custom"
-path = "/home/kasiro/Downloads/wallpapers/LahmSWul.webp"
 theme_mode = "auto"
 
 [[wallpaper.favorite]]
