@@ -79,6 +79,7 @@ binds {
     // Program launch
     Mod+Return { spawn "kitty"; }
     Mod+A { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Ctrl+F { spawn "noctalia" "msg" "panel-toggle" "ashur-d/wallpaper-widget:hub"; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Window management
