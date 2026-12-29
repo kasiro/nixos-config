@@ -32,7 +32,6 @@
     # Кэширование — все публичные кэши
     builders-use-substitutes = true;
     substituters = [
-      "https://nyx-cache.chaotic.cx?priority=10"
       "https://hyprland.cachix.org"
       "https://cache.nixos.org?priority=40"
       "https://cache.nixos-cuda.org"
