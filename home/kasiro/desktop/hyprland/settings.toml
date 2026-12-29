@@ -241,7 +241,9 @@ position = "top_center"
 [osd]
 position = "top_center"
 
-[plugin_settings]
+[plugin_settings."ishan0121/wallpaper-deck"]
+include_wallhaven_downloads = false
+wallpaper_dir = "/home/kasiro/Downloads/wallpapers"
 
 [plugins]
 auto_update = "none"
@@ -399,16 +401,16 @@ interval_seconds = 60
 recursive = true
 
 [wallpaper.default]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-3kkz73.png"
 
 [wallpaper.last]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-3kkz73.png"
 
 [wallpaper.monitors.DVI-I-1]
-path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-g7ym9l.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-3kkz73.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/kasiro/Downloads/wallpapers/hot/grey/wallhaven-3kkz73.png"
+path = "/home/kasiro/Downloads/wallpapers/tinny_bunny/wallhaven-3kkz73.png"
 
 [[wallpaper.favorite]]
 custom_palette = "ab5idxtz-ts"
