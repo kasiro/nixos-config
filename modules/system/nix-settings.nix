@@ -36,6 +36,7 @@
       "https://cache.nixos.org?priority=40"
       "https://cache.nixos-cuda.org"
       "https://noctalia.cachix.org"
+      "https://bennu.cachix.org"
     ];
     trusted-public-keys = [
       "nyx-cache.chaotic.cx:dJxTrgMC3V3cFfyIiBQDQorG6k1LsqurH/srpMSq7qk="
@@ -43,6 +44,7 @@
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "bennu.cachix.org-1:E+Sn0e5rPRSZreRVPQ+kCKXRFxL/0mxu3BiD6+FXXAg="
     ];
     
     # GC для экономии места на HDD
@@ -53,6 +55,7 @@
     keep-outputs = true;
     keep-derivations = true;
     allowed-users = [ "kasiro" "whitepeach" ];
+    trusted-users = [ "@wheel" ];
     experimental-features = [ "nix-command" "flakes" ];
   };
 
