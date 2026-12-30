@@ -33,10 +33,11 @@ PROJECTS = [
     },
     {"path": "~/.config/nvim", "git": "https://github.com/kasiro/nvim_config"},
     {"path": "~/Documents/dl", "git": "https://github.com/kasiro/dl"},
-    {
-        "path": "/home/whitepeach/Documents/Marsel",
-        "git": "https://github.com/korneevnaanastasia-beep/Mars",
-    },
+    # Mars (whitepeach): только клонирование в install.sh, в push не включаем
+    # {
+    #     "path": "/home/whitepeach/Documents/Marsel",
+    #     "git": "https://github.com/korneevnaanastasia-beep/Mars",
+    # },
 ]
 
 def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
