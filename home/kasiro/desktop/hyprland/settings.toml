@@ -292,6 +292,7 @@ pinned = [
     "chromium-browser",
     "com.mitchellh.ghostty",
     "chrome-jaadefahflmkfinoajcpnhcejikckjdh-Default",
+    "dev.noctalia.luciole",
     "org.gnome.Nautilus",
     "chrome-callopjomjkljkgpgnflciibleibpnbp-Default",
     "Happ",
