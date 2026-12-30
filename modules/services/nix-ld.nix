@@ -16,5 +16,8 @@
     freetype
     qt6.qtbase
     wayland
+    stdenv.cc.cc.lib
+    zlib
+    openssl
   ];
 }
