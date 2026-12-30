@@ -40,5 +40,6 @@
     killport
     appimage-run
     luciole
+    inputs.rustyfiles.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

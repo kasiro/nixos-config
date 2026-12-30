@@ -728,6 +728,22 @@
     },
     "nixpkgs_6": {
       "locked": {
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_7": {
+      "locked": {
         "lastModified": 1785090369,
         "narHash": "sha256-m0pDuRJG7EDo9ri+4Ksu83VsI+PlxNC9lNBfydejce4=",
         "owner": "NixOS",
@@ -794,7 +810,26 @@
         "nixpkgs-steam": "nixpkgs-steam",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
+        "rustyfiles": "rustyfiles",
         "zapret2-nix": "zapret2-nix"
+      }
+    },
+    "rustyfiles": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_6"
+      },
+      "locked": {
+        "lastModified": 1798553029,
+        "narHash": "sha256-Sjg8mxMFiV3b/MFPwYxwRm2cbAvmiJWk0wyNnwPK8j0=",
+        "owner": "smykoff",
+        "repo": "rustyfiles.nix",
+        "rev": "870e81dacd2d6b3211d29219d663bc914a5798ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "smykoff",
+        "repo": "rustyfiles.nix",
+        "type": "github"
       }
     },
     "systems": {
@@ -897,7 +932,7 @@
     },
     "zapret2-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1786030230,
