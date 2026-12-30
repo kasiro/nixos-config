@@ -225,6 +225,8 @@ window-rule {
 // --- Autostart ---
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
 spawn-at-startup "noctalia" "-d"
+// Prism (менеджер загрузок) в трей: ждём SNI-хост Noctalia, запускаем через appimage-run
+spawn-sh-at-startup "gdbus wait --session --timeout 30 org.kde.StatusNotifierWatcher && exec /etc/profiles/per-user/kasiro/bin/appimage-run /home/kasiro/Downloads/Prism_1.4.4_amd64.AppImage --background"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "easyeffects" "--gapplication-service"
 
