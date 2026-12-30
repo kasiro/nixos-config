@@ -9,6 +9,7 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole.url = "github:noctalia-dev/luciole/cachix";
     rustyfiles.url = "github:smykoff/rustyfiles.nix";
     nixGL = {
       url = "github:nix-community/nixGL?rev=4306ae1d15adf3d386f1462b330d4f2648404711";

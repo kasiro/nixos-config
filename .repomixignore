@@ -4,6 +4,7 @@
 
 # OpenCode
 .opencode/
+.direnv/
 
 # Nix build outputs
 result/

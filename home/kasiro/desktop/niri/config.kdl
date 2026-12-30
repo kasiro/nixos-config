@@ -221,6 +221,13 @@ window-rule {
     default-column-width { fixed 1000; }
     default-window-height { fixed 600; }
 }
+window-rule {
+    match app-id=".*[Pp]reviewer.*"
+    open-floating true
+    opacity 1.0
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
 
 // --- Autostart ---
 // Noctalia: бар, панели, обои (настраивается через settings.toml)
