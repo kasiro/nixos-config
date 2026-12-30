@@ -39,5 +39,6 @@
     rmtrash
     killport
     appimage-run
+    luciole
   ];
 }
