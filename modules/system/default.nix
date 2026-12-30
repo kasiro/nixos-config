@@ -14,6 +14,7 @@
     ./boot.nix
     ./fish.nix
     ./fontconfig-cache.nix
+    ./rebuild.nix
   ];
 
   programs.nh.clean = {

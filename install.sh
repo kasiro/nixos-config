@@ -92,4 +92,9 @@ nix --extra-experimental-features 'nix-command flakes' \
   --raw >/dev/null
 
 # --- 4. Переключение ------------------------------------------------------
-exec "${ROOT[@]}" NIX_CONFIG="$FLAKES" nixos-rebuild switch --flake "$TARGET_DIR#$FLAKE_ATTR" --show-trace
+"${ROOT[@]}" NIX_CONFIG="$FLAKES" nixos-rebuild switch --flake "$TARGET_DIR#$FLAKE_ATTR" --show-trace
+
+# После первого переключения системная команда rebuild уже установлена.
+# Запускаем её от обычного пользователя (без прав ROOT) для первичного цикла.
+echo "==> Первичный запуск rebuild"
+rebuild --force --no-push

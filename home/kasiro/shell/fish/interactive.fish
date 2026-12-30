@@ -8,8 +8,6 @@ set -g fish_color_autosuggestion 565f89
 # Пример установки переменной окружения
 set -gx EDITOR nvim
 
-# Алиас на Python-скрипт rebuild
-alias rebuild="python3 scripts/rebuild.py"
 alias bat="bat --theme 'Catppuccin Mocha'"
 alias ls="lsd"
 alias rmt='rmtrash -f'
