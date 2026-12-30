@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 # Проекты: полная информация (путь + git URL).
-# Используется в push_projects() и project_init().
+# Используется в push_projects(); клонирование перенесено в install.sh.
 # Формат: {"path": "~...", "git": "https://..."}
 PROJECTS = [
     {"path": "~/Documents/kasiro-proxy", "git": "https://github.com/kasiro/proxy"},
@@ -33,10 +33,10 @@ PROJECTS = [
     },
     {"path": "~/.config/nvim", "git": "https://github.com/kasiro/nvim_config"},
     {"path": "~/Documents/dl", "git": "https://github.com/kasiro/dl"},
-    # {
-    #     "path": "/home/whitepeach/Documents/Marsel",
-    #     "git": "https://github.com/korneevnaanastasia-beep/Mars",
-    # },
+    {
+        "path": "/home/whitepeach/Documents/Marsel",
+        "git": "https://github.com/korneevnaanastasia-beep/Mars",
+    },
 ]
 
 def stream_subprocess(cmd, *, env=None, stdin=None, on_start=None, prefix=None):
@@ -178,100 +178,6 @@ def _dir_fingerprint(path):
     except OSError:
         return None
     return h.hexdigest()
-
-def project_init():
-    """
-    Prehook: инициализация проектов (клонирование отсутствующих).
-    Перенесено из modules/system/activation-scripts.nix: раньше клонирование
-    выполнялось при каждой активации системы, теперь — перед пересборкой.
-    Чужой home (/home/whitepeach, 0700) kasiro напрямую не пишет — такие
-    проекты клонируются через `doas -u <владелец>`.
-    Провал одного проекта не прерывает остальные; функция возвращает None
-    (не False), чтобы run_hooks не помечал весь prehook как упавший.
-    """
-    print("\n📂 Prehook: project_init")
-    print("─" * 32)
-
-    for p in PROJECTS:
-        path = Path(p["path"]).expanduser()
-        label = path.name
-        # Владелец каталога — третий компонент пути: /home/<user>/...
-        user = path.parts[2]
-
-        # /home/whitepeach закрыт (0700): stat под kasiro бросает PermissionError.
-        # None = «неизвестно, каталог чужой» → решаем через doas.
-        try:
-            exists = path.is_dir()
-        except OSError:
-            exists = None
-
-        if exists:
-            print(f"○ [{user}] {label}: уже существует")
-            continue
-
-        parent = path.parent
-
-        # Родитель не доступен на запись (чужой home) или stat упал → mkdir + clone
-        # через doas от имени владельца: только у него есть права в своём home.
-        if exists is None or not os.access(parent, os.W_OK):
-            try:
-                # Существование проверяем из-под владельца: is_dir() под kasiro упал,
-                # а clone в уже готовый каталог дал бы ложную ошибку.
-                if exists is None:
-                    probe = subprocess.run(
-                        ["doas", "-u", user, "test", "-d", str(path)]
-                    )
-                    if probe.returncode == 0:
-                        print(f"○ [{user}] {label}: уже существует")
-                        continue
-
-                print(f"==> [{user}] {label}: клонирую через doas ({user})")
-                # Родителя может не быть (новый пользователь) — создаём от владельца.
-                subprocess.run(
-                    ["doas", "-u", user, "mkdir", "-p", str(parent)], check=True
-                )
-                subprocess.run(
-                    ["doas", "-u", user, "git", "clone", p["git"], str(path)],
-                    check=True,
-                )
-            except FileNotFoundError:
-                # Нет doas или git: остальные проекты тоже не клонировать.
-                print("❌ doas/git не найден")
-                print("─" * 32)
-                return False
-            except subprocess.CalledProcessError as e:
-                print(
-                    f"❌ [{user}] {label}: клонирование через doas не удалось ({e.returncode})"
-                )
-                continue
-
-            print(f"✓ [{user}] {label}: готово (через doas)")
-            continue
-
-        print(f"==> [{user}] {label}: клонирую")
-        try:
-            subprocess.run(["git", "clone", p["git"], str(path)], check=True)
-        except FileNotFoundError:
-            # Нет самого git, а не проблема репозитория: без него остальные
-            # проекты тоже не клонировать — валим prehook целиком.
-            print("❌ git не найден")
-            print("─" * 32)
-            return False
-        except subprocess.CalledProcessError as e:
-            print(f"❌ [{user}] {label}: git clone упал ({e.returncode})")
-            continue
-
-        # Владелец каталога: под root (активация NixOS) срабатывает всегда,
-        # из-под обычного пользователя — только если владелец уже совпадает.
-        try:
-            subprocess.run(["chown", "-R", f"{user}:users", str(path)], check=True)
-        except (FileNotFoundError, subprocess.CalledProcessError) as e:
-            print(f"⚠ [{user}] {label}: chown не выполнен ({e})")
-
-        print(f"✓ [{user}] {label}: готово")
-
-    print("─" * 32)
-    return None
 
 def export_noctalia_config():
     """
@@ -707,7 +613,7 @@ def push_projects():
 
 # Prehook функции - выполняются ДО rebuild
 PREHOOKS = [
-    "project_init",
+    # project_init отключён: установка проектов перенесена в install.sh
     "export_noctalia_config",
     "export_noctalia_config_whitepeach",
     "clean_noctalia_config"

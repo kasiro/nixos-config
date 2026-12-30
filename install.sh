@@ -5,6 +5,13 @@ set -euo pipefail
 
 [ -f /etc/NIXOS ] || { echo "❌ Это не NixOS"; exit 1; }
 
+# Git-авторизация до первого клона/коммита.
+# НЕ задаём url."git@github.com:".insteadOf вручную до первого switch:
+# клон конфига идёт по HTTPS без SSH-ключа, HM задаст его сам после switch.
+git config --global user.name "kasiro"
+git config --global user.email "kon.konikov@mail.ru"
+git config --global push.autoSetupRemote true
+
 REPO_URL="${REPO_URL:-https://github.com/kasiro/nixos-config}"
 TARGET_DIR="${TARGET_DIR:-$HOME/nixos-config}"
 FLAKE_ATTR="${FLAKE_ATTR:-nixos}"
@@ -95,7 +102,48 @@ nix --extra-experimental-features 'nix-command flakes' \
 # --- 4. Переключение ------------------------------------------------------
 "${ROOT[@]}" NIX_CONFIG="$FLAKES" nixos-rebuild switch --flake "$TARGET_DIR#$FLAKE_ATTR" --show-trace
 
-# После первого переключения системная команда rebuild уже установлена.
-# Запускаем её от обычного пользователя (без прав ROOT) для первичного цикла.
-echo "==> Первичный запуск rebuild"
-rebuild --force --no-push
+# --- 5. Клонирование проектов ---------------------------------------------
+# После первого switch уже есть doas, security.doas.enable и пользователь
+# whitepeach. Клонируем от обычного пользователя (НЕ под ROOT).
+# Существующий каталог пропускаем; ошибка одного проекта не роняет install.sh.
+echo "==> Клонирование проектов"
+
+clone_project() {
+  local path="$1" url="$2" as_user="${3:-}"
+  local label
+  label="$(basename "$path")"
+
+  if [ -n "$as_user" ]; then
+    # /home/whitepeach закрыт (0700): проверки и клон от имени владельца.
+    if doas -n -u "$as_user" test -d "$path"; then
+      echo "  ○ [$as_user] $label: уже существует"
+      return 0
+    fi
+    if doas -n -u "$as_user" mkdir -p "$(dirname "$path")" \
+      && doas -n -u "$as_user" git clone "$url" "$path"; then
+      echo "  ✓ [$as_user] $label: клонировано"
+    else
+      echo "  ⚠ [$as_user] $label: не удалось клонировать, пропускаю"
+    fi
+    return 0
+  fi
+
+  if [ -d "$path" ]; then
+    echo "  ○ $label: уже существует"
+    return 0
+  fi
+  if mkdir -p "$(dirname "$path")" && git clone "$url" "$path"; then
+    echo "  ✓ $label: клонировано"
+  else
+    echo "  ⚠ $label: не удалось клонировать, пропускаю"
+  fi
+  return 0
+}
+
+clone_project "$HOME/Documents/kasiro-proxy" "https://github.com/kasiro/proxy"
+clone_project "$HOME/.config/opencode" "https://github.com/kasiro/opencode-config"
+clone_project "$HOME/.agents/skills" "https://github.com/kasiro/agents_skills_backup"
+clone_project "$HOME/.config/nvim" "https://github.com/kasiro/nvim_config"
+clone_project "$HOME/Documents/dl" "https://github.com/kasiro/dl"
+clone_project "/home/whitepeach/Documents/Marsel" \
+  "https://github.com/korneevnaanastasia-beep/Mars" "whitepeach"
