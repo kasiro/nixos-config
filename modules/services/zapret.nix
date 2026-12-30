@@ -36,6 +36,7 @@
         "routeway.ai"
         "selora.lol"
         "i.oneme.ru"
+        "aigc.uploads.dev"
       ];
       # hostlistExclude = [ "routeway.ai" "selora.lol" ];
       profiles = [
