@@ -8,5 +8,7 @@ __pycache__/
 # Repomix output
 repomix-output.md
 
+.direnv/
+
 .venv/
 README.md

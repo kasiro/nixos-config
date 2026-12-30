@@ -62,7 +62,6 @@
             nixpkgs.overlays = [
               (final: prev: {
                 opencode = pkgs-unstable.opencode;
-                luciole = pkgs-unstable.luciole;
               })
             ];
             home-manager.extraSpecialArgs = { inherit inputs; };
