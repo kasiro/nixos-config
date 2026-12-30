@@ -312,6 +312,8 @@ pinned = [
     "org.gnome.Resources",
     "dev.zed.Zed",
     "nixsearch",
+    "rustyfiles",
+    "vkmusic",
 ]
 search_position = "top"
 width = 860
