@@ -13,5 +13,8 @@
       };
     };
   };
-  home.packages = with pkgs; [ poppler_utils ffmpegthumbnailer ];
+  home.packages = with pkgs; [
+    poppler-utils
+    ffmpegthumbnailer
+  ];
 }
