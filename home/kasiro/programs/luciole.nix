@@ -9,7 +9,7 @@
       preview_width = 480;             # не 800: окно у тебя 960 px
       keybinds = {
         quick_preview = [ ];           # освобождаем пробел
-        open = [ "space" "Return" ];
+        open = [ "Return" ];
       };
     };
   };
