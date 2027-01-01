@@ -9,7 +9,6 @@
         git
         nh
         noctalia
-        doas
         (python3.withPackages (ps: [ ps.tomli-w ]))
       ];
       text = ''
