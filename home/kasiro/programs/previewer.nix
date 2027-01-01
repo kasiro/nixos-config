@@ -3,7 +3,7 @@ let
   appimage_version = "0.2.8";
   appimage = pkgs.fetchurl {
     url = "https://github.com/kuiperbelt-dev/cosmic-ext-previewer/releases/download/v${appimage_version}/cosmic-ext-previewer-${appimage_version}-x86_64.AppImage";
-    hash = "sha256-ZdIZ/a31QtX4G9984r3WylRQs6RxUtuqXkJKUkYazJi=";
+    hash = "sha256-ZdIZ/ar1QtX4H932ziO9lkpYSnUVO9qk5CRSRho8yYg=";
   };
   previewer = pkgs.writeShellScriptBin "previewer" ''
     exec ${pkgs.appimage-run}/bin/appimage-run ${appimage} "$@"
