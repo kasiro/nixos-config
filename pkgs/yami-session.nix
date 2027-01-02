@@ -17,11 +17,16 @@ let
     export PATH="${yamiPkg}/bin:${pkgs.niri}/bin:$PATH"
 
     mkdir -p "$XDG_CONFIG_HOME/niri"
-    # yami.kdl создаётся командой `yami niri connect`; optional=true позволяет
-    # niri стартовать при первом входе, пока этого файла ещё нет.
+    # yami.kdl создаётся командой `yami niri write` внутри изолированной сессии;
+    # `yami niri connect` запускать снаружи нельзя (заденет основной ~/.config/niri/config.kdl).
+    # optional=true позволяет niri стартовать при первом входе, пока файла ещё нет.
     cat > "$XDG_CONFIG_HOME/niri/config.kdl" <<EOF
-    include optional=true "$HOME/.config/yami/niri/yami.kdl"
+    include optional=true "$XDG_CONFIG_HOME/yami/niri/yami.kdl"
     spawn-at-startup "yami-shell"
+    environment {
+        XDG_CURRENT_DESKTOP "niri:yami"
+        XDG_SESSION_DESKTOP "yami"
+    }
     EOF
 
     exec ${pkgs.niri}/bin/niri-session
@@ -34,17 +39,19 @@ let
     tryExec = "${yamiPkg}/bin/yami-shell";
     type = "Application";
     comment = "Pixel-art Yami shell on niri";
-    extraConfig = {
-      DesktopNames = "niri";
-    };
   };
 
-  # GDM ищет сессии именно в share/wayland-sessions
+  # GDM ищет сессии именно в share/wayland-sessions.
+  # DesktopNames добавляем после валидации makeDesktopItem: desktop-file-validate
+  # не допускает не-X-ключи, но GDM и порталы должны видеть DesktopNames=niri.
   yami-session-desktop = pkgs.runCommand "yami-session-desktop" {
     passthru.providedSessions = [ "yami" ];
   } ''
     mkdir -p "$out/share/wayland-sessions"
-    cp ${yami-desktop}/share/applications/yami.desktop "$out/share/wayland-sessions/yami.desktop"
+    # Файл из store read-only (0444), поэтому сначала снимаем read-only и только потом дописываем.
+    cp --remove-destination ${yami-desktop}/share/applications/yami.desktop "$out/share/wayland-sessions/yami.desktop"
+    chmod u+w "$out/share/wayland-sessions/yami.desktop"
+    echo "DesktopNames=niri" >> "$out/share/wayland-sessions/yami.desktop"
   '';
 in
 {
