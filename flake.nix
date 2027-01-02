@@ -28,6 +28,11 @@
     hyprland.url = "github:hyprwm/Hyprland/main";
     # HM-модуль noctalia (programs.noctalia, settings → TOML)
     noctalia.url = "github:noctalia-dev/noctalia";
+    # Desktop shell поверх niri (не включаем programs.yami: он меняет GDM на greetd)
+    yami = {
+      url = "github:Trendorin/yami";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -41,6 +46,7 @@
       hyprland,
       nixpkgs-steam,
       zapret2-nix,
+      yami,
       ...
     }@inputs:
     let
@@ -54,7 +60,7 @@
     {
       nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
         inherit system;
-        specialArgs = { inherit inputs pkgs-steam; };
+        specialArgs = { inherit inputs pkgs-steam yami; };
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
@@ -65,7 +71,7 @@
                 opencode = pkgs-unstable.opencode;
               })
             ];
-            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.extraSpecialArgs = { inherit inputs yami; };
             home-manager.backupFileExtension = "hm-backup";
             home-manager.users.kasiro = import ./home/kasiro;
             home-manager.users.whitepeach = import ./home/whitepeach;

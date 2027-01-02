@@ -8,6 +8,7 @@ let
   polkitAgent = pkgs.writeShellScript "polkit-gnome-agent" ''
     case ":$XDG_CURRENT_DESKTOP:" in
       *:GNOME:*) exit 0 ;;
+      *:yami:*) exit 0 ;;
     esac
     exec ${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1
   '';
